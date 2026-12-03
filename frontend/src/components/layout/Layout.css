@@ -1,0 +1,68 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.layout-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 250px;
+  padding: 2rem;
+  overflow-y: auto;
+  background: var(--wx-fondo);
+}
+
+/* Celular: el menú pasa a ser una franja de pestañas arriba del contenido */
+@media (max-width: 768px) {
+  .layout-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: static;
+    flex-shrink: 0;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--wx-borde);
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .nav-menu {
+    flex-direction: row;
+    padding: 0;
+  }
+
+  .nav-item {
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.5rem 0.8rem;
+    border-left: none;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+
+  .nav-item.active {
+    border-bottom-color: var(--wx-azul);
+  }
+
+  .nav-item .icon {
+    font-size: 1.15rem;
+  }
+
+  .nav-item .label {
+    font-size: 0.75rem;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 1rem;
+  }
+}

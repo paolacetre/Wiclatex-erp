@@ -1,0 +1,25 @@
+# Dependencias y compilados (se generan con npm install / npm run build)
+node_modules/
+**/node_modules/
+frontend/dist/
+dist-ssr/
+
+# Secretos: NUNCA subir los .env (contraseñas de MongoDB, Gmail, Cloudinary, claves VAPID y JWT).
+# En el hosting se cargan como "Variables". Para saber qué poner, ver los archivos .env.example
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+
+# Registros y archivos del sistema
+*.log
+logs/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/*
+!.vscode/extensions.json
+.idea/

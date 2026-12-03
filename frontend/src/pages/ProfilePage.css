@@ -1,0 +1,124 @@
+.perfil {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 980px;
+}
+
+.perfil-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.perfil-avatar {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--wx-morado);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 0 0 3px var(--wx-superficie), 0 0 0 5px var(--wx-azul);
+}
+
+.perfil-nombre {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.perfil-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+}
+
+.perfil-rol {
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--wx-azul-50);
+  color: var(--wx-azul-800);
+  font-weight: 600;
+}
+
+.perfil-columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.perfil-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.perfil-form label {
+  margin: 0.75rem 0 0.3rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--wx-texto-2);
+}
+
+.perfil-form h2 + label {
+  margin-top: 0.25rem;
+}
+
+.perfil-form input:not([type='checkbox']) {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #c9cfdb;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.perfil-form input:focus {
+  outline: none;
+  border-color: var(--wx-azul);
+  box-shadow: 0 0 0 3px rgba(0, 151, 216, 0.18);
+}
+
+.perfil-ayuda {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--wx-texto-2);
+  line-height: 1.4;
+}
+
+.perfil-form label.perfil-ver {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+.perfil-error-texto {
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  background: var(--wx-critica-fondo);
+  color: var(--wx-critica);
+  font-size: 0.88rem;
+}
+
+.perfil-acciones {
+  margin-top: 1.1rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.perfil-error {
+  max-width: 640px;
+  border-left: 4px solid var(--wx-advertencia);
+}
+
+.perfil-error p {
+  margin-bottom: 1rem;
+  color: var(--wx-texto-2);
+}

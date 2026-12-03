@@ -1,0 +1,251 @@
+/* Colores corporativos WICLATEX (los mismos de tailwind.config.js) */
+:root {
+  --wx-azul: #0097D8;        /* acentos y barras de gráficos */
+  --wx-azul-700: #0079AD;    /* botones (texto blanco legible) */
+  --wx-azul-800: #005B82;
+  --wx-azul-50: #E6F5FC;
+  --wx-verde: #0FA958;
+  --wx-naranja: #F54A1B;
+  --wx-morado: #2A145D;
+  --wx-morado-900: #1A0C3D;
+
+  --wx-texto: #1f2937;
+  --wx-texto-2: #5b6474;
+  --wx-borde: #e3e6ee;
+  --wx-fondo: #f5f6fa;
+  --wx-superficie: #ffffff;
+
+  /* Colores de estado: reservados para alertas, siempre con ícono y texto */
+  --wx-critica: #B42318;
+  --wx-critica-fondo: #FEECEB;
+  --wx-advertencia: #93590B;
+  --wx-advertencia-fondo: #FEF4DC;
+  --wx-info: #005B82;
+  --wx-info-fondo: #E6F5FC;
+
+  --wx-franja: linear-gradient(90deg, var(--wx-naranja) 0 33.3%, var(--wx-azul) 33.3% 66.6%, var(--wx-verde) 66.6% 100%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--wx-texto);
+  background: var(--wx-fondo);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+a {
+  color: var(--wx-azul-700);
+}
+
+/* ── Marca ─────────────────────────────────────────── */
+.marca {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+
+.marca-grupo {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.marca-nombre {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.marca-lema {
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.marca-franja {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin-top: 0.45rem;
+  border-radius: 2px;
+  background: var(--wx-franja);
+}
+
+.marca-clara { color: #fff; }
+.marca-oscura { color: var(--wx-morado); }
+
+.marca-compacta .marca-nombre {
+  font-size: 1.35rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.marca-compacta .marca-franja { margin-top: 0.25rem; }
+
+.marca-erp {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  opacity: 0.75;
+}
+
+/* ── Elementos comunes ─────────────────────────────── */
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--wx-texto);
+}
+
+.page-subtitle {
+  color: var(--wx-texto-2);
+  margin-top: 0.25rem;
+}
+
+.panel {
+  background: var(--wx-superficie);
+  border: 1px solid var(--wx-borde);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.panel h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid #c5cad6;
+  background: #fff;
+  color: var(--wx-texto);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.btn:hover { background: #f3f4f8; }
+
+.btn-primary {
+  background: var(--wx-azul-700);
+  border-color: var(--wx-azul-700);
+  color: #fff;
+}
+
+.btn-primary:hover { background: var(--wx-azul-800); }
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.texto-secundario { color: var(--wx-texto-2); }
+
+/* Tarjetas de indicadores */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 1rem;
+}
+
+.stat {
+  background: var(--wx-superficie);
+  border: 1px solid var(--wx-borde);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--wx-texto-2);
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-top: 0.3rem;
+}
+
+.stat-sub {
+  font-size: 0.8rem;
+  color: var(--wx-texto-2);
+  margin-top: 0.2rem;
+}
+
+/* Etiquetas de estado de alertas (ícono + texto, nunca solo color) */
+.nivel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nivel-critica { color: var(--wx-critica); background: var(--wx-critica-fondo); }
+.nivel-advertencia { color: var(--wx-advertencia); background: var(--wx-advertencia-fondo); }
+.nivel-info { color: var(--wx-info); background: var(--wx-info-fondo); }
+
+/* Tablas simples (historial, datos de gráficos) */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--wx-borde);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabla th {
+  font-weight: 600;
+  color: var(--wx-texto-2);
+  background: #f8f9fc;
+}
+
+.tabla td.num,
+.tabla th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.vacio {
+  color: var(--wx-texto-2);
+  padding: 0.75rem 0;
+}
+
+.stock-bajo {
+  color: var(--wx-advertencia);
+  font-weight: 600;
+}

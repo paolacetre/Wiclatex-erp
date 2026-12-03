@@ -1,0 +1,64 @@
+.grafico h2 {
+  margin-bottom: 0.15rem;
+}
+
+.grafico-sub {
+  font-size: 0.85rem;
+  color: var(--wx-texto-2);
+  margin-bottom: 0.75rem;
+}
+
+.grafico-vacio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wx-texto-2);
+  font-size: 0.92rem;
+  border: 1px dashed var(--wx-borde);
+  border-radius: 8px;
+  background: #fafbfd;
+}
+
+.grafico-datos {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.grafico-datos summary {
+  cursor: pointer;
+  color: var(--wx-azul-700);
+  margin-bottom: 0.5rem;
+}
+
+.graf-tooltip {
+  background: #fff;
+  border: 1px solid var(--wx-borde);
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  box-shadow: 0 6px 18px rgba(20, 20, 40, 0.12);
+  font-size: 0.85rem;
+  color: var(--wx-texto);
+}
+
+.graf-tooltip-titulo {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.graf-tooltip-fila {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.graf-muestra {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #0097D8;
+}
+
+.graf-tooltip-extra {
+  color: var(--wx-texto-2);
+  margin-top: 0.15rem;
+}

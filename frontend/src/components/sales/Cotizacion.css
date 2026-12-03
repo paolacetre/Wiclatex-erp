@@ -1,0 +1,36 @@
+.cot-acciones { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; }
+.cot-acciones .btn { white-space: nowrap; }
+.cot-compactas .btn { padding: 0.35rem 0.6rem; font-size: 0.85rem; }
+
+/* Fuera de .mc-page (p. ej. en Solicitudes) los botones usan .btn de App.css */
+.mc-overlay { position: fixed; inset: 0; background: rgba(26, 12, 61, 0.5); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 1rem; }
+
+.cot-modal {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  width: min(560px, 94vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.cot-modal h2 { font-size: 1.15rem; }
+.cot-modal label { font-size: 0.88rem; font-weight: 600; color: var(--wx-texto-2); margin-top: 0.4rem; }
+.cot-modal input,
+.cot-modal textarea,
+.cot-modal select {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #c9cfdb;
+  border-radius: 6px;
+  font: inherit;
+  width: 100%;
+}
+.cot-modal textarea { resize: vertical; }
+.cot-modal-pie { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.75rem; }
+.cot-error { background: var(--wx-critica-fondo); color: var(--wx-critica); border-radius: 6px; padding: 0.55rem 0.75rem; }
+
+/* Dentro de las tablas de ModuleCrud, ".mc-page button" pinta todos los botones de blanco */
+.mc-page .btn-primary { background: var(--wx-azul-700); border-color: var(--wx-azul-700); color: #fff; }
+.mc-page .btn-primary:hover { background: var(--wx-azul-800); }

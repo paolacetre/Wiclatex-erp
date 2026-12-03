@@ -1,0 +1,8 @@
+# No subir dependencias ni compilados (Railway los genera)
+node_modules
+**/node_modules
+frontend/dist
+# Secretos: en Railway se cargan como "Variables", nunca como archivo
+backend/.env
+**/.env.local
+*.log

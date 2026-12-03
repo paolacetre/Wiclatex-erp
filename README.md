@@ -1,0 +1,346 @@
+# WICLATEX ERP - Sistema de Gestión Empresarial Textil
+
+## 🚀 Inicio Rápido
+
+El proyecto está configurado con una **estructura semántica y dinámica** organizadapor componentes funcionales.
+
+### ✅ Estado Actual
+
+- ✓ **Backend**: Corriendo en `http://localhost:3003`
+- ✓ **Frontend**: Corriendo en `http://localhost:5173`
+- ✓ **Base de datos**: Configurada (MongoDB local en modo demo)
+
+### 📋 Acceder a la Aplicación
+
+```
+Frontend:  http://localhost:5173
+Backend:   http://localhost:3003/api/health
+```
+
+## 🏗️ Estructura del Proyecto
+
+### Frontend (React + Vite)
+```
+frontend/src/
+├── components/
+│   ├── auth/              # Autenticación (Login, ProtectedRoute)
+│   ├── layout/            # Header, Sidebar, Layout principal
+│   ├── common/            # Componentes reutilizables (Notifications, Loading)
+│   ├── clients/           # Gestión de clientes
+│   ├── products/          # Gestión de productos
+│   ├── sales/             # Gestión de ventas
+│   ├── installations/     # Gestión de instalaciones
+│   ├── trainings/         # Gestión de capacitaciones
+│   └── designs/           # Gestión de diseños
+├── contexts/              # AuthContext, AppContext
+├── hooks/                 # useAuth, useApp, useFetch
+├── pages/                 # Páginas principales
+├── services/              # Servicios API
+├── styles/                # Estilos globales
+└── utils/                 # Funciones auxiliares
+```
+
+### Backend (Node.js + Express)
+```
+backend/src/
+├── models/                # Esquemas MongoDB
+│   ├── User.js
+│   ├── Client.js
+│   ├── Product.js
+│   ├── Sale.js
+│   ├── Installation.js
+│   ├── Training.js
+│   └── Design.js
+├── routes/                # Rutas de API
+│   ├── authRoutes.js
+│   ├── userRoutes.js
+│   ├── clientRoutes.js
+│   ├── productRoutes.js
+│   ├── saleRoutes.js
+│   ├── installationRoutes.js
+│   ├── trainingRoutes.js
+│   └── designRoutes.js
+├── controllers/           # (Próximos: Lógica de negocio)
+├── middleware/            # (Próximos: Autenticación, validación)
+└── index.js               # Punto de entrada
+```
+
+## 🔧 Configuración
+
+### Variables de Entorno
+
+**Backend** (`.env`):
+```
+MONGO_URI=mongodb://localhost:27017/wiclatex
+PORT=3003
+JWT_SECRET=tu_clave_secreta
+FRONTEND_URL=http://localhost:5173
+NODE_ENV=development
+```
+
+**Frontend** (`.env.local`):
+```
+VITE_API_URL=http://localhost:3003/api
+```
+
+## 📚 Módulos Implementados
+
+### 1. **Autenticación** ✓
+- Login / Registro
+- Rutas protegidas
+- Gestión de tokens JWT
+- Contexto de usuario
+
+### 2. **Usuarios y Roles** ✓
+- Administrador
+- Representante
+- Técnico
+- Diseñador
+
+### 3. **Clientes** ✓
+- Registro de empresas
+- Historial de compras
+- Historial de servicios
+
+### 4. **Productos** ✓
+- Máquinas textiles
+- Accesorios
+- Inventario
+
+### 5. **Ventas** ✓
+- Cotizaciones
+- Pedidos
+- Estados de seguimiento
+
+### 6. **Instalaciones** ✓
+- Registro de instalaciones
+- Mantenimientos
+- Historial técnico
+
+### 7. **Capacitación** ✓
+- Cursos y materiales
+- Participantes
+- Seguimiento
+
+### 8. **Diseño Textil** ✓
+- Gestión de diseños
+- Tipos de licencia
+- Venta/Licencias
+
+## 🎨 Características de Diseño
+
+### Frontend
+- ✓ Componentes semánticos y reutilizables
+- ✓ Gestión de estado con Context API
+- ✓ Hooks personalizados (useAuth, useApp, useFetch)
+- ✓ Interceptores de API automáticos
+- ✓ Sistema de notificaciones
+- ✓ Layout responsivo
+- ✓ Autenticación JWT
+- ✓ Protección de rutas
+
+### Backend
+- ✓ Modelos MongoDB con Mongoose
+- ✓ Rutas RESTful
+- ✓ CORS habilitado
+- ✓ Manejo de errores centralizado
+- ✓ Validación de datos
+- ✓ Encriptación de contraseñas (bcryptjs)
+- ✓ Autenticación con JWT
+- ✓ Reintentos de conexión a BD
+
+## 🚀 Próximas Etapas
+
+### Backend
+- [ ] Crear Controllers con lógica de negocio
+- [ ] Implementar Middleware de autenticación
+- [ ] Validaciones con Joi o Yup
+- [ ] Logs estructurados
+- [ ] Tests unitarios
+
+### Frontend
+- [ ] Implementar todas las páginas (Clientes, Productos, etc.)
+- [ ] Formularios dinámicos y validación
+- [ ] Búsqueda y filtros
+- [ ] Paginación
+- [ ] Exportación a PDF/Excel
+- [ ] Gráficos del dashboard
+- [ ] Tests con Vitest
+
+### DevOps
+- [ ] Docker & Docker Compose
+- [ ] GitHub Actions para CI/CD
+- [ ] Deployments a producción
+- [ ] Monitoreo y logs
+
+## 📖 Uso Básico
+
+### 1. Crear un usuario (Backend)
+```bash
+POST /api/auth/registro
+Content-Type: application/json
+
+{
+  "nombre": "Juan Pérez",
+  "email": "juan@example.com",
+  "password": "123456",
+  "rol": "Representante"
+}
+```
+
+### 2. Login
+```bash
+POST /api/auth/login
+Content-Type: application/json
+
+{
+  "email": "juan@example.com",
+  "password": "123456"
+}
+```
+
+### 3. Crear un cliente
+```bash
+POST /api/clients
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{
+  "nombre_empresa": "Textiles S.A.",
+  "tipo_documento": "NIT",
+  "numero_documento": "900123456-7",
+  "contacto_principal": "Carlos López",
+  "email": "contacto@textiles.com",
+  "telefono": "+51-999-888-777",
+  "ciudad": "Lima",
+  "pais": "Perú"
+}
+```
+
+## 🔗 Endpoints API
+
+### Autenticación
+- `POST /api/auth/registro` - Registrar usuario
+- `POST /api/auth/login` - Iniciar sesión
+- `POST /api/auth/renovar-token` - Renovar JWT
+
+### Usuarios
+- `GET /api/users` - Obtener todos
+- `GET /api/users/:id` - Obtener uno
+- `PUT /api/users/:id` - Actualizar
+- `DELETE /api/users/:id` - Desactivar
+
+### Clientes
+- `GET /api/clients` - Obtener todos
+- `GET /api/clients/:id` - Obtener uno
+- `POST /api/clients` - Crear
+- `PUT /api/clients/:id` - Actualizar
+- `DELETE /api/clients/:id` - Desactivar
+
+### Productos
+- `GET /api/products` - Obtener todos
+- `GET /api/products/:id` - Obtener uno
+- `POST /api/products` - Crear
+- `PUT /api/products/:id` - Actualizar
+- `DELETE /api/products/:id` - Desactivar
+
+### Ventas
+- `GET /api/sales` - Obtener todas
+- `GET /api/sales/:id` - Obtener una
+- `POST /api/sales` - Crear
+- `PUT /api/sales/:id` - Actualizar
+
+### Instalaciones
+- `GET /api/installations` - Obtener todas
+- `GET /api/installations/:id` - Obtener una
+- `POST /api/installations` - Crear
+- `PUT /api/installations/:id` - Actualizar
+
+### Capacitaciones
+- `GET /api/trainings` - Obtener todas
+- `GET /api/trainings/:id` - Obtener una
+- `POST /api/trainings` - Crear
+- `PUT /api/trainings/:id` - Actualizar
+
+### Diseños
+- `GET /api/designs` - Obtener todos
+- `GET /api/designs/:id` - Obtener uno
+- `POST /api/designs` - Crear
+- `PUT /api/designs/:id` - Actualizar
+
+## 🛠️ Comandos Útiles
+
+### Backend
+```bash
+# Desarrollo
+npm run dev
+
+# Producción
+npm start
+
+# Matar proceso en puerto 3003
+npm run predev
+```
+
+### Frontend
+```bash
+# Desarrollo
+npm run dev
+
+# Build
+npm build
+
+# Preview
+npm run preview
+
+# Lint
+npm run lint
+```
+
+## 📊 Stack Tecnológico
+
+### Frontend
+- React 19
+- Vite
+- React Router
+- Axios
+- CSS3 (sin dependencias de CSS-in-JS)
+- Tailwind CSS (configurado)
+
+### Backend
+- Node.js
+- Express
+- MongoDB + Mongoose
+- JWT
+- bcryptjs
+- nodemon (desarrollo)
+- CORS
+
+## 🔐 Seguridad
+
+- Contraseñas hasheadas con bcryptjs
+- Tokens JWT con expiración
+- CORS habilitado solo en frontend
+- Variables de entorno sensibles no comitidas
+- Validación de entrada (a implementar)
+
+## 💡 Tips
+
+1. **API en desarrollo**: El backend está en modo dev con reintentos automáticos
+2. **Logs**: Revisa la consola del backend/frontend para debugging
+3. **Hot Reload**: Ambos servidores soportan hot reload
+4. **Tokens**: Se guardan en localStorage automáticamente
+5. **CORS**: Ya está configurado para trabajar frontend-backend
+
+## 📞 Soporte
+
+Para problemas o preguntas:
+1. Revisa los logs en la consola
+2. Verifica las variables de entorno
+3. Asegúrate que los puertos 3003 y 5173 estén disponibles
+
+---
+
+**Estado**: 🟢 En desarrollo - Proyecto funcional y listo para expansión
+
+Creado con ❤️ para WICLATEX

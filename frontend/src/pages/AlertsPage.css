@@ -1,0 +1,115 @@
+.alertas {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.alertas-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.alertas-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filtro {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid #c5cad6;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--wx-texto);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.filtro.activo {
+  background: var(--wx-azul-700);
+  border-color: var(--wx-azul-700);
+  color: #fff;
+}
+
+.alertas-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.alerta {
+  display: grid;
+  grid-template-columns: 130px 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  background: #fff;
+  border: 1px solid var(--wx-borde);
+  border-left-width: 4px;
+  border-radius: 8px;
+}
+
+.alerta-critica { border-left-color: var(--wx-critica); }
+.alerta-advertencia { border-left-color: #D98E04; }
+.alerta-info { border-left-color: var(--wx-azul); }
+
+.alerta-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.alerta-cuerpo .texto-secundario {
+  font-size: 0.88rem;
+}
+
+.alerta-fecha {
+  font-size: 0.85rem;
+  color: var(--wx-texto-2);
+  white-space: nowrap;
+}
+
+.alertas-vacio {
+  color: var(--wx-texto-2);
+}
+
+@media (max-width: 760px) {
+  .alerta {
+    grid-template-columns: 1fr auto;
+  }
+  .alerta-cuerpo { grid-column: 1 / -1; }
+}
+
+.recordatorios-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.recordatorios-cabecera > div {
+  flex: 1 1 420px;
+}
+
+.recordatorios p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.recordatorios code {
+  background: #f1f3f8;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.recordatorios-ultimo {
+  margin-top: 0.35rem;
+  font-size: 0.85rem !important;
+}

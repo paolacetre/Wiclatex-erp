@@ -1,0 +1,79 @@
+.mt-modal {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.5rem;
+  width: min(820px, 95vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mt-modal h2 { font-size: 1.2rem; }
+.mt-modal h3 { font-size: 1rem; font-weight: 600; }
+
+.mt-cabecera {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.mt-proximo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.9rem;
+}
+
+.mt-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem 1rem;
+  padding: 1rem;
+  border: 1px solid var(--wx-borde);
+  border-radius: 8px;
+  background: #fafbfd;
+}
+
+.mt-form h3 { grid-column: 1 / -1; }
+
+.mt-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--wx-texto-2);
+}
+
+.mt-form input,
+.mt-form select,
+.mt-form textarea {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #c9cfdb;
+  border-radius: 6px;
+  font: inherit;
+  color: var(--wx-texto);
+  background: #fff;
+}
+
+.mt-ancho { grid-column: 1 / -1; }
+
+.mt-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.mt-borrar {
+  color: var(--wx-critica);
+  border-color: var(--wx-critica);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.82rem;
+}
+
+@media (max-width: 640px) {
+  .mt-form { grid-template-columns: 1fr; }
+}

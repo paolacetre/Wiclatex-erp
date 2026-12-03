@@ -1,0 +1,170 @@
+.agenda {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 860px;
+}
+
+.agenda-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.agenda-rangos {
+  display: inline-flex;
+  border: 1px solid #c5cad6;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.agenda-rango {
+  padding: 0.45rem 0.9rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.88rem;
+  color: var(--wx-texto-2);
+  cursor: pointer;
+}
+
+.agenda-rango + .agenda-rango {
+  border-left: 1px solid #c5cad6;
+}
+
+.agenda-rango.activo {
+  background: var(--wx-azul-700);
+  color: #fff;
+  font-weight: 600;
+}
+
+.agenda-resumen {
+  font-size: 0.9rem;
+}
+
+.agenda-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.agenda-dia {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 0.4rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--wx-borde);
+}
+
+.agenda-grupo-atrasado .agenda-dia {
+  color: var(--wx-critica);
+  border-bottom-color: var(--wx-critica-fondo);
+}
+
+.evento {
+  background: var(--wx-superficie);
+  border: 1px solid var(--wx-borde);
+  border-left: 4px solid var(--wx-azul);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+
+.evento-instalacion { border-left-color: var(--wx-verde); }
+.evento-entrega { border-left-color: var(--wx-morado); }
+.evento-capacitacion { border-left-color: #8a92a3; }
+.evento-vencido { border-left-color: var(--wx-critica); }
+
+.evento-cabecera {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.evento-icono {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.evento-textos {
+  min-width: 0;
+}
+
+.evento-tipo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--wx-texto-2);
+}
+
+.evento-tipo .nivel {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.evento-titulo {
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin: 0.15rem 0;
+}
+
+.evento-cliente {
+  font-weight: 500;
+}
+
+.evento-detalle {
+  font-size: 0.86rem;
+  line-height: 1.4;
+  margin-top: 0.15rem;
+}
+
+.evento-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Botones cómodos para el dedo */
+.evento-acciones .btn {
+  min-height: 40px;
+  justify-content: center;
+}
+
+.agenda-vacia {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.agenda-vacia div {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.agenda-error {
+  border-left: 4px solid var(--wx-advertencia);
+}
+
+.agenda-error p {
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .agenda-rangos {
+    width: 100%;
+  }
+
+  .agenda-rango {
+    flex: 1;
+  }
+
+  .evento-acciones .btn {
+    flex: 1 1 auto;
+  }
+}

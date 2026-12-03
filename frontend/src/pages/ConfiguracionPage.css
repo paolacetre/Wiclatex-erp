@@ -1,0 +1,53 @@
+.cfg { display: flex; flex-direction: column; gap: 1rem; padding-bottom: 1rem; }
+.cfg-titulo { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+
+.cfg-seccion { display: flex; flex-direction: column; gap: 0.9rem; }
+.cfg-seccion h2 { margin-bottom: 0; }
+.cfg-subtitulo { font-size: 0.95rem; font-weight: 600; margin-top: 0.25rem; }
+
+.cfg-grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.9rem 1.1rem; }
+.cfg-grilla-3 { grid-template-columns: repeat(auto-fill, minmax(200px, 260px)); }
+
+.cfg-campo { display: flex; flex-direction: column; gap: 0.3rem; }
+.cfg-campo label { font-size: 0.88rem; font-weight: 600; color: var(--wx-texto-2); }
+.cfg-campo input,
+.cfg-campo textarea,
+.cfg-servicio input {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #c9cfdb;
+  border-radius: 6px;
+  font: inherit;
+  width: 100%;
+}
+.cfg-campo textarea { resize: vertical; }
+.cfg-campo input[aria-invalid='true'] { border-color: var(--wx-critica); }
+.cfg-ayuda { font-size: 0.82rem; color: var(--wx-texto-2); margin: 0; }
+
+.cfg-servicios { display: flex; flex-direction: column; gap: 0.5rem; }
+.cfg-servicio { display: grid; grid-template-columns: minmax(140px, 0.4fr) 1fr auto; gap: 0.5rem; }
+.cfg-agregar { align-self: flex-start; }
+
+.cfg-check { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+.cfg-check input { width: 1.1rem; height: 1.1rem; }
+
+.cfg-barra {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1rem;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--wx-borde);
+  border-radius: 10px;
+  box-shadow: 0 -4px 16px rgba(26, 12, 61, 0.08);
+}
+.cfg-error { background: var(--wx-critica-fondo); color: var(--wx-critica); border-radius: 6px; padding: 0.45rem 0.7rem; margin-right: auto; }
+
+@media (max-width: 640px) {
+  .cfg-servicio { grid-template-columns: 1fr auto; }
+  .cfg-servicio input:nth-child(2) { grid-column: 1; grid-row: 2; }
+  .cfg-servicio .btn { grid-row: 1; grid-column: 2; }
+}

@@ -1,0 +1,15 @@
+.historial {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.historial-volver {
+  align-self: flex-start;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.historial-scroll {
+  overflow-x: auto;
+}
