@@ -3,6 +3,8 @@ import apiClient from '../../services/apiClient'
 import { useApp } from '../../hooks/useApp'
 import { useAuth } from '../../hooks/useAuth'
 import { fecha, hoyISO } from '../../utils/formato'
+import { confirmar } from '../../utils/confirmar'
+import { useTeclaEscape } from '../../hooks/useTeclaEscape'
 import './MantenimientosModal.css'
 
 const TIPOS = ['Preventivo', 'Correctivo', 'Revisión']
@@ -17,6 +19,7 @@ export default function MantenimientosModal({ instalacion: inicial, onCerrar, on
   const [instalacion, setInstalacion] = useState(inicial)
   const [personal, setPersonal] = useState([])
   const [guardando, setGuardando] = useState(false)
+  useTeclaEscape(!guardando, onCerrar)
   const [form, setForm] = useState({
     fecha: hoyISO(),
     tipo: 'Preventivo',
@@ -53,7 +56,8 @@ export default function MantenimientosModal({ instalacion: inicial, onCerrar, on
   }
 
   async function borrar(m) {
-    if (!window.confirm(`¿Eliminar el mantenimiento del ${fecha(m.fecha)}?`)) return
+    const ok = await confirmar(`¿Eliminar el mantenimiento del ${fecha(m.fecha)}?`, { titulo: 'Eliminar mantenimiento', aceptar: 'Eliminar', peligro: true })
+    if (!ok) return
     try {
       setInstalacion(await apiClient.delete(`/installations/${instalacion._id}/mantenimientos/${m._id}`))
       agregarNotificacion('Mantenimiento eliminado', 'success')
@@ -69,7 +73,7 @@ export default function MantenimientosModal({ instalacion: inicial, onCerrar, on
 
   return (
     <div className="mc-overlay" onClick={() => !guardando && onCerrar()}>
-      <div className="mt-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-labelledby="mt-titulo">
+      <div className="mt-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="mt-titulo">
         <div className="mt-cabecera">
           <div>
             <h2 id="mt-titulo">Mantenimientos · {instalacion.numero_instalacion}</h2>

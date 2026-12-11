@@ -38,9 +38,31 @@ export async function instalarApp() {
 }
 
 // El service worker solo funciona en https (o en localhost): en http por la red local no se registra
-export function registrarServiceWorker() {
+function registrarServiceWorker() {
   if (!('serviceWorker' in navigator) || !window.isSecureContext) return
-  window.addEventListener('load', () => {
+  const registrar = () =>
     navigator.serviceWorker.register('/sw.js').catch((err) => console.warn('No se pudo registrar el service worker:', err))
-  })
+  if (document.readyState === 'complete') registrar()
+  else window.addEventListener('load', registrar, { once: true })
+}
+
+function agregarEnHead(etiqueta, atributos) {
+  const selector = Object.entries(atributos).map(([k, v]) => `[${k}="${v}"]`).join('')
+  if (document.head.querySelector(`${etiqueta}${selector}`)) return
+  const el = document.createElement(etiqueta)
+  Object.entries(atributos).forEach(([k, v]) => el.setAttribute(k, v))
+  document.head.appendChild(el)
+}
+
+// La página web pública va separada del sistema: solo las pantallas del sistema (login y
+// páginas internas) enlazan el manifiesto de la app, registran el service worker (recordatorios
+// y página sin conexión) y piden a los buscadores no indexarlas. Así un visitante de la web
+// no ve "Instalar WICLATEX ERP" en Chrome ni encuentra el sistema en Google.
+let appDelSistemaActiva = false
+export function activarAppDelSistema() {
+  if (appDelSistemaActiva) return
+  appDelSistemaActiva = true
+  agregarEnHead('link', { rel: 'manifest', href: '/manifest.webmanifest' })
+  agregarEnHead('meta', { name: 'robots', content: 'noindex, nofollow' })
+  registrarServiceWorker()
 }

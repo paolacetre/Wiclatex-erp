@@ -4,6 +4,7 @@ import { useAuth } from '../../hooks/useAuth'
 import { useApp } from '../../hooks/useApp'
 import apiClient from '../../services/apiClient'
 import Marca from '../common/Marca'
+import BotonTema from '../common/BotonTema'
 import { desactivarPush } from '../../services/notificacionesPush'
 import './Header.css'
 
@@ -72,6 +73,7 @@ export default function Header() {
             <span aria-hidden="true">⚠️</span> Sin conexión<span className="sin-conexion-detalle"> con el servidor</span>
           </span>
         )}
+        <BotonTema />
         <Link
           to="/alerts"
           className="header-alertas"
@@ -94,8 +96,12 @@ export default function Header() {
             <span className="user-rol">{usuario?.rol}</span>
           </span>
         </Link>
-        <button onClick={handleLogout} className="logout-btn">
-          Cerrar Sesión
+        <button onClick={handleLogout} className="logout-btn" aria-label="Cerrar sesión" title="Cerrar sesión">
+          {/* En celulares angostos solo se ve el ícono (ver Header.css) */}
+          <svg className="logout-icono" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 16l4-4-4-4M19 12H9"fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span className="logout-texto">Cerrar Sesión</span>
         </button>
       </div>
     </header>

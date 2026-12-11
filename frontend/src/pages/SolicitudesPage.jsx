@@ -5,6 +5,7 @@ import { useApp } from '../hooks/useApp'
 import { useAuth } from '../hooks/useAuth'
 import { enlaceLlamar, enlaceWhatsApp } from '../utils/contacto'
 import { pesos } from '../utils/formato'
+import { confirmar } from '../utils/confirmar'
 import ConvertirModal from '../components/solicitudes/ConvertirModal'
 import AccionesCotizacion from '../components/sales/AccionesCotizacion'
 import './SolicitudesPage.css'
@@ -61,7 +62,8 @@ function Tarjeta({ s, esAdmin, alCambiar, alConvertir }) {
   }
 
   async function eliminar() {
-    if (!window.confirm(`¿Eliminar la solicitud de ${s.nombre}? Úsalo solo para spam o duplicados.`)) return
+    const ok = await confirmar(`¿Eliminar la solicitud de ${s.nombre}? Úsalo solo para spam o duplicados.`, { titulo: 'Eliminar solicitud', aceptar: 'Eliminar', peligro: true })
+    if (!ok) return
     try {
       await apiClient.delete(`/solicitudes/${s._id}`)
       agregarNotificacion('Solicitud eliminada', 'success')

@@ -15,6 +15,22 @@
   --wx-fondo: #f5f6fa;
   --wx-superficie: #ffffff;
 
+  /* Colores por función: cambian solos en el modo oscuro (ver más abajo) */
+  --wx-superficie-2: #f8f9fc;      /* encabezados de tabla, fondos suaves */
+  --wx-hover: #f3f4f8;
+  --wx-borde-fuerte: #c7ccd8;      /* bordes de campos y botones */
+  --wx-tenue: #B9B3CC;             /* ilustraciones apagadas */
+  --wx-titulo: var(--wx-morado);   /* títulos en color de marca */
+  --wx-acento: var(--wx-morado);   /* fondo de filtros activos (texto blanco) */
+  --wx-enlace: var(--wx-azul-700);
+  --wx-enlace-fuerte: var(--wx-azul-800);
+  --wx-resalte: var(--wx-azul-50); /* fondo de lo seleccionado */
+  --wx-exito: #08743C;
+  --wx-exito-fondo: #E7F7EE;
+  --wx-encabezado: rgba(255, 255, 255, 0.97);
+  --wx-grilla: #e8ebf1;
+  --wx-velo: rgba(26, 12, 61, 0.5);
+
   /* Colores de estado: reservados para alertas, siempre con ícono y texto */
   --wx-critica: #B42318;
   --wx-critica-fondo: #FEECEB;
@@ -23,7 +39,56 @@
   --wx-info: #005B82;
   --wx-info-fondo: #E6F5FC;
 
-  --wx-franja: linear-gradient(90deg, var(--wx-naranja) 0 33.3%, var(--wx-azul) 33.3% 66.6%, var(--wx-verde) 66.6% 100%);
+  /* Los cuatro colores del símbolo del logo y su fondo morado */
+  --wx-logo-naranja: #F6A21D;
+  --wx-logo-rojo: #E63A2E;
+  --wx-logo-azul: #1BA6D9;
+  --wx-logo-verde: #2EB34B;
+  --wx-franja: linear-gradient(90deg, var(--wx-logo-naranja) 0 25%, var(--wx-logo-rojo) 25% 50%, var(--wx-logo-azul) 50% 75%, var(--wx-logo-verde) 75% 100%);
+  --wx-fondo-logo: linear-gradient(180deg, #110D18 0%, #2A145D 55%, #4B3D88 100%);
+  color-scheme: light;
+}
+
+/* ── Modo oscuro ───────────────────────────────────────
+   index.html pone data-tema="oscuro" antes de dibujar la página (según la elección guardada
+   o la configuración del celular/PC); el botón de tema lo cambia (src/utils/tema.js). */
+:root[data-tema='oscuro'] {
+  --wx-texto: #ECE9F4;
+  --wx-texto-2: #ABA5BE;
+  --wx-borde: #2E2742;
+  --wx-fondo: #0F0B19;
+  --wx-superficie: #1A1528;
+
+  --wx-superficie-2: #221B33;
+  --wx-hover: #2A2240;
+  --wx-borde-fuerte: #4A4163;
+  --wx-tenue: #5E5576;
+  --wx-titulo: #D8CEF7;
+  --wx-acento: #5B45A8;
+  --wx-enlace: #6CC6F0;
+  --wx-enlace-fuerte: #8AD3F5;
+  --wx-resalte: rgba(27, 166, 217, 0.16);
+  --wx-exito: #6FD99C;
+  --wx-exito-fondo: rgba(46, 179, 75, 0.16);
+  --wx-encabezado: rgba(20, 15, 32, 0.95);
+  --wx-grilla: #2E2742;
+  --wx-velo: rgba(0, 0, 0, 0.65);
+  --wx-azul-50: rgba(27, 166, 217, 0.16);
+
+  --wx-critica: #FF9A8F;
+  --wx-critica-fondo: rgba(230, 58, 46, 0.18);
+  --wx-advertencia: #F5C46B;
+  --wx-advertencia-fondo: rgba(245, 162, 29, 0.16);
+  --wx-info: #7CCBF2;
+  --wx-info-fondo: rgba(27, 166, 217, 0.16);
+
+  color-scheme: dark;
+}
+
+/* Campos de formulario: toman los colores del tema (sin especificidad, cualquier regla propia gana) */
+:where(input, select, textarea) {
+  background-color: var(--wx-superficie);
+  color: inherit;
 }
 
 * {
@@ -50,65 +115,88 @@ select {
 }
 
 a {
-  color: var(--wx-azul-700);
+  color: var(--wx-enlace);
 }
 
-/* ── Marca ─────────────────────────────────────────── */
+/* ── Marca (logotipo) ─────────────────────────────── */
+/* Todo en em: el tamaño se cambia con font-size en .marca o en su contenedor */
 .marca {
   display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 1.1;
-}
-
-.marca-grupo {
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  align-items: center;
+  gap: 0.65em;
+  font-family: 'Montserrat', 'Inter', sans-serif;
+  font-weight: 500;
+  line-height: 1.2;
   text-transform: uppercase;
-  opacity: 0.85;
 }
 
-.marca-nombre {
-  font-size: 1.9rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+.marca-simbolo {
+  flex: none;
+  width: auto;
+  height: 2.7em;
+  aspect-ratio: 96 / 130;
+}
+
+.marca-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
 .marca-lema {
-  margin-top: 0.3rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.8;
+  margin-top: 0.55em;
+  font-size: max(0.43em, 0.66rem);
+  letter-spacing: 0.2em;
+  opacity: 0.85;
 }
 
-.marca-franja {
-  display: block;
-  width: 100%;
-  height: 3px;
-  margin-top: 0.45rem;
-  border-radius: 2px;
-  background: var(--wx-franja);
+/* Símbolo arriba y texto debajo, como en el logo */
+.marca-vertical {
+  flex-direction: column;
+  gap: 1em;
 }
+.marca-vertical .marca-simbolo { height: 3.4em; }
 
 .marca-clara { color: #fff; }
-.marca-oscura { color: var(--wx-morado); }
+.marca-oscura { color: var(--wx-titulo); }
 
+.marca-compacta { gap: 0.5em; }
+.marca-compacta .marca-simbolo { height: 1.8em; }
 .marca-compacta .marca-nombre {
-  font-size: 1.35rem;
   display: flex;
   align-items: baseline;
-  gap: 0.4rem;
+  gap: 0.4em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
-.marca-compacta .marca-franja { margin-top: 0.25rem; }
-
 .marca-erp {
-  font-size: 0.7rem;
+  font-size: 0.55em;
   font-weight: 600;
   letter-spacing: 0.1em;
   opacity: 0.75;
 }
+
+/* ── Botón de modo claro/oscuro ────────────────────── */
+.boton-tema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.boton-tema:hover { background: var(--wx-hover); }
+.boton-tema:focus-visible { outline: 3px solid var(--wx-azul); outline-offset: 2px; }
 
 /* ── Elementos comunes ─────────────────────────────── */
 .page-title {
@@ -140,8 +228,8 @@ a {
   align-items: center;
   gap: 0.35rem;
   padding: 0.45rem 0.9rem;
-  border: 1px solid #c5cad6;
-  background: #fff;
+  border: 1px solid var(--wx-borde-fuerte);
+  background: var(--wx-superficie);
   color: var(--wx-texto);
   border-radius: 6px;
   cursor: pointer;
@@ -149,7 +237,7 @@ a {
   text-decoration: none;
 }
 
-.btn:hover { background: #f3f4f8; }
+.btn:hover { background: var(--wx-hover); }
 
 .btn-primary {
   background: var(--wx-azul-700);
@@ -231,7 +319,7 @@ a {
 .tabla th {
   font-weight: 600;
   color: var(--wx-texto-2);
-  background: #f8f9fc;
+  background: var(--wx-superficie-2);
 }
 
 .tabla td.num,
@@ -248,4 +336,219 @@ a {
 .stock-bajo {
   color: var(--wx-advertencia);
   font-weight: 600;
+}
+
+/* ── Ventanas (modales) ────────────────────────────────
+   Un solo estilo para todas: formularios de ModuleCrud (.mc-modal), mantenimientos (.mt-modal),
+   cotización y solicitudes (.cot-modal) y confirmaciones (.wx-confirmar).
+   En computador van centradas; en celular salen desde abajo como una hoja. */
+.mc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--wx-velo);
+  backdrop-filter: blur(3px);
+  animation: wx-velo-entra 0.18s ease-out;
+}
+
+.mc-modal,
+.mt-modal,
+.cot-modal,
+.wx-confirmar {
+  position: relative;
+  color: var(--wx-texto);
+  /* Sobria: superficie lisa, borde suave y sombra (sin franjas de colores) */
+  background: var(--wx-superficie);
+  border: 1px solid var(--wx-borde);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 50px rgba(17, 8, 45, 0.28), 0 2px 6px rgba(17, 8, 45, 0.1);
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: wx-modal-entra 0.22s ease-out;
+}
+
+/* Barra de desplazamiento delgada, sin flechas y separada de las esquinas.
+   La barra normal de Windows (gris, con flechas) se dibuja encima de las esquinas y las deja cuadradas. */
+.mc-modal::-webkit-scrollbar,
+.mt-modal::-webkit-scrollbar,
+.cot-modal::-webkit-scrollbar {
+  width: 12px;
+}
+
+.mc-modal::-webkit-scrollbar-track,
+.mt-modal::-webkit-scrollbar-track,
+.cot-modal::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 16px 0;
+}
+
+.mc-modal::-webkit-scrollbar-thumb,
+.mt-modal::-webkit-scrollbar-thumb,
+.cot-modal::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--wx-texto-2) 35%, transparent);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+}
+
+.mc-modal::-webkit-scrollbar-thumb:hover,
+.mt-modal::-webkit-scrollbar-thumb:hover,
+.cot-modal::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--wx-texto-2) 60%, transparent);
+}
+
+/* Firefox no tiene ::-webkit-scrollbar: barra delgada estándar (Firefox ya la recorta en las esquinas) */
+@supports not selector(::-webkit-scrollbar) {
+  .mc-modal,
+  .mt-modal,
+  .cot-modal {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--wx-texto-2) 40%, transparent) transparent;
+  }
+}
+
+.mc-modal h2,
+.mt-modal h2,
+.cot-modal h2,
+.wx-confirmar h2 {
+  color: var(--wx-titulo);
+}
+
+/* Formularios largos: los botones (Cancelar / Guardar) quedan fijos abajo, siempre a la vista */
+.mc-modal,
+.cot-modal {
+  padding-bottom: 0;
+}
+
+.mc-footer,
+.cot-modal-pie {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--wx-superficie);
+  padding-bottom: 1.25rem;
+}
+
+/* Campos y botones dentro de las ventanas: también redondeados */
+:is(.mc-modal, .mt-modal, .cot-modal) :is(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+  border-radius: 10px;
+}
+
+:is(.mc-modal, .mt-modal, .cot-modal, .wx-confirmar) button {
+  border-radius: 10px;
+}
+
+/* Confirmaciones (reemplazan a window.confirm) */
+.wx-confirmar-velo { z-index: 60; }
+
+.wx-confirmar {
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.wx-confirmar h2 { font-size: 1.15rem; }
+.wx-confirmar p { color: var(--wx-texto-2); line-height: 1.5; }
+
+.wx-confirmar-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--wx-info);
+  background: var(--wx-info-fondo);
+}
+.wx-confirmar-icono.peligro { color: var(--wx-critica); background: var(--wx-critica-fondo); }
+
+.wx-confirmar-pie {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  margin-top: 0.6rem;
+}
+.wx-confirmar-pie .btn { flex: 1; justify-content: center; padding: 0.65rem 1rem; }
+
+/* Botón rojo para eliminar (texto blanco legible en los dos temas) */
+.btn-peligro { background: #B42318; border-color: #B42318; color: #fff; }
+.btn-peligro:hover { background: #912018; }
+
+@keyframes wx-velo-entra {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes wx-modal-entra {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes wx-hoja-entra {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+/* Celular: la ventana sale desde abajo, ocupa el ancho y deja ver un borde redondeado arriba */
+@media (max-width: 600px) {
+  .mc-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .mc-modal,
+  .mt-modal,
+  .cot-modal {
+    width: 100%;
+    max-height: 92vh;
+    max-height: 92dvh;
+    border-radius: 20px 20px 0 0;
+    border-bottom: 0;
+    padding: 1.5rem 1.1rem calc(1.25rem + env(safe-area-inset-bottom));
+    animation: wx-hoja-entra 0.25s ease-out;
+  }
+
+  .mc-modal { grid-template-columns: 1fr; }
+
+  .mc-modal,
+  .cot-modal {
+    padding-bottom: 0;
+  }
+
+  .mc-footer,
+  .cot-modal-pie {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+
+  .mc-footer .mc-primary,
+  .cot-modal-pie .btn-primary {
+    flex: 1;
+    justify-content: center;
+  }
+
+  /* Las confirmaciones siguen centradas: son cortas */
+  .wx-confirmar-velo { align-items: center; padding: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-overlay,
+  .mc-modal,
+  .mt-modal,
+  .cot-modal,
+  .wx-confirmar {
+    animation: none;
+  }
 }

@@ -1,4 +1,12 @@
+const path = require('path')
 const nodemailer = require('nodemailer')
+
+// Símbolo del logo para los correos: Gmail no muestra SVG, así que va como PNG incrustado (cid).
+// enviarCorreo lo adjunta solo cuando el HTML usa logoCorreo().
+const LOGO_CID = 'logo-wiclatex'
+const LOGO_ADJUNTO = { filename: 'wiclatex.png', path: path.join(__dirname, '../assets/simbolo-wiclatex.png'), cid: LOGO_CID }
+const logoCorreo = (alto = 44) =>
+  `<img src="cid:${LOGO_CID}" alt="" width="${Math.round((alto * 120) / 163)}" height="${alto}" style="display:block;border:0">`
 
 // Valores de ejemplo del .env: mientras sigan ahí, el correo se considera sin configurar
 const EJEMPLOS = ['tu_correo', 'tu_contraseña', 'pega_aqui']
@@ -71,9 +79,9 @@ async function enviarCorreo({ para, asunto, texto, html, nombre = 'WICLATEX ERP'
     subject: asunto,
     text: texto,
     html,
-    attachments: adjuntos
+    attachments: [...(adjuntos || []), ...(html?.includes(`cid:${LOGO_CID}`) ? [LOGO_ADJUNTO] : [])]
   })
   return { enviado: true }
 }
 
-module.exports = { enviarCorreo, correoConfigurado, crearTransporte, destinatarios, remitente, explicarError }
+module.exports = { enviarCorreo, correoConfigurado, crearTransporte, destinatarios, remitente, explicarError, logoCorreo }

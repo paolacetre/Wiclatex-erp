@@ -2,16 +2,10 @@
 .cot-acciones .btn { white-space: nowrap; }
 .cot-compactas .btn { padding: 0.35rem 0.6rem; font-size: 0.85rem; }
 
-/* Fuera de .mc-page (p. ej. en Solicitudes) los botones usan .btn de App.css */
-.mc-overlay { position: fixed; inset: 0; background: rgba(26, 12, 61, 0.5); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 1rem; }
-
+/* Fuera de .mc-page (p. ej. en Solicitudes) los botones usan .btn de App.css.
+   Fondo, bordes redondeados y sombra de las ventanas: en styles/App.css (Ventanas) */
 .cot-modal {
-  background: #fff;
-  border-radius: 10px;
-  padding: 1.5rem;
-  width: min(560px, 94vw);
-  max-height: 90vh;
-  overflow-y: auto;
+  width: min(560px, 100%);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -22,15 +16,15 @@
 .cot-modal textarea,
 .cot-modal select {
   padding: 0.55rem 0.7rem;
-  border: 1px solid #c9cfdb;
+  border: 1px solid var(--wx-borde-fuerte);
   border-radius: 6px;
   font: inherit;
   width: 100%;
 }
 .cot-modal textarea { resize: vertical; }
-.cot-modal-pie { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.75rem; }
+.cot-modal-pie { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--wx-borde); }
 .cot-error { background: var(--wx-critica-fondo); color: var(--wx-critica); border-radius: 6px; padding: 0.55rem 0.75rem; }
 
 /* Dentro de las tablas de ModuleCrud, ".mc-page button" pinta todos los botones de blanco */
-.mc-page .btn-primary { background: var(--wx-azul-700); border-color: var(--wx-azul-700); color: #fff; }
+.mc-page .btn-primary { background: var(--wx-azul-700); border-color: var(--wx-enlace); color: #fff; }
 .mc-page .btn-primary:hover { background: var(--wx-azul-800); }

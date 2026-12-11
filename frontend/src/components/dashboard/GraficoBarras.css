@@ -16,7 +16,7 @@
   font-size: 0.92rem;
   border: 1px dashed var(--wx-borde);
   border-radius: 8px;
-  background: #fafbfd;
+  background: var(--wx-superficie-2);
 }
 
 .grafico-datos {
@@ -26,12 +26,12 @@
 
 .grafico-datos summary {
   cursor: pointer;
-  color: var(--wx-azul-700);
+  color: var(--wx-enlace);
   margin-bottom: 0.5rem;
 }
 
 .graf-tooltip {
-  background: #fff;
+  background: var(--wx-superficie);
   border: 1px solid var(--wx-borde);
   border-radius: 8px;
   padding: 0.55rem 0.75rem;

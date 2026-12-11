@@ -5,6 +5,7 @@ import { useApp } from '../hooks/useApp'
 import MantenimientosModal from '../components/installations/MantenimientosModal'
 import AvisoApp from '../components/movil/AvisoApp'
 import { diasHasta, hoyISO } from '../utils/formato'
+import { confirmar } from '../utils/confirmar'
 import { enlaceLlamar, enlaceMapa, enlaceWhatsApp } from '../utils/contacto'
 import './AgendaPage.css'
 
@@ -147,7 +148,8 @@ export default function AgendaPage() {
   }
 
   async function completarInstalacion(evento) {
-    if (!window.confirm(`¿Marcar como completada la ${evento.titulo.toLowerCase()}?`)) return
+    const ok = await confirmar(`¿Marcar como completada la ${evento.titulo.toLowerCase()}?`, { titulo: 'Completar instalación', aceptar: 'Sí, completada' })
+    if (!ok) return
     try {
       await apiClient.put(`/installations/${evento.instalacion_id}`, { estado: 'Completada' })
       agregarNotificacion('Instalación marcada como completada. Recuerda programar su próximo mantenimiento.', 'success', 7000)

@@ -3,7 +3,7 @@ const router = express.Router()
 const Sale = require('../models/Sale')
 const Product = require('../models/Product')
 const { generarPdfVenta, pesos } = require('../services/cotizacionPdf')
-const { enviarCorreo, correoConfigurado, explicarError } = require('../utils/correo')
+const { enviarCorreo, correoConfigurado, explicarError, logoCorreo } = require('../utils/correo')
 
 const idDe = (v) => String(v && v._id ? v._id : v)
 
@@ -117,8 +117,10 @@ router.post('/:id/enviar', async (req, res) => {
       'Quedamos atentos a cualquier inquietud.\n\nCordialmente,\n' + empresa
     const escapar = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
     const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#1f2937;max-width:560px">
-      <div style="font-size:20px;font-weight:bold;color:#2A145D;letter-spacing:1px">${escapar(empresa)}</div>
-      <div style="height:4px;width:140px;margin:6px 0 18px;background:linear-gradient(90deg,#F54A1B 0 33%,#0097D8 33% 66%,#0FA958 66%)"></div>
+      <table role="presentation" style="border-collapse:collapse;margin:0 0 18px"><tr>
+        <td style="padding:0 12px 0 0;vertical-align:middle">${logoCorreo(40)}</td>
+        <td style="vertical-align:middle;font-size:20px;font-weight:bold;color:#2A145D;letter-spacing:1px">${escapar(empresa)}</td>
+      </tr></table>
       ${escapar(cuerpo).replace(/\n/g, '<br>')}
       <p style="margin-top:20px;font-size:13px;color:#5b6474">📎 ${escapar(r.archivo)}</p></div>`
 

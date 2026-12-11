@@ -2,16 +2,24 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Modo claro/oscuro antes de dibujar la página (sin destello blanco). Lo mantiene src/utils/tema.js
+      (function () {
+        var tema = null
+        try { tema = localStorage.getItem('tema') } catch (e) {}
+        if (tema !== 'claro' && tema !== 'oscuro') tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro'
+        document.documentElement.setAttribute('data-tema', tema)
+      })()
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <meta name="theme-color" content="#2A145D" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WICLATEX ERP - Innovación en Telas de Punto</title>
+    <title>WICLATEX · Innovación en telas de punto</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>

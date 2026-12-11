@@ -1,10 +1,6 @@
+/* Fondo, bordes redondeados y sombra de las ventanas: en styles/App.css (Ventanas) */
 .mt-modal {
-  background: #fff;
-  border-radius: 10px;
-  padding: 1.5rem;
-  width: min(820px, 95vw);
-  max-height: 90vh;
-  overflow-y: auto;
+  width: min(820px, 100%);
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -33,8 +29,8 @@
   gap: 0.75rem 1rem;
   padding: 1rem;
   border: 1px solid var(--wx-borde);
-  border-radius: 8px;
-  background: #fafbfd;
+  border-radius: 14px;
+  background: var(--wx-superficie-2);
 }
 
 .mt-form h3 { grid-column: 1 / -1; }
@@ -52,11 +48,11 @@
 .mt-form select,
 .mt-form textarea {
   padding: 0.45rem 0.6rem;
-  border: 1px solid #c9cfdb;
+  border: 1px solid var(--wx-borde-fuerte);
   border-radius: 6px;
   font: inherit;
   color: var(--wx-texto);
-  background: #fff;
+  background: var(--wx-superficie);
 }
 
 .mt-ancho { grid-column: 1 / -1; }

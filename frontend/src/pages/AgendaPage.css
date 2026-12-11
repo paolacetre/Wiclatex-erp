@@ -15,10 +15,10 @@
 
 .agenda-rangos {
   display: inline-flex;
-  border: 1px solid #c5cad6;
+  border: 1px solid var(--wx-borde-fuerte);
   border-radius: 999px;
   overflow: hidden;
-  background: #fff;
+  background: var(--wx-superficie);
 }
 
 .agenda-rango {
@@ -32,7 +32,7 @@
 }
 
 .agenda-rango + .agenda-rango {
-  border-left: 1px solid #c5cad6;
+  border-left: 1px solid var(--wx-borde-fuerte);
 }
 
 .agenda-rango.activo {
@@ -73,7 +73,7 @@
 }
 
 .evento-instalacion { border-left-color: var(--wx-verde); }
-.evento-entrega { border-left-color: var(--wx-morado); }
+.evento-entrega { border-left-color: var(--wx-titulo); }
 .evento-capacitacion { border-left-color: #8a92a3; }
 .evento-vencido { border-left-color: var(--wx-critica); }
 

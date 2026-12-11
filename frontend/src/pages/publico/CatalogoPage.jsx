@@ -21,6 +21,8 @@ export default function CatalogoPage() {
   const [intento, setIntento] = useState(0)
 
   const tipo = params.get('tipo') || ''
+  // Tipo de accesorio (Agujas, Hilos…): solo cuenta dentro de "Accesorios"
+  const categoria = tipo === 'Accesorio' ? params.get('categoria') || '' : ''
   // El texto vive en la página (escribir rápido no pierde letras) y se copia a la URL para poder compartirla
   const [q, setQ] = useState(() => params.get('q') || '')
 
@@ -47,8 +49,18 @@ export default function CatalogoPage() {
     const nuevos = new URLSearchParams(params)
     if (valor) nuevos.set(clave, valor)
     else nuevos.delete(clave)
+    // Al cambiar entre Máquinas / Accesorios se quita el tipo de accesorio elegido
+    if (clave === 'tipo') nuevos.delete('categoria')
     setParams(nuevos, { replace: true })
   }
+
+  const categorias = useMemo(
+    () =>
+      [...new Set((productos || []).filter((p) => p.tipo === 'Accesorio' && p.categoria).map((p) => p.categoria))].sort((a, b) =>
+        a.localeCompare(b, 'es')
+      ),
+    [productos]
+  )
 
   const visibles = useMemo(() => {
     if (!productos) return []
@@ -56,11 +68,13 @@ export default function CatalogoPage() {
     return productos.filter(
       (p) =>
         (!tipo || p.tipo === tipo) &&
-        (!busqueda || normalizar(`${p.nombre} ${p.descripcion} ${p.codigo_producto} ${p.tipo}`).includes(busqueda))
+        (!categoria || p.categoria === categoria) &&
+        (!busqueda || normalizar(`${p.nombre} ${p.descripcion} ${p.codigo_producto} ${p.tipo} ${p.categoria || ''}`).includes(busqueda))
     )
-  }, [productos, q, tipo])
+  }, [productos, q, tipo, categoria])
 
   const cuenta = (t) => (productos || []).filter((p) => !t || p.tipo === t).length
+  const cuentaCategoria = (c) => (productos || []).filter((p) => p.tipo === 'Accesorio' && (!c || p.categoria === c)).length
 
   return (
     <div className="pub-contenedor pub-pagina">
@@ -87,6 +101,23 @@ export default function CatalogoPage() {
         </div>
       </div>
 
+      {tipo === 'Accesorio' && categorias.length > 0 && (
+        <div className="pub-chips pub-chips-sub" role="group" aria-label="Filtrar por tipo de accesorio">
+          <span className="pub-chips-titulo">Tipo de accesorio:</span>
+          {[['', 'Todos'], ...categorias.map((c) => [c, c])].map(([valor, texto]) => (
+            <button
+              key={texto}
+              type="button"
+              className={`pub-chip ${categoria === valor ? 'activo' : ''}`}
+              aria-pressed={categoria === valor}
+              onClick={() => cambiar('categoria', valor)}
+            >
+              {texto} <span className="pub-chip-cuenta">{cuentaCategoria(valor)}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
       {error && (
         <div className="pub-aviso pub-aviso-error" role="alert">
           <p>{error}</p>
@@ -108,7 +139,7 @@ export default function CatalogoPage() {
         <div className="pub-aviso">
           <p>
             No encontramos {q ? `productos con “${q}”` : 'productos'}
-            {tipo ? ` en ${tipo === 'Máquina' ? 'máquinas' : 'accesorios'}` : ''}.
+            {tipo ? ` en ${categoria ? categoria.toLowerCase() : tipo === 'Máquina' ? 'máquinas' : 'accesorios'}` : ''}.
           </p>
           <button type="button" className="pub-boton pub-boton-secundario" onClick={verTodos}>Ver todos</button>
         </div>

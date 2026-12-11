@@ -13,6 +13,7 @@
 .header-marca {
   color: inherit;
   text-decoration: none;
+  font-size: 1.25rem;
 }
 
 .header-right {
@@ -34,7 +35,8 @@
   transition: background 0.2s;
 }
 
-.header-alertas:hover {
+.header-alertas:hover,
+.header .boton-tema:hover {
   background: rgba(255, 255, 255, 0.12);
 }
 
@@ -127,8 +129,11 @@
   background: rgba(255, 255, 255, 0.22);
 }
 
+.logout-icono { display: none; }
+
 @media (max-width: 768px) {
   .header { padding: 0 1rem; }
+  .header-marca { font-size: 1rem; }
   .header-right { gap: 0.5rem; }
   .user-info,
   .sin-conexion-detalle { display: none; }
@@ -138,4 +143,20 @@
     font-size: 0.8rem;
     white-space: nowrap;
   }
+}
+
+/* Celulares: "Cerrar sesión" solo con ícono para que quepan el logo y los botones */
+@media (max-width: 480px) {
+  .logout-texto { display: none; }
+  .logout-icono { display: block; }
+  .logout-btn { padding: 0.45rem; }
+}
+
+/* Celulares angostos: sin "ERP" y botones un poco más compactos */
+@media (max-width: 420px) {
+  .header { padding: 0 0.75rem; }
+  .header-right { gap: 0.35rem; }
+  .header-marca .marca-erp { display: none; }
+  .header-alertas,
+  .header .boton-tema { width: 36px; height: 36px; }
 }

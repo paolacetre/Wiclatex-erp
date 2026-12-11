@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import apiClient, { textoError } from '../../services/apiClient'
 import { useApp } from '../../hooks/useApp'
 import { pesos, documento } from '../../utils/formato'
+import { useTeclaEscape } from '../../hooks/useTeclaEscape'
 import AccionesCotizacion from '../sales/AccionesCotizacion'
 
 const TIPOS_DOCUMENTO = ['NIT', 'Cédula de ciudadanía', 'Cédula de extranjería', 'Pasaporte']
@@ -84,11 +85,12 @@ export default function ConvertirModal({ solicitudId, alCerrar, alConvertir }) {
   }
 
   const cerrar = () => !guardando && alCerrar()
+  useTeclaEscape(true, cerrar)
 
   if (creada) {
     return (
       <div className="mc-overlay" onClick={cerrar}>
-        <div className="cot-modal sol-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-labelledby="sol-creada">
+        <div className="cot-modal sol-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="sol-creada">
           <div className="sol-creada">
             <div className="sol-creada-icono" aria-hidden="true">✓</div>
             <h2 id="sol-creada">Cotización N° {creada.venta.numero_venta} creada</h2>
@@ -108,7 +110,7 @@ export default function ConvertirModal({ solicitudId, alCerrar, alConvertir }) {
 
   return (
     <div className="mc-overlay" onClick={cerrar}>
-      <form className="cot-modal sol-modal" onClick={(e) => e.stopPropagation()} onSubmit={crear} aria-labelledby="sol-convertir">
+      <form className="cot-modal sol-modal" onClick={(e) => e.stopPropagation()} onSubmit={crear} role="dialog" aria-modal="true" aria-labelledby="sol-convertir">
         <h2 id="sol-convertir">Crear cotización</h2>
         {!datos && !error && <p className="texto-secundario">Cargando…</p>}
         {datos && nuevo && (

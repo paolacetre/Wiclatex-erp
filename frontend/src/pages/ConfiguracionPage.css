@@ -14,7 +14,7 @@
 .cfg-campo textarea,
 .cfg-servicio input {
   padding: 0.5rem 0.65rem;
-  border: 1px solid #c9cfdb;
+  border: 1px solid var(--wx-borde-fuerte);
   border-radius: 6px;
   font: inherit;
   width: 100%;
@@ -39,7 +39,7 @@
   gap: 1rem;
   flex-wrap: wrap;
   padding: 0.85rem 1rem;
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--wx-encabezado);
   border: 1px solid var(--wx-borde);
   border-radius: 10px;
   box-shadow: 0 -4px 16px rgba(26, 12, 61, 0.08);

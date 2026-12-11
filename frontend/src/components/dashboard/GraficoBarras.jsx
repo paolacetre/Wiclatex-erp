@@ -2,10 +2,11 @@ import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Toolti
 import './GraficoBarras.css'
 
 // Una sola serie → un solo color (azul corporativo). Texto siempre en tonos de texto, nunca en el color de la barra.
-const AZUL = '#0097D8'
-const GRILLA = '#e8ebf1'
-const EJE = '#5b6474'
-const TEXTO = '#1f2937'
+// Colores del tema (variables CSS de App.css): cambian solos en el modo oscuro
+const AZUL = 'var(--wx-azul)'
+const GRILLA = 'var(--wx-grilla)'
+const EJE = 'var(--wx-texto-2)'
+const TEXTO = 'var(--wx-texto)'
 
 const identidad = (v) => v
 
@@ -88,7 +89,7 @@ export default function GraficoBarras({
                 <XAxis
                   dataKey={categoria}
                   tickLine={false}
-                  axisLine={{ stroke: '#cfd4de' }}
+                  axisLine={{ stroke: 'var(--wx-borde-fuerte)' }}
                   tick={{ fill: EJE, fontSize: 12 }}
                   tickFormatter={formatoCategoria}
                 />

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { usePublico } from '../../hooks/usePublico'
 import { pesos } from '../../utils/formato'
+import { textoTipoProducto } from '../../utils/categorias'
 import { SinFoto } from './Iconos'
 
 export function Precio({ producto }) {
@@ -28,7 +29,7 @@ export default function TarjetaProducto({ producto }) {
         {producto.destacado && <span className="pub-etiqueta-destacado">★ Destacado</span>}
       </Link>
       <div className="pub-tarjeta-cuerpo">
-        <span className="pub-tipo">{producto.tipo}</span>
+        <span className="pub-tipo">{textoTipoProducto(producto)}</span>
         <h3>
           <Link to={`/catalogo/${producto._id}`}>{producto.nombre}</Link>
         </h3>

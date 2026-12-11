@@ -5,7 +5,7 @@ import { useTitulo } from '../../hooks/useTitulo'
 import { obtenerCatalogo } from '../../services/publico'
 import { enlaceWhatsApp } from '../../utils/contacto'
 import TarjetaProducto from '../../components/publico/TarjetaProducto'
-import { Tejido } from '../../components/publico/Iconos'
+import Marca from '../../components/common/Marca'
 
 const ICONOS_SERVICIO = ['⚙️', '🏭', '🔧', '📚', '🎨', '🚚']
 
@@ -27,7 +27,6 @@ export default function InicioPage() {
       <section className="pub-hero">
         <div className="pub-contenedor pub-hero-fila">
           <div className="pub-hero-texto">
-            <p className="pub-hero-antetitulo">{sitio.empresa?.nombre || 'WICLATEX'}</p>
             <h1>{sitio.web.titulo}</h1>
             {sitio.web.subtitulo && <p className="pub-hero-subtitulo">{sitio.web.subtitulo}</p>}
             <div className="pub-hero-acciones">
@@ -36,7 +35,7 @@ export default function InicioPage() {
             </div>
           </div>
           <div className="pub-hero-arte">
-            <Tejido />
+            <Marca vertical lema />
           </div>
         </div>
       </section>

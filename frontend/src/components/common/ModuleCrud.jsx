@@ -3,6 +3,8 @@ import apiClient from '../../services/apiClient'
 import { useApp } from '../../hooks/useApp'
 import { useAuth } from '../../hooks/useAuth'
 import { pesos } from '../../utils/formato'
+import { confirmar } from '../../utils/confirmar'
+import { useTeclaEscape } from '../../hooks/useTeclaEscape'
 import './ModuleCrud.css'
 
 const idDe = (v) => (v && typeof v === 'object' ? v._id : v) || ''
@@ -55,10 +57,18 @@ function desdeRegistro(campos, registro) {
   return valores
 }
 
+// Campo con condición (p. ej. "Tipo de accesorio" solo si el producto es un accesorio)
+const seMuestra = (c, valores) => !c.mostrarSi || c.mostrarSi(valores || {})
+
 function aPayload(campos, valores) {
   const datos = {}
   campos.forEach((c) => {
     const v = valores[c.name]
+    // Campo oculto por su condición: se envía vacío para que no quede un valor viejo
+    if (!seMuestra(c, valores)) {
+      datos[c.name] = c.type === 'number' ? undefined : ''
+      return
+    }
     if (c.type === 'number') datos[c.name] = v === '' ? undefined : Number(v)
     else if (c.type === 'tags') datos[c.name] = v.split(',').map((t) => t.trim()).filter(Boolean)
     else if (c.type === 'specs') datos[c.name] = textoASpecs(v)
@@ -86,7 +96,9 @@ export default function ModuleCrud({
   preparar = (d) => d,
   eliminarEtiqueta = 'Eliminar',
   // (registro, recargar) => botones adicionales para cada fila
-  accionesExtra = null
+  accionesExtra = null,
+  // (registros) => [{ titulo?, opciones: [{ clave, etiqueta, aplica(registro) }] }]: botones para filtrar la tabla
+  filtros = null
 }) {
   const { agregarNotificacion } = useApp()
   const { usuario } = useAuth()
@@ -95,10 +107,13 @@ export default function ModuleCrud({
   const [registros, setRegistros] = useState([])
   const [cargando, setCargando] = useState(true)
   const [busqueda, setBusqueda] = useState('')
+  const [filtro, setFiltro] = useState('')
   const [formulario, setFormulario] = useState(null)
   const [editandoId, setEditandoId] = useState(null)
   const [viendo, setViendo] = useState(null)
   const [guardando, setGuardando] = useState(false)
+  useTeclaEscape(Boolean(viendo), () => setViendo(null))
+  useTeclaEscape(Boolean(formulario) && !guardando, () => setFormulario(null))
   const [opciones, setOpciones] = useState({})
 
   const mensajeError = (err) => err.response?.data?.error || err.message || 'Error inesperado'
@@ -134,11 +149,20 @@ export default function ModuleCrud({
     })
   }, [campos])
 
+  const gruposFiltro = useMemo(
+    () => (filtros ? filtros(registros).filter((g) => g.opciones.length) : []),
+    [filtros, registros]
+  )
+  // Si el filtro elegido ya no existe (p. ej. se borró el último producto de ese tipo), se ven todos
+  const opcionFiltro = gruposFiltro.flatMap((g) => g.opciones).find((o) => o.clave === filtro)
+  const filtroActivo = opcionFiltro ? filtro : ''
+
   const filtrados = useMemo(() => {
+    const base = opcionFiltro ? registros.filter(opcionFiltro.aplica) : registros
     const q = busqueda.trim().toLowerCase()
-    if (!q) return registros
-    return registros.filter((r) => JSON.stringify(r).toLowerCase().includes(q))
-  }, [registros, busqueda])
+    if (!q) return base
+    return base.filter((r) => JSON.stringify(r).toLowerCase().includes(q))
+  }, [registros, busqueda, opcionFiltro])
 
   function nuevo() {
     const base = {}
@@ -160,7 +184,7 @@ export default function ModuleCrud({
     e.preventDefault()
     setGuardando(true)
     try {
-      const datos = preparar(aPayload(campos, formulario), { usuario, editando: !!editandoId })
+      const datos = preparar(aPayload(campos, formulario), { usuario, editando: !!editandoId, registros })
       if (editandoId) await apiClient.put(`${endpoint}/${editandoId}`, datos)
       else await apiClient.post(endpoint, datos)
       agregarNotificacion(`${singular} guardado correctamente`, 'success')
@@ -174,7 +198,8 @@ export default function ModuleCrud({
   }
 
   async function eliminar(registro) {
-    if (!window.confirm(`¿${eliminarEtiqueta} este registro?`)) return
+    const ok = await confirmar(`¿${eliminarEtiqueta} este registro?`, { titulo: `${eliminarEtiqueta} ${singular}`, aceptar: eliminarEtiqueta, peligro: true })
+    if (!ok) return
     try {
       await apiClient.delete(`${endpoint}/${registro._id}`)
       agregarNotificacion('Operación realizada', 'success')
@@ -404,8 +429,12 @@ export default function ModuleCrud({
       )
     }
     const tipo = c.type === 'number' ? 'number' : c.type === 'date' ? 'date' : c.type === 'email' ? 'email' : c.type === 'password' ? 'password' : 'text'
+    // Sugerencias para escribir (se puede elegir una o escribir otra)
+    const sugerencias = typeof c.sugerencias === 'function' ? c.sugerencias(registros) : c.sugerencias
     return (
+      <>
       <input
+        list={sugerencias ? `${c.name}-sugerencias` : undefined}
         {...comunes}
         required={c.type === 'password' ? !editandoId : c.required}
         placeholder={c.type === 'password' && editandoId ? 'Dejar vacío para no cambiar' : c.placeholder}
@@ -416,8 +445,26 @@ export default function ModuleCrud({
         value={valor}
         onChange={(e) => cambiar(c.name, e.target.value)}
       />
+      {sugerencias && (
+        <datalist id={`${c.name}-sugerencias`}>
+          {sugerencias.map((s) => <option key={s} value={s} />)}
+        </datalist>
+      )}
+      </>
     )
   }
+
+  const chipFiltro = (clave, etiqueta, cantidad) => (
+    <button
+      key={clave || 'todos'}
+      type="button"
+      className={`mc-chip ${filtroActivo === clave ? 'activo' : ''}`}
+      aria-pressed={filtroActivo === clave}
+      onClick={() => setFiltro(clave)}
+    >
+      {etiqueta} <span className="mc-chip-n">{cantidad}</span>
+    </button>
+  )
 
   return (
     <div className="mc-page">
@@ -435,7 +482,19 @@ export default function ModuleCrud({
       </div>
 
       {cargando && <p>Cargando...</p>}
-      {!cargando && filtrados.length === 0 && <p>No hay registros.</p>}
+      {gruposFiltro.length > 0 && registros.length > 0 && (
+        <div className="mc-filtros">
+          {gruposFiltro.map((g, i) => (
+            <div className="mc-filtro-grupo" role="group" aria-label={g.titulo || 'Filtrar'} key={g.titulo || i}>
+              {g.titulo && <span className="mc-filtro-titulo">{g.titulo}</span>}
+              {i === 0 && chipFiltro('', 'Todos', registros.length)}
+              {g.opciones.map((o) => chipFiltro(o.clave, o.etiqueta, registros.filter(o.aplica).length))}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {!cargando && filtrados.length === 0 && <p>No hay registros{registros.length ? ' con este filtro' : ''}.</p>}
 
       {!cargando && filtrados.length > 0 && (
         <div className="mc-table-wrap">
@@ -469,9 +528,9 @@ export default function ModuleCrud({
 
       {viendo && (
         <div className="mc-overlay" onClick={() => setViendo(null)}>
-          <div className="mc-modal" onClick={(e) => e.stopPropagation()}>
-            <h2>Detalle de {singular}</h2>
-            {campos.filter((c) => c.type !== 'password').map((c) => (
+          <div className="mc-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="mc-ver-titulo">
+            <h2 id="mc-ver-titulo">Detalle de {singular}</h2>
+            {campos.filter((c) => c.type !== 'password' && seMuestra(c, viendo)).map((c) => (
               <div className={`mc-field ${ANCHOS.includes(c.type) || c.ancho ? 'mc-wide' : ''}`} key={c.name}>
                 <label>{c.label}</label>
                 <div className="mc-view-value">{textoVista(c, viendo)}</div>
@@ -487,9 +546,9 @@ export default function ModuleCrud({
 
       {formulario && (
         <div className="mc-overlay" onClick={() => !guardando && setFormulario(null)}>
-          <form className="mc-modal" onClick={(e) => e.stopPropagation()} onSubmit={guardar}>
-            <h2>{editandoId ? 'Editar' : 'Nuevo'} {singular}</h2>
-            {campos.map((c) => (
+          <form className="mc-modal" onClick={(e) => e.stopPropagation()} onSubmit={guardar} role="dialog" aria-modal="true" aria-labelledby="mc-form-titulo">
+            <h2 id="mc-form-titulo">{editandoId ? 'Editar' : 'Nuevo'} {singular}</h2>
+            {campos.filter((c) => seMuestra(c, formulario)).map((c) => (
               <div className={`mc-field ${ANCHOS.includes(c.type) || c.ancho ? 'mc-wide' : ''}`} key={c.name}>
                 <label htmlFor={c.name}>{c.label}{c.required ? ' *' : ''}</label>
                 {renderCampo(c)}

@@ -1,7 +1,20 @@
 import { useEffect, useState } from 'react'
 import { alCambiarInstalable, enModoApp, instalarApp, puedeInstalar } from '../../services/appMovil'
 import { useNotificacionesPush } from '../../hooks/useNotificacionesPush'
+import { useTema } from '../../utils/tema'
 import './Movil.css'
+
+const OPCIONES_TEMA = [
+  ['auto', 'Automático'],
+  ['claro', 'Claro'],
+  ['oscuro', 'Oscuro']
+]
+
+const TEXTO_TEMA = {
+  auto: 'Igual que el celular o el computador: oscuro cuando el sistema está en modo oscuro.',
+  claro: 'Siempre en modo claro en este dispositivo.',
+  oscuro: 'Siempre en modo oscuro en este dispositivo.'
+}
 
 function textoNotificaciones(estado) {
   switch (estado) {
@@ -20,9 +33,10 @@ function textoNotificaciones(estado) {
   }
 }
 
-// Panel de "Mi perfil": instalar la app y activar notificaciones en ESTE celular/navegador
+// Panel de "Mi perfil": instalar la app, activar notificaciones y elegir claro/oscuro en ESTE celular/navegador
 export default function AppEnEsteDispositivo() {
   const push = useNotificacionesPush()
+  const tema = useTema()
   const [instalable, setInstalable] = useState(puedeInstalar())
   const instalada = enModoApp()
 
@@ -30,7 +44,7 @@ export default function AppEnEsteDispositivo() {
 
   return (
     <section className="panel app-dispositivo">
-      <h2>📱 App y notificaciones en este dispositivo</h2>
+      <h2>📱 App, notificaciones y apariencia en este dispositivo</h2>
 
       <div className="app-fila">
         <div>
@@ -79,6 +93,27 @@ export default function AppEnEsteDispositivo() {
             </>
           )}
           {push.estado === 'bloqueado' && <span className="nivel nivel-advertencia">⚠ Bloqueadas</span>}
+        </div>
+      </div>
+
+      <div className="app-fila">
+        <div>
+          <div className="app-fila-titulo" id="titulo-apariencia">Apariencia</div>
+          <p className="texto-secundario">{TEXTO_TEMA[tema.preferencia]}</p>
+        </div>
+        <div className="selector-tema" role="radiogroup" aria-labelledby="titulo-apariencia">
+          {OPCIONES_TEMA.map(([valor, etiqueta]) => (
+            <label key={valor} className={tema.preferencia === valor ? 'activo' : ''}>
+              <input
+                type="radio"
+                name="tema"
+                value={valor}
+                checked={tema.preferencia === valor}
+                onChange={() => tema.cambiar(valor)}
+              />
+              {etiqueta}
+            </label>
+          ))}
         </div>
       </div>
     </section>

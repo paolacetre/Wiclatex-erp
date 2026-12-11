@@ -1,6 +1,6 @@
 .sidebar {
   width: 250px;
-  background: #fff;
+  background: var(--wx-superficie);
   border-right: 1px solid var(--wx-borde);
   height: calc(100vh - 70px);
   position: fixed;
@@ -28,13 +28,13 @@
 }
 
 .nav-item:hover {
-  background: #f3f4f8;
+  background: var(--wx-hover);
 }
 
 .nav-item.active {
   background: var(--wx-azul-50);
   border-left-color: var(--wx-azul);
-  color: var(--wx-azul-800);
+  color: var(--wx-enlace-fuerte);
   font-weight: 600;
 }
 

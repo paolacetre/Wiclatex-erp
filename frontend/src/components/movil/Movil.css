@@ -43,7 +43,7 @@
   padding: 0.85rem 1rem;
   border-radius: 10px;
   background: var(--wx-azul-50);
-  border: 1px solid #b9e3f6;
+  border: 1px solid color-mix(in srgb, var(--wx-azul) 35%, transparent);
 }
 
 .aviso-app-icono {
@@ -61,4 +61,43 @@
   display: flex;
   gap: 0.5rem;
   margin-left: auto;
+}
+
+/* Selector Automático / Claro / Oscuro de Mi perfil */
+.selector-tema {
+  display: inline-flex;
+  border: 1px solid var(--wx-borde-fuerte);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.selector-tema label {
+  position: relative;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.9rem;
+  background: var(--wx-superficie);
+  cursor: pointer;
+}
+
+.selector-tema label + label { border-left: 1px solid var(--wx-borde-fuerte); }
+.selector-tema label:hover { background: var(--wx-hover); }
+
+.selector-tema label.activo {
+  background: var(--wx-azul-700);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* El radio real queda encima, invisible: se puede usar con teclado y lector de pantalla */
+.selector-tema input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.selector-tema label:has(input:focus-visible) {
+  outline: 3px solid var(--wx-azul);
+  outline-offset: -3px;
 }

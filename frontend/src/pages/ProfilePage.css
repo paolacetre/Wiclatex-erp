@@ -44,7 +44,7 @@
   padding: 0.1rem 0.6rem;
   border-radius: 999px;
   background: var(--wx-azul-50);
-  color: var(--wx-azul-800);
+  color: var(--wx-enlace-fuerte);
   font-weight: 600;
 }
 
@@ -73,7 +73,7 @@
 
 .perfil-form input:not([type='checkbox']) {
   padding: 0.5rem 0.65rem;
-  border: 1px solid #c9cfdb;
+  border: 1px solid var(--wx-borde-fuerte);
   border-radius: 6px;
   font: inherit;
 }

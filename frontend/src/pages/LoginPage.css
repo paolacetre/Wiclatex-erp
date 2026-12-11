@@ -5,7 +5,7 @@
   min-height: 100vh;
   padding: 1.5rem 1rem;
   /* Mismo fondo morado del logotipo */
-  background: radial-gradient(ellipse at top, #3a1f78 0%, var(--wx-morado) 45%, var(--wx-morado-900) 100%);
+  background: var(--wx-fondo-logo);
 }
 
 .login-container {
@@ -22,13 +22,13 @@
 }
 
 .login-marca .marca {
-  align-items: center;
+  font-size: 1.4rem;
 }
 
 .login-card {
   width: 100%;
   padding: 2rem;
-  background: #fff;
+  background: var(--wx-superficie);
   border-radius: 12px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
 }
@@ -41,7 +41,8 @@
   text-align: center;
 }
 
-.login-pie a {
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 0.9rem;
+.login-pie {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.85rem;
+  text-align: center;
 }

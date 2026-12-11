@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import Marca from '../common/Marca'
+import BotonTema from '../common/BotonTema'
 import PublicoProvider from './PublicoProvider'
 import { usePublico } from '../../hooks/usePublico'
-import { useAuth } from '../../hooks/useAuth'
 import { enlaceWhatsApp, enlaceLlamar, enlaceMapa } from '../../utils/contacto'
 import { IconoChat } from './Iconos'
 import './Publico.css'
@@ -15,13 +15,16 @@ const REDES = [
   ['youtube', 'YouTube']
 ]
 
+// La página web es para los clientes: no tiene enlaces ni accesos al sistema interno.
+// El administrador y los usuarios entran por su propia dirección (/login) o por la app instalada.
 function Encabezado() {
   const { totalUnidades } = usePublico()
-  const { autenticado } = useAuth()
   const [abierto, setAbierto] = useState(false)
   const location = useLocation()
 
-  useEffect(() => setAbierto(false), [location.pathname])
+  useEffect(() => {
+    setAbierto(false)
+  }, [location.pathname])
 
   return (
     <header className="pub-header">
@@ -29,21 +32,22 @@ function Encabezado() {
         <Link to="/" className="pub-logo" aria-label="WICLATEX, ir al inicio">
           <Marca variante="oscura" />
         </Link>
-        <button
-          className="pub-menu-boton"
-          aria-expanded={abierto}
-          aria-controls="pub-nav"
-          onClick={() => setAbierto((a) => !a)}
-        >
-          <span aria-hidden="true">{abierto ? '✕' : '☰'}</span> Menú
-        </button>
+        {/* Tema y menú: a la derecha en computador, junto al logo en celular (orden en Publico.css) */}
+        <div className="pub-header-acciones">
+          <BotonTema />
+          <button
+            className="pub-menu-boton"
+            aria-expanded={abierto}
+            aria-controls="pub-nav"
+            onClick={() => setAbierto((a) => !a)}
+          >
+            <span aria-hidden="true">{abierto ? '✕' : '☰'}</span> <span className="pub-menu-texto">Menú</span>
+          </button>
+        </div>
         <nav id="pub-nav" className={`pub-nav ${abierto ? 'abierto' : ''}`} aria-label="Principal">
           <NavLink to="/" end>Inicio</NavLink>
           <NavLink to="/catalogo">Catálogo</NavLink>
           <a href="#contacto">Contacto</a>
-          <NavLink to={autenticado ? '/dashboard' : '/login'} className="pub-nav-ingresar">
-            {autenticado ? 'Ir al sistema' : 'Ingresar'}
-          </NavLink>
           <NavLink to="/cotizar" className="pub-boton pub-boton-primario pub-nav-cotizar">
             Mi cotización
             {totalUnidades > 0 && <span className="pub-contador" aria-label={`${totalUnidades} productos`}>{totalUnidades}</span>}
@@ -66,7 +70,7 @@ function Pie() {
     <footer className="pub-pie" id="contacto">
       <div className="pub-contenedor pub-pie-columnas">
         <div>
-          <Marca lema />
+          <Marca vertical lema />
           {e.razon_social && <p className="pub-pie-texto">{e.razon_social}</p>}
           {e.nit && <p className="pub-pie-texto">NIT {e.nit}</p>}
         </div>
@@ -98,7 +102,6 @@ function Pie() {
             <li><Link to="/">Inicio</Link></li>
             <li><Link to="/catalogo">Catálogo de productos</Link></li>
             <li><Link to="/cotizar">Solicitar cotización</Link></li>
-            <li><Link to="/login">Ingreso al sistema</Link></li>
           </ul>
         </div>
 
@@ -136,7 +139,10 @@ function BotonWhatsApp() {
 
 export default function PublicLayout() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  // Con llaves: en Chrome reciente scrollTo() devuelve una promesa y React la tomaría como "limpieza"
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   return (
     <PublicoProvider>

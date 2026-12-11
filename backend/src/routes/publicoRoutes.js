@@ -46,6 +46,7 @@ function productoPublico(p, mostrarPrecios) {
     nombre: p.nombre,
     descripcion: p.descripcion,
     tipo: p.tipo,
+    categoria: p.tipo === 'Accesorio' ? p.categoria || null : null,
     codigo_producto: p.codigo_producto,
     precio: mostrarPrecios ? p.precio : null,
     disponible: (p.stock ?? 0) > 0,

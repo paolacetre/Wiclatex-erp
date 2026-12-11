@@ -4,6 +4,7 @@ import { usePublico } from '../../hooks/usePublico'
 import { useTitulo } from '../../hooks/useTitulo'
 import { obtenerProducto, textoErrorPublico } from '../../services/publico'
 import { enlaceWhatsApp } from '../../utils/contacto'
+import { textoTipoProducto } from '../../utils/categorias'
 import { Precio, Disponibilidad } from '../../components/publico/TarjetaProducto'
 import { SinFoto } from '../../components/publico/Iconos'
 
@@ -87,7 +88,7 @@ export default function ProductoPage() {
         </div>
 
         <div className="pub-producto-info">
-          <span className="pub-tipo">{producto.tipo}</span>
+          <span className="pub-tipo">{textoTipoProducto(producto)}</span>
           <h1>{producto.nombre}</h1>
           {producto.codigo_producto && <p className="pub-codigo">Código: {producto.codigo_producto}</p>}
           <div className="pub-producto-precio">

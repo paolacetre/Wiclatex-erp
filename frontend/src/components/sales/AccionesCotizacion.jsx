@@ -3,6 +3,7 @@ import { useApp } from '../../hooks/useApp'
 import { textoError } from '../../services/apiClient'
 import { verPdf, compartirPorWhatsApp, enviarPorCorreo, tipoDocumento } from '../../services/cotizaciones'
 import { pesos } from '../../utils/formato'
+import { useTeclaEscape } from '../../hooks/useTeclaEscape'
 import './Cotizacion.css'
 
 function EnviarCorreoModal({ venta, cliente, alCerrar }) {
@@ -16,6 +17,7 @@ function EnviarCorreoModal({ venta, cliente, alCerrar }) {
   )
   const [enviando, setEnviando] = useState(false)
   const [error, setError] = useState('')
+  useTeclaEscape(!enviando, alCerrar)
 
   async function enviar(e) {
     e.preventDefault()
@@ -34,7 +36,7 @@ function EnviarCorreoModal({ venta, cliente, alCerrar }) {
 
   return (
     <div className="mc-overlay" onClick={() => !enviando && alCerrar()}>
-      <form className="cot-modal" onClick={(e) => e.stopPropagation()} onSubmit={enviar} aria-labelledby="cot-correo-titulo">
+      <form className="cot-modal" onClick={(e) => e.stopPropagation()} onSubmit={enviar} role="dialog" aria-modal="true" aria-labelledby="cot-correo-titulo">
         <h2 id="cot-correo-titulo">Enviar {tipo} N° {venta.numero_venta} por correo</h2>
         <p className="texto-secundario">Se adjunta el PDF. Si el cliente responde, la respuesta llega al correo de la empresa.</p>
         <label htmlFor="cot-para">Para</label>

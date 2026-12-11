@@ -2,7 +2,7 @@
 // - Recibe las notificaciones push y las muestra en el celular.
 // - Si no hay internet, muestra una página de "sin conexión" en vez del dinosaurio.
 // No guarda la app en caché (para que siempre se vea la última versión publicada).
-const VERSION = 'wiclatex-v1'
+const VERSION = 'wiclatex-v2'
 const PAGINA_OFFLINE = '/offline.html'
 
 self.addEventListener('install', (event) => {

@@ -5,9 +5,6 @@ const ConfiguracionSitio = require('../models/ConfiguracionSitio')
 
 const COLOR = {
   morado: '#2A145D',
-  naranja: '#F54A1B',
-  azul: '#0097D8',
-  verde: '#0FA958',
   texto: '#1F2937',
   texto2: '#5B6474',
   borde: '#E3E6EE',
@@ -37,29 +34,37 @@ function documento(c) {
   return `${SIGLAS[c.tipo_documento] || c.tipo_documento || ''} ${n}${c.digito_verificacion ? `-${c.digito_verificacion}` : ''}`.trim()
 }
 
-function franja(doc, x, y, ancho, alto) {
-  const tercio = ancho / 3
-  doc.rect(x, y, tercio, alto).fill(COLOR.naranja)
-  doc.rect(x + tercio, y, tercio, alto).fill(COLOR.azul)
-  doc.rect(x + 2 * tercio, y, ancho - 2 * tercio, alto).fill(COLOR.verde)
+// Los cuatro colores del símbolo del logo, en el mismo orden de sus trazos
+const LOGO = {
+  colores: ['#F6A21D', '#E63A2E', '#1BA6D9', '#2EB34B'],
+  // Mismas coordenadas que frontend/src/components/common/Simbolo.jsx (caja de 96 x 130)
+  trazos: [
+    ['#F6A21D', [[-27, -30], [-40, -43], [-40, 57]]],
+    ['#2EB34B', [[27, 30], [40, 43], [40, -57]]],
+    ['#E63A2E', [[-40, 57], [13, 4]]],
+    ['#1BA6D9', [[40, -57], [-13, -4]]]
+  ]
 }
 
-// Ícono de la app: "W" blanca sobre morado con la franja de colores
+function franja(doc, x, y, ancho, alto) {
+  const cuarto = ancho / 4
+  LOGO.colores.forEach((color, i) => doc.rect(x + i * cuarto, y, i === 3 ? ancho - 3 * cuarto : cuarto, alto).fill(color))
+}
+
+// Ícono de la app: el símbolo de colores del logo sobre el fondo morado del logo
 function logo(doc, x, y, lado) {
   doc.save()
-  doc.roundedRect(x, y, lado, lado, lado * 0.18).fill(COLOR.morado)
-  const p = (px, py) => [x + (px / 48) * lado, y + (py / 48) * lado]
-  doc
-    .lineWidth(lado * 0.085)
-    .lineJoin('round')
-    .lineCap('round')
-    .moveTo(...p(10, 13))
-    .lineTo(...p(17, 33))
-    .lineTo(...p(24, 19))
-    .lineTo(...p(31, 33))
-    .lineTo(...p(38, 13))
-    .stroke('#FFFFFF')
-  franja(doc, x + lado * 0.2, y + lado * 0.8, lado * 0.6, lado * 0.06)
+  const fondo = doc.linearGradient(x, y, x, y + lado)
+  fondo.stop(0, '#1A1030').stop(0.55, '#2A145D').stop(1, '#4B3D88')
+  doc.roundedRect(x, y, lado, lado, lado * 0.2).fill(fondo)
+  const k = (lado * 0.6) / 130
+  const p = ([px, py]) => [x + lado / 2 + px * k, y + lado / 2 + py * k]
+  doc.lineWidth(15 * k).lineJoin('round').lineCap('round')
+  for (const [color, puntos] of LOGO.trazos) {
+    doc.moveTo(...p(puntos[0]))
+    puntos.slice(1).forEach((punto) => doc.lineTo(...p(punto)))
+    doc.stroke(color)
+  }
   doc.restore()
 }
 

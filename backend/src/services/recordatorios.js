@@ -4,7 +4,7 @@
 const mongoose = require('mongoose')
 const RegistroEnvio = require('../models/RegistroEnvio')
 const { calcularAlertas } = require('./alertas')
-const { enviarCorreo, correoConfigurado, destinatarios, explicarError } = require('../utils/correo')
+const { enviarCorreo, correoConfigurado, destinatarios, explicarError, logoCorreo } = require('../utils/correo')
 const { pushConfigurado, enviarATodos } = require('../utils/push')
 const SuscripcionPush = require('../models/SuscripcionPush')
 
@@ -119,9 +119,10 @@ function construirCorreo(alertas, resumen) {
 
   const html = `<div style="font-family:Segoe UI,Roboto,Arial,sans-serif;max-width:620px;margin:0 auto;color:#1f2937">
     <div style="background:#2A145D;color:#fff;padding:18px 22px;border-radius:10px 10px 0 0">
-      <div style="font-size:11px;letter-spacing:2px;opacity:.85">GRUPO EMPRESARIAL</div>
-      <div style="font-size:22px;font-weight:700;letter-spacing:2px">WICLATEX</div>
-      <div style="height:3px;margin-top:6px;background:linear-gradient(90deg,#F54A1B 0 33%,#0097D8 33% 66%,#0FA958 66%)"></div>
+      <table role="presentation" style="border-collapse:collapse"><tr>
+        <td style="padding:0 14px 0 0;vertical-align:middle">${logoCorreo(44)}</td>
+        <td style="vertical-align:middle;text-align:center;color:#fff;font-size:15px;font-weight:600;letter-spacing:1.5px;line-height:1.3">GRUPO EMPRESARIAL<br>WICLATEX</td>
+      </tr></table>
     </div>
     <div style="border:1px solid #e3e6ee;border-top:0;border-radius:0 0 10px 10px;padding:18px 22px">
       <p style="margin:0 0 4px;font-size:16px;font-weight:600">Resumen del ${escapar(hoy)}</p>

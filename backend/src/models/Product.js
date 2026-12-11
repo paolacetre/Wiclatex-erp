@@ -4,6 +4,8 @@ const productSchema = new mongoose.Schema({
   nombre: { type: String, required: [true, 'El nombre es obligatorio'], trim: true },
   descripcion: String,
   tipo: { type: String, enum: ['Máquina', 'Accesorio'], required: [true, 'El tipo es obligatorio'] },
+  // Solo para accesorios: qué es (Agujas, Hilos, Tornillos…). Texto libre con sugerencias en el formulario
+  categoria: { type: String, trim: true, maxlength: [40, 'El tipo de accesorio es muy largo (máx. 40 letras)'] },
   precio: { type: Number, required: [true, 'El precio es obligatorio'], min: [0, 'El precio no puede ser negativo'] },
   stock: { type: Number, default: 0 },
   // Se genera una alerta cuando el stock llega a este número o menos
@@ -29,6 +31,9 @@ productSchema.pre('validate', function (next) {
   this.imagen_url = this.imagenes[0] || undefined;
   this.especificaciones = (this.especificaciones || []).filter((e) => e && e.nombre && e.valor);
   if (this.codigo_producto === '') this.codigo_producto = undefined;
+  // Las máquinas no llevan tipo de accesorio; en los accesorios va con mayúscula inicial ("agujas" → "Agujas")
+  if (this.tipo !== 'Accesorio' || !this.categoria) this.categoria = undefined;
+  else this.categoria = this.categoria.charAt(0).toLocaleUpperCase('es') + this.categoria.slice(1);
   next();
 });
 
