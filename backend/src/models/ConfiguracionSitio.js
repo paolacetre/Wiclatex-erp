@@ -45,6 +45,11 @@ const configuracionSchema = new mongoose.Schema(
       },
       mostrar_precios: { type: Boolean, default: true }
     },
+    // Google y redes sociales (ver services/seo.js)
+    seo: {
+      descripcion: texto, // si está vacía se usa web.subtitulo
+      google_verificacion: texto // código de Google Search Console (método "Etiqueta HTML")
+    },
     cotizacion: {
       iva_porcentaje: { type: Number, default: 19, min: 0, max: 100 },
       validez_dias: { type: Number, default: 15, min: 1, max: 365 },

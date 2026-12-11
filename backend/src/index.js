@@ -83,6 +83,7 @@ const { autenticar, permitirRoles, soloAdminEliminar } = require('./middleware/a
 const { correoConfigurado } = require('./utils/correo')
 const { iniciarRecordatorios } = require('./services/recordatorios')
 const { iniciarCopias } = require('./services/copias')
+const { paginaHtml, robots, sitemap } = require('./services/seo')
 const { pushConfigurado } = require('./utils/push')
 
 // Routes
@@ -146,9 +147,30 @@ if (fs.existsSync(path.join(DIST, 'index.html'))) {
   // Un archivo de /assets que no existe (de una versión anterior) responde 404, no la página:
   // así la app detecta el cambio de versión y se recarga (ver utils/cargaDiferida.js)
   app.use('/assets', (req, res) => res.status(404).end())
-  app.get(/^\/(?!api(\/|$)).*/, (req, res) => {
+
+  // Google: qué se puede revisar y mapa del sitio (ver services/seo.js)
+  app.get('/robots.txt', (req, res) => {
+    res.type('text/plain').set('Cache-Control', 'public, max-age=3600').send(robots(req))
+  })
+  app.get('/sitemap.xml', async (req, res) => {
+    try {
+      res.type('application/xml').set('Cache-Control', 'public, max-age=3600').send(await sitemap(req))
+    } catch (error) {
+      res.status(503).type('text/plain').send('Mapa del sitio no disponible')
+    }
+  })
+
+  // Cada página lleva su título, descripción e imagen en el HTML (para Google, WhatsApp y Facebook)
+  app.get(/^\/(?!api(\/|$)).*/, async (req, res) => {
     res.setHeader('Cache-Control', 'no-cache')
-    res.sendFile(path.join(DIST, 'index.html'))
+    try {
+      const { estado, indexar, html } = await paginaHtml(req, path.join(DIST, 'index.html'))
+      if (!indexar) res.setHeader('X-Robots-Tag', 'noindex, nofollow')
+      res.status(estado).type('html').send(html)
+    } catch (error) {
+      console.error(`⚠ No se pudo preparar la página ${req.path}: ${error.message}`)
+      res.sendFile(path.join(DIST, 'index.html'))
+    }
   })
   console.log('✓ Sirviendo la app web desde frontend/dist')
 }

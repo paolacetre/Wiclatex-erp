@@ -263,6 +263,18 @@ Content-Type: application/json
 - `POST /api/designs` - Crear
 - `PUT /api/designs/:id` - Actualizar
 
+## 🔎 Google y enlaces compartidos
+
+En producción el servidor completa el `<head>` de cada página pública (`backend/src/services/seo.js`):
+título, descripción, foto (para WhatsApp y Facebook), enlace canónico y datos de schema.org
+(negocio, productos con precio en COP, migas). Además entrega `/robots.txt` y `/sitemap.xml`
+(portada, catálogo, cotizar y cada producto visible en la web). Las páginas del sistema llevan
+`noindex` para que no salgan en Google.
+
+- Descripción y código de Google Search Console: **Configuración → Google y enlaces compartidos**.
+- En el hosting, poner `SITIO_URL` con la dirección pública (ej.: `https://wiclatex.up.railway.app`).
+- Los títulos del servidor y los de `frontend/src/hooks/useTitulo.js` deben coincidir.
+
 ## 🗄️ Copias de seguridad
 
 El plan gratis de MongoDB Atlas no hace copias, así que las hace el sistema:

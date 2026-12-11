@@ -37,3 +37,5 @@ productSchema.pre('validate', function () {
 });
 
 module.exports = mongoose.model('Product', productSchema);
+// Productos que se muestran en la página web pública (catálogo, Google)
+module.exports.VISIBLES_WEB = { estado: true, visible_web: { $ne: false } };

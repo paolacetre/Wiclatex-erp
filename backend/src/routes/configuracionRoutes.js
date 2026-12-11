@@ -38,6 +38,7 @@ router.put('/', async (req, res) => {
     const w = b.web || {}
     const c = b.cotizacion || {}
     const r = b.redes || {}
+    const s = b.seo || {}
     const errores = []
 
     const email = texto(e.email, 160).toLowerCase()
@@ -52,6 +53,13 @@ router.put('/', async (req, res) => {
     const validez = Number(c.validez_dias)
     if (!Number.isInteger(validez) || validez < 1 || validez > 365) errores.push('La validez de la cotización debe ser de 1 a 365 días')
     if (!texto(e.nombre, 80)) errores.push('El nombre comercial es obligatorio')
+    // Se acepta el código solo o la etiqueta completa <meta name="google-site-verification" content="…">
+    let verificacion = texto(s.google_verificacion, 400)
+    const enEtiqueta = verificacion.match(/content\s*=\s*["']([^"']*)["']/i)
+    if (enEtiqueta) verificacion = enEtiqueta[1].trim()
+    if (verificacion && !/^[\w-]{10,100}$/.test(verificacion)) {
+      errores.push('El código de verificación de Google no es válido: copia lo que está entre comillas después de content=')
+    }
 
     let redes
     try {
@@ -84,6 +92,10 @@ router.put('/', async (req, res) => {
           texto: texto(s?.texto, 300)
         })),
         mostrar_precios: w.mostrar_precios !== false
+      },
+      seo: {
+        descripcion: texto(s.descripcion, 160),
+        google_verificacion: verificacion
       },
       cotizacion: {
         iva_porcentaje: iva,

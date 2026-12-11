@@ -20,6 +20,10 @@ function aFormulario(c) {
       servicios: (c.web?.servicios || []).map((s) => ({ titulo: s.titulo || '', texto: s.texto || '' })),
       mostrar_precios: c.web?.mostrar_precios !== false
     },
+    seo: {
+      descripcion: c.seo?.descripcion || '',
+      google_verificacion: c.seo?.google_verificacion || ''
+    },
     cotizacion: {
       iva_porcentaje: String(c.cotizacion?.iva_porcentaje ?? 19),
       validez_dias: String(c.cotizacion?.validez_dias ?? 15),
@@ -202,6 +206,45 @@ export default function ConfiguracionPage() {
             <input type="checkbox" checked={f.web.mostrar_precios} onChange={poner('web', 'mostrar_precios')} />
             Mostrar los precios en el catálogo (si lo desactivas, dice “Precio a consultar”)
           </label>
+        </section>
+
+        <section className="panel cfg-seccion">
+          <h2>🔎 Google y enlaces compartidos</h2>
+          <Campo
+            id="cfg-seo-desc"
+            etiqueta={`Descripción para Google (${f.seo.descripcion.length}/160)`}
+            ayuda="Es el texto que sale debajo del nombre en los resultados de Google y al compartir el enlace por WhatsApp o Facebook. Si lo dejas vacío, se usa el subtítulo."
+          >
+            <textarea
+              id="cfg-seo-desc"
+              rows={2}
+              value={f.seo.descripcion}
+              onChange={poner('seo', 'descripcion')}
+              maxLength={160}
+              placeholder={f.web.subtitulo}
+            />
+          </Campo>
+          <div className="cfg-google" aria-label="Vista previa del resultado en Google">
+            <span className="cfg-google-url">{window.location.host}</span>
+            <span className="cfg-google-titulo">
+              {f.empresa.nombre || 'WICLATEX'} · {f.web.titulo || 'Innovación en telas de punto'}
+            </span>
+            <span className="cfg-google-texto">{f.seo.descripcion || f.web.subtitulo}</span>
+          </div>
+          <Campo
+            id="cfg-seo-verif"
+            etiqueta="Código de verificación de Google Search Console"
+            ayuda="Solo cuando registres la página en Google Search Console: elige el método “Etiqueta HTML” y pega aquí el código (o la etiqueta completa)."
+          >
+            <input
+              id="cfg-seo-verif"
+              value={f.seo.google_verificacion}
+              onChange={poner('seo', 'google_verificacion')}
+              placeholder="Ej.: aBcD1234…"
+              maxLength={400}
+              spellCheck={false}
+            />
+          </Campo>
         </section>
 
         <section className="panel cfg-seccion">

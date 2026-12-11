@@ -57,7 +57,7 @@ function productoPublico(p, mostrarPrecios) {
   }
 }
 
-const VISIBLES = { estado: true, visible_web: { $ne: false } }
+const VISIBLES = Product.VISIBLES_WEB
 
 router.get('/catalogo', async (req, res) => {
   try {
