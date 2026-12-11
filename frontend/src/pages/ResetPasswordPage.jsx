@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import AuthCard from '../components/auth/AuthCard'
-import { restablecerPassword } from '../services/authService'
+import { restablecerPassword, MIN_PASSWORD } from '../services/authService'
 import { textoError } from '../services/apiClient'
 import '../components/auth/LoginForm.css'
 
@@ -16,8 +16,8 @@ export default function ResetPasswordPage() {
   async function guardar(e) {
     e.preventDefault()
     setError('')
-    if (password.length < 6) {
-      setError('La contraseña debe tener al menos 6 caracteres')
+    if (password.length < MIN_PASSWORD) {
+      setError(`La contraseña debe tener al menos ${MIN_PASSWORD} caracteres`)
       return
     }
     if (password !== confirmar) {
@@ -61,7 +61,7 @@ export default function ResetPasswordPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               disabled={guardando}
-              placeholder="Mínimo 6 caracteres"
+              placeholder={`Mínimo ${MIN_PASSWORD} caracteres`}
             />
           </div>
           <div className="form-group">

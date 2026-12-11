@@ -6,7 +6,7 @@ const router = express.Router()
 const User = require('../models/User')
 
 const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const MIN_PASSWORD = 6
+const { MIN_PASSWORD } = require('../utils/constantes')
 
 const datosPerfil = (u) => ({
   id: u._id,

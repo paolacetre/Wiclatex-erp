@@ -175,18 +175,9 @@ VITE_API_URL=http://localhost:3003/api
 
 ## 📖 Uso Básico
 
-### 1. Crear un usuario (Backend)
-```bash
-POST /api/auth/registro
-Content-Type: application/json
-
-{
-  "nombre": "Juan Pérez",
-  "email": "juan@example.com",
-  "password": "123456",
-  "rol": "Representante"
-}
-```
+### 1. Crear un usuario
+No hay registro público: el administrador crea las cuentas en el sistema → **Usuarios**
+(o con `POST /api/users`, que exige una sesión de administrador). Contraseña mínima: 8 caracteres.
 
 ### 2. Login
 ```bash
@@ -195,7 +186,7 @@ Content-Type: application/json
 
 {
   "email": "juan@example.com",
-  "password": "123456"
+  "password": "tu-contraseña"
 }
 ```
 
@@ -211,18 +202,18 @@ Content-Type: application/json
   "numero_documento": "900123456-7",
   "contacto_principal": "Carlos López",
   "email": "contacto@textiles.com",
-  "telefono": "+51-999-888-777",
-  "ciudad": "Lima",
-  "pais": "Perú"
+  "telefono": "+57 300 000 0000",
+  "ciudad": "Bogotá",
+  "pais": "Colombia"
 }
 ```
 
 ## 🔗 Endpoints API
 
 ### Autenticación
-- `POST /api/auth/registro` - Registrar usuario
-- `POST /api/auth/login` - Iniciar sesión
-- `POST /api/auth/renovar-token` - Renovar JWT
+- `POST /api/auth/login` - Iniciar sesión (máx. 10 intentos fallidos cada 15 min por IP)
+- `POST /api/auth/olvide` - Pedir enlace para restablecer la contraseña
+- `POST /api/auth/restablecer` - Guardar la nueva contraseña con el enlace
 
 ### Usuarios
 - `GET /api/users` - Obtener todos

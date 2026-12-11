@@ -1,14 +1,18 @@
 const express = require('express')
 const crypto = require('crypto')
 const mongoose = require('mongoose')
-const jwt = require('jsonwebtoken')
 const router = express.Router()
 const User = require('../models/User')
 const { enviarCorreo } = require('../utils/correo')
+const { firmarToken } = require('../middleware/auth')
+const { crearLimitador, limitarPorIp, minutos } = require('../utils/limitador')
+const { MIN_PASSWORD } = require('../utils/constantes')
 
 const VIGENCIA_RESET_MS = 60 * 60 * 1000 // el enlace de recuperación dura 1 hora
 const ESPERA_REENVIO_MS = 60 * 1000 // no se envía más de un enlace por minuto al mismo usuario
 const hashToken = (token) => crypto.createHash('sha256').update(token).digest('hex')
+
+// No hay registro público: las cuentas las crea el administrador en "Usuarios".
 
 // Respaldo en memoria para practicar SIN base de datos. Está apagado salvo que USUARIOS_DEMO=si:
 // en un servidor publicado, si la base se cae nadie debe poder entrar con estas contraseñas conocidas.
@@ -18,74 +22,43 @@ const usuariosDemo = {
   'admin@wiclatex.com': { id: '1', nombre: 'Admin User', email: 'admin@wiclatex.com', password: 'admin123', rol: 'Administrador' },
   'user@wiclatex.com': { id: '2', nombre: 'Test User', email: 'user@wiclatex.com', password: 'user123', rol: 'Representante' }
 }
-const registrosDemo = {}
 
 const dbConectada = () => mongoose.connection.readyState === 1
 
-const firmarToken = (id, rol) =>
-  jwt.sign({ id, rol }, process.env.JWT_SECRET || 'secret_key', { expiresIn: '7d' })
-
 const datosUsuario = (u) => ({ id: u._id || u.id, nombre: u.nombre, email: u.email, rol: u.rol })
 
-router.post('/registro', async (req, res) => {
-  try {
-    const { nombre, password } = req.body
-    // El rol de los registros públicos siempre es Representante; un administrador puede cambiarlo después
-    const rol = 'Representante'
-    const email = (req.body.email || '').toLowerCase().trim()
-
-    if (!nombre || !email || !password) {
-      return res.status(400).json({ error: 'Faltan campos requeridos' })
-    }
-    if (!email.includes('@')) {
-      return res.status(400).json({ error: 'Email inválido' })
-    }
-    if (password.length < 6) {
-      return res.status(400).json({ error: 'La contraseña debe tener al menos 6 caracteres' })
-    }
-
-    if (dbConectada()) {
-      if (await User.findOne({ email })) {
-        return res.status(400).json({ error: 'El email ya está registrado' })
-      }
-      const nuevo = await User.create({ nombre, email, password, rol })
-      return res.status(201).json({
-        message: 'Usuario registrado exitosamente',
-        token: firmarToken(nuevo._id, nuevo.rol),
-        usuario: datosUsuario(nuevo)
-      })
-    }
-
-    if (!modoDemo()) return res.status(503).json({ error: SIN_BASE })
-    if (usuariosDemo[email] || registrosDemo[email]) {
-      return res.status(400).json({ error: 'El email ya está registrado' })
-    }
-    const demo = { id: Date.now().toString(), nombre, email, password, rol }
-    registrosDemo[email] = demo
-    res.status(201).json({
-      message: 'Usuario registrado exitosamente (modo demo)',
-      token: firmarToken(demo.id, demo.rol),
-      usuario: datosUsuario(demo)
-    })
-  } catch (error) {
-    res.status(500).json({ error: error.message })
-  }
-})
+// Contra quien prueba contraseñas una tras otra: se cuentan solo los intentos fallidos.
+// Por IP (10 cada 15 min) y por cuenta (30 por hora, aunque cambien de IP). Entrar bien limpia el contador de la IP.
+const fallosPorIp = crearLimitador({ ventanaMs: 15 * 60 * 1000, maximo: 10 })
+const fallosPorCuenta = crearLimitador({ ventanaMs: 60 * 60 * 1000, maximo: 30 })
 
 router.post('/login', async (req, res) => {
   try {
     const { password } = req.body
-    const email = (req.body.email || '').toLowerCase().trim()
+    const email = String(req.body.email || '').toLowerCase().trim()
 
     if (!email || !password) {
       return res.status(400).json({ error: 'Email y contraseña requeridos' })
     }
 
+    const bloqueo = fallosPorIp.bloqueado(req.ip) ? fallosPorIp.minutosRestantes(req.ip)
+      : fallosPorCuenta.bloqueado(email) ? fallosPorCuenta.minutosRestantes(email) : 0
+    if (bloqueo) {
+      res.setHeader('Retry-After', String(bloqueo * 60))
+      return res.status(429).json({ error: `Demasiados intentos fallidos. Espera ${minutos(bloqueo)} e inténtalo de nuevo.` })
+    }
+    const fallo = () => {
+      fallosPorIp.contar(req.ip)
+      fallosPorCuenta.contar(email)
+      return res.status(401).json({ error: 'Credenciales inválidas' })
+    }
+
     if (dbConectada()) {
       const usuario = await User.findOne({ email }).select('+password')
-      if (!usuario || !usuario.estado || !(await usuario.compararPassword(password))) {
-        return res.status(401).json({ error: 'Credenciales inválidas' })
+      if (!usuario || !usuario.estado || !(await usuario.compararPassword(String(password)))) {
+        return fallo()
       }
+      fallosPorIp.limpiar(req.ip)
       return res.json({
         message: 'Login exitoso',
         token: firmarToken(usuario._id, usuario.rol),
@@ -94,9 +67,9 @@ router.post('/login', async (req, res) => {
     }
 
     if (!modoDemo()) return res.status(503).json({ error: SIN_BASE })
-    const demo = usuariosDemo[email] || registrosDemo[email]
+    const demo = usuariosDemo[email]
     if (!demo || demo.password !== password) {
-      return res.status(401).json({ error: 'Credenciales inválidas' })
+      return fallo()
     }
     res.json({
       message: 'Login exitoso (modo demo)',
@@ -110,7 +83,18 @@ router.post('/login', async (req, res) => {
 
 // Paso 1 de la recuperación: enviar un enlace al correo.
 // La respuesta es la misma exista o no el correo, para no revelar qué cuentas existen.
-router.post('/olvide', async (req, res) => {
+const limitarRecuperacion = limitarPorIp({
+  ventanaMs: 15 * 60 * 1000,
+  maximo: 5,
+  mensaje: (espera) => `Ya pediste varios enlaces. Espera ${espera} y revisa tu correo (también la carpeta de spam).`
+})
+const limitarRestablecer = limitarPorIp({
+  ventanaMs: 15 * 60 * 1000,
+  maximo: 10,
+  mensaje: (espera) => `Demasiados intentos. Espera ${espera} e inténtalo de nuevo.`
+})
+
+router.post('/olvide', limitarRecuperacion, async (req, res) => {
   const respuesta = { message: 'Si el correo está registrado, recibirás un enlace para restablecer tu contraseña.' }
   try {
     const email = (req.body.email || '').toLowerCase().trim()
@@ -157,14 +141,14 @@ router.post('/olvide', async (req, res) => {
 })
 
 // Paso 2: con el token del enlace, guardar la nueva contraseña
-router.post('/restablecer', async (req, res) => {
+router.post('/restablecer', limitarRestablecer, async (req, res) => {
   try {
     const { token, password } = req.body
     if (!token || !password) {
       return res.status(400).json({ error: 'Faltan datos' })
     }
-    if (String(password).length < 6) {
-      return res.status(400).json({ error: 'La contraseña debe tener al menos 6 caracteres' })
+    if (String(password).length < MIN_PASSWORD) {
+      return res.status(400).json({ error: `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres` })
     }
     if (!dbConectada()) {
       return res.status(503).json({ error: 'La recuperación de contraseña no está disponible sin base de datos' })
@@ -179,7 +163,7 @@ router.post('/restablecer', async (req, res) => {
       return res.status(400).json({ error: 'El enlace no es válido o ya venció. Solicita uno nuevo.' })
     }
 
-    usuario.password = password
+    usuario.password = String(password)
     usuario.reset_token_hash = undefined
     usuario.reset_expira = undefined
     usuario.updatedAt = Date.now()

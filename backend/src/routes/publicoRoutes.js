@@ -6,6 +6,7 @@ const Solicitud = require('../models/Solicitud')
 const ConfiguracionSitio = require('../models/ConfiguracionSitio')
 const { TIPOS_DOCUMENTO } = require('../utils/documento')
 const { avisarNuevaSolicitud } = require('../services/solicitudes')
+const { limitarPorIp } = require('../utils/limitador')
 
 const router = express.Router()
 
@@ -85,20 +86,11 @@ router.get('/catalogo/:id', async (req, res) => {
 })
 
 // Límite simple contra abuso: máx. 5 solicitudes por IP cada 15 minutos
-const VENTANA = 15 * 60 * 1000
-const MAXIMO = 5
-const intentos = new Map()
-function limitar(req, res, next) {
-  const ahora = Date.now()
-  const lista = (intentos.get(req.ip) || []).filter((t) => ahora - t < VENTANA)
-  if (lista.length >= MAXIMO) {
-    return res.status(429).json({ error: 'Has enviado varias solicitudes seguidas. Espera unos minutos o escríbenos por WhatsApp.' })
-  }
-  lista.push(ahora)
-  intentos.set(req.ip, lista)
-  if (intentos.size > 5000) intentos.clear()
-  next()
-}
+const limitar = limitarPorIp({
+  ventanaMs: 15 * 60 * 1000,
+  maximo: 5,
+  mensaje: (espera) => `Has enviado varias solicitudes seguidas. Espera ${espera} o escríbenos por WhatsApp.`
+})
 
 const texto = (v, max) => String(v ?? '').trim().slice(0, max)
 

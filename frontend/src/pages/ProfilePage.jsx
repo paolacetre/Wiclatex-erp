@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import apiClient, { textoError } from '../services/apiClient'
+import { MIN_PASSWORD } from '../services/authService'
 import { useAuth } from '../hooks/useAuth'
 import { useApp } from '../hooks/useApp'
 import AppEnEsteDispositivo from '../components/movil/AppEnEsteDispositivo'
 import './ProfilePage.css'
-
-const MIN_PASSWORD = 6
 
 const iniciales = (nombre = '') =>
   nombre

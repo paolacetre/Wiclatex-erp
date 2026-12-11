@@ -12,4 +12,7 @@ const STOCK_MINIMO = 1
 // Días de anticipación para avisar de vencimientos
 const DIAS_AVISO = 7
 
-module.exports = { ESTADOS_VENTA, VENTAS_CONFIRMADAS, ESTADOS_INSTALACION, STOCK_MINIMO, DIAS_AVISO }
+// Largo mínimo de las contraseñas nuevas (las que ya existen siguen funcionando)
+const MIN_PASSWORD = 8
+
+module.exports = { ESTADOS_VENTA, VENTAS_CONFIRMADAS, ESTADOS_INSTALACION, STOCK_MINIMO, DIAS_AVISO, MIN_PASSWORD }

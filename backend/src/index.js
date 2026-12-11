@@ -7,15 +7,44 @@ const express = require('express')
 const cors = require('cors')
 const mongoose = require('mongoose')
 
+// Sin la clave que firma las sesiones el servidor no arranca: con una clave por defecto
+// cualquiera podría fabricar una sesión de administrador.
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+  console.error('✗ Falta JWT_SECRET en backend/.env o es muy corta (mínimo 32 caracteres).')
+  console.error('  Genera una con: node -e "console.log(require(\'crypto\').randomBytes(48).toString(\'hex\'))"')
+  process.exit(1)
+}
+
 const app = express()
 
 // Middleware
 // Detrás del proxy del hosting (Railway/Render): req.ip es la IP real del visitante
 app.set('trust proxy', 1)
-app.use(cors())
+app.disable('x-powered-by')
+
+// Cabeceras de seguridad básicas para la API y la página
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff')
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN')
+  res.setHeader('Content-Security-Policy', "frame-ancestors 'self'")
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
+  // Solo con https (en el hosting): el navegador recuerda usar siempre https
+  if (req.secure) res.setHeader('Strict-Transport-Security', 'max-age=15552000')
+  next()
+})
+
+// La página y la API salen del mismo servidor (en desarrollo, Vite reenvía /api), así que no hace falta
+// abrir la API a otros sitios: solo se permite la dirección propia y, en desarrollo, la de Vite.
+const origenesPermitidos = [
+  process.env.FRONTEND_URL,
+  ...(process.env.NODE_ENV === 'production' ? [] : ['http://localhost:5173', 'http://127.0.0.1:5173'])
+].filter(Boolean).map((o) => o.replace(/\/$/, ''))
+app.use(cors({ origin: origenesPermitidos }))
+
 // El upload usa su propio parser con límite mayor
 app.use((req, res, next) => (req.path.startsWith('/api/upload') ? next() : express.json()(req, res, next)))
-app.use(express.urlencoded({ limit: '50mb', extended: true }))
+app.use(express.urlencoded({ limit: '1mb', extended: true }))
 
 // MongoDB Connection con reintentos
 let mongoConnected = false

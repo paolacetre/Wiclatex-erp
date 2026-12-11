@@ -1,6 +1,7 @@
 const express = require('express')
 const router = express.Router()
 const User = require('../models/User')
+const { MIN_PASSWORD } = require('../utils/constantes')
 
 // Obtener todos los usuarios
 router.get('/', async (req, res) => {
@@ -32,8 +33,8 @@ router.post('/', async (req, res) => {
     if (!nombre || !email || !password) {
       return res.status(400).json({ error: 'Nombre, email y contraseña son requeridos' })
     }
-    if (password.length < 6) {
-      return res.status(400).json({ error: 'La contraseña debe tener al menos 6 caracteres' })
+    if (String(password).length < MIN_PASSWORD) {
+      return res.status(400).json({ error: `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres` })
     }
     const existe = await User.findOne({ email: String(email).toLowerCase() })
     if (existe) {
@@ -62,8 +63,8 @@ router.put('/:id', async (req, res) => {
     if (email) usuario.email = email
     if (rol) usuario.rol = rol
     if (password) {
-      if (password.length < 6) {
-        return res.status(400).json({ error: 'La contraseña debe tener al menos 6 caracteres' })
+      if (String(password).length < MIN_PASSWORD) {
+        return res.status(400).json({ error: `La contraseña debe tener al menos ${MIN_PASSWORD} caracteres` })
       }
       usuario.password = password
     }

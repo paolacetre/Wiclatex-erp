@@ -33,25 +33,6 @@ export function AuthProvider({ children }) {
     }
   }, [])
 
-  const registro = useCallback(async (nombre, email, password) => {
-    setCargando(true)
-    setError(null)
-    try {
-      const { usuario: usuarioData, token: nuevoToken } = await authService.registro(nombre, email, password)
-      setUsuario(usuarioData)
-      setToken(nuevoToken)
-      localStorage.setItem('usuario', JSON.stringify(usuarioData))
-      localStorage.setItem('token', nuevoToken)
-      return { success: true }
-    } catch (err) {
-      const mensaje = textoError(err, 'Error al registrarse')
-      setError(mensaje)
-      return { success: false, error: mensaje }
-    } finally {
-      setCargando(false)
-    }
-  }, [])
-
   // Tras editar "Mi perfil": refleja el nuevo nombre/email en toda la app sin volver a iniciar sesión
   const actualizarUsuario = useCallback((datos) => {
     setUsuario((actual) => {
@@ -75,7 +56,6 @@ export function AuthProvider({ children }) {
       cargando,
       error,
       login,
-      registro,
       actualizarUsuario,
       logout,
       autenticado: !!token

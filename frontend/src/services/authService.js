@@ -1,11 +1,10 @@
 import apiClient from './apiClient'
 
+// Largo mínimo de las contraseñas nuevas (igual que en el backend)
+export const MIN_PASSWORD = 8
+
 export async function login(email, password) {
   return apiClient.post('/auth/login', { email, password })
-}
-
-export async function registro(nombre, email, password) {
-  return apiClient.post('/auth/registro', { nombre, email, password })
 }
 
 export async function solicitarRecuperacion(email) {
