@@ -25,6 +25,7 @@ const ClientsPage = diferida(() => import('./pages/ClientsPage'))
 const ClientHistoryPage = diferida(() => import('./pages/ClientHistoryPage'))
 const ProductsPage = diferida(() => import('./pages/ProductsPage'))
 const SalesPage = diferida(() => import('./pages/SalesPage'))
+const CarteraPage = diferida(() => import('./pages/CarteraPage'))
 const InstallationsPage = diferida(() => import('./pages/InstallationsPage'))
 const TrainingsPage = diferida(() => import('./pages/TrainingsPage'))
 const DesignsPage = diferida(() => import('./pages/DesignsPage'))
@@ -62,6 +63,7 @@ function App() {
                   <Route path="/clients/:id" element={<ClientHistoryPage />} />
                   <Route path="/products" element={<ProductsPage />} />
                   <Route path="/sales" element={<SalesPage />} />
+                  <Route path="/cartera" element={<CarteraPage />} />
                   <Route path="/installations" element={<InstallationsPage />} />
                   <Route path="/trainings" element={<TrainingsPage />} />
                   <Route path="/designs" element={<DesignsPage />} />

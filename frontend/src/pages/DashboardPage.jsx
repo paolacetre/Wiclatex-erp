@@ -4,6 +4,8 @@ import apiClient, { textoError } from '../services/apiClient'
 import GraficoBarras from '../components/dashboard/GraficoBarras'
 import NivelAlerta from '../components/alerts/NivelAlerta'
 import { cuandoAlerta } from '../components/alerts/alertas'
+import { useAuth } from '../hooks/useAuth'
+import { ROLES_CARTERA } from '../services/cartera'
 import { dinero, dineroCompacto, ejeDinero, numero, mesCorto, mesLargo } from '../utils/formato'
 import './DashboardPage.css'
 
@@ -11,6 +13,8 @@ const recortar = (texto, max = 18) => (String(texto).length > max ? `${String(te
 const plural = (n, uno, varios) => `${numero(n)} ${n === 1 ? uno : varios}`
 
 export default function DashboardPage() {
+  const { usuario } = useAuth()
+  const veCartera = ROLES_CARTERA.includes(usuario?.rol)
   const [reporte, setReporte] = useState(null)
   const [alertas, setAlertas] = useState(null)
   const [error, setError] = useState('')
@@ -60,6 +64,13 @@ export default function DashboardPage() {
           <div className="stat-value">{dineroCompacto(kpis.ventas_confirmadas_monto)}</div>
           <div className="stat-sub">{plural(kpis.ventas_confirmadas, 'venta', 'ventas')}</div>
         </div>
+        {veCartera && (
+          <Link to="/cartera" className="stat stat-enlace">
+            <div className="stat-label">Por cobrar</div>
+            <div className="stat-value">{dineroCompacto(kpis.por_cobrar)}</div>
+            <div className="stat-sub">{kpis.ventas_con_saldo ? plural(kpis.ventas_con_saldo, 'venta con saldo', 'ventas con saldo') : 'Todo al día'}</div>
+          </Link>
+        )}
         <div className="stat">
           <div className="stat-label">Cotizaciones abiertas</div>
           <div className="stat-value">{numero(kpis.cotizaciones_abiertas)}</div>

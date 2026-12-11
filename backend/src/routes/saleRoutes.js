@@ -1,7 +1,10 @@
 const express = require('express')
+const mongoose = require('mongoose')
 const router = express.Router()
 const Sale = require('../models/Sale')
+const { GENERA_CARTERA, resumenPago, pesos: pesosVenta } = require('../models/Sale')
 const Product = require('../models/Product')
+const { permitirRoles } = require('../middleware/auth')
 const { generarPdfVenta, pesos } = require('../services/cotizacionPdf')
 const { enviarCorreo, correoConfigurado, explicarError, logoCorreo } = require('../utils/correo')
 
@@ -34,8 +37,9 @@ async function moverStock(lineas = [], signo) {
 }
 
 // Campos que calcula el servidor o que no se editan desde el formulario
+// (los pagos tienen su propia ruta: /:id/pagos)
 function datosEditables(body = {}) {
-  const { _id, __v, subtotal, iva, total, createdAt, updatedAt, ...datos } = body
+  const { _id, __v, subtotal, iva, total, createdAt, updatedAt, pagos, pagado, saldo, estado_pago, ...datos } = body
   if (!datos.numero_venta) delete datos.numero_venta // vacío = consecutivo automático (o se conserva el actual)
   return datos
 }
@@ -50,7 +54,7 @@ function responderError(res, error) {
   res.status(500).json({ error: error.message })
 }
 
-const conDatos = (q) => q.populate('cliente').populate('productos.producto')
+const conDatos = (q) => q.populate('cliente').populate('productos.producto').populate('pagos.registrado_por', 'nombre')
 
 // Crear venta (las cotizaciones no descuentan stock; los pedidos sí)
 router.post('/', async (req, res) => {
@@ -76,6 +80,121 @@ router.post('/', async (req, res) => {
 router.get('/', async (req, res) => {
   try {
     res.json(await conDatos(Sale.find().sort({ fecha_venta: -1 })))
+  } catch (error) {
+    responderError(res, error)
+  }
+})
+
+// ── Cartera: lo que deben los clientes ──────────────────────────────────────────
+// Solo el administrador y los representantes ven y registran cobros
+const ROLES_CARTERA = ['Administrador', 'Representante']
+const DIA = 24 * 60 * 60 * 1000
+
+// Las fechas de formulario se guardan como medianoche UTC: "hoy" se expresa igual
+function hoyUTC() {
+  const n = new Date()
+  return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()))
+}
+
+// Ventas en firme con saldo pendiente + totales para las tarjetas de la pantalla Cartera
+router.get('/cartera', permitirRoles(...ROLES_CARTERA), async (req, res) => {
+  try {
+    const hoy = hoyUTC()
+    const n = new Date()
+    const inicioMes = new Date(Date.UTC(n.getFullYear(), n.getMonth(), 1))
+
+    const [ventas, conPagosDelMes] = await Promise.all([
+      Sale.find({ estado: { $in: GENERA_CARTERA } })
+        .populate('cliente', 'nombre_empresa contacto_principal telefono email')
+        .populate('pagos.registrado_por', 'nombre'),
+      Sale.find({ 'pagos.fecha': { $gte: inicioMes } }).select('pagos').lean()
+    ])
+
+    const pendientes = ventas
+      .filter((v) => resumenPago(v).saldo > 0)
+      .map((v) => v.toJSON())
+      .sort((a, b) => {
+        // Primero lo vencido, luego por fecha límite (las que no tienen van al final) y por antigüedad
+        const la = a.fecha_limite_pago ? new Date(a.fecha_limite_pago).getTime() : Infinity
+        const lb = b.fecha_limite_pago ? new Date(b.fecha_limite_pago).getTime() : Infinity
+        return la - lb || new Date(a.fecha_venta) - new Date(b.fecha_venta)
+      })
+
+    const vencidas = pendientes.filter((v) => v.fecha_limite_pago && new Date(v.fecha_limite_pago) < hoy)
+    const cobrado_mes = conPagosDelMes
+      .flatMap((v) => v.pagos)
+      .filter((p) => new Date(p.fecha) >= inicioMes)
+      .reduce((s, p) => s + (p.valor || 0), 0)
+
+    res.json({
+      ventas: pendientes,
+      resumen: {
+        por_cobrar: pendientes.reduce((s, v) => s + v.saldo, 0),
+        ventas: pendientes.length,
+        clientes: new Set(pendientes.map((v) => String(v.cliente?._id))).size,
+        vencido: vencidas.reduce((s, v) => s + v.saldo, 0),
+        ventas_vencidas: vencidas.length,
+        cobrado_mes: Math.round(cobrado_mes * 100) / 100
+      }
+    })
+  } catch (error) {
+    responderError(res, error)
+  }
+})
+
+// Registrar un abono o pago: { fecha, valor, metodo, referencia, notas }
+router.post('/:id/pagos', permitirRoles(...ROLES_CARTERA), async (req, res) => {
+  try {
+    const venta = await Sale.findById(req.params.id)
+    if (!venta) return res.status(404).json({ error: 'Venta no encontrada' })
+    if (venta.estado === 'Cotización') {
+      return res.status(400).json({ error: 'Es una cotización: para registrar pagos, primero cámbiala a Pedido.' })
+    }
+    if (!GENERA_CARTERA.includes(venta.estado)) {
+      return res.status(400).json({ error: 'La venta está cancelada: no se pueden registrar pagos.' })
+    }
+
+    const { fecha, metodo, referencia, notas } = req.body || {}
+    const valor = Math.round(Number(req.body?.valor) * 100) / 100
+    const cuando = new Date(fecha)
+    if (!fecha || Number.isNaN(cuando.getTime())) return res.status(400).json({ error: 'Indica la fecha del pago' })
+    if (cuando.getTime() >= hoyUTC().getTime() + DIA) return res.status(400).json({ error: 'La fecha del pago no puede ser futura' })
+    if (!(valor > 0)) return res.status(400).json({ error: 'El valor del pago debe ser mayor que cero' })
+
+    const { saldo } = resumenPago(venta)
+    if (valor > saldo + 0.01) {
+      return res.status(400).json({
+        error: saldo > 0 ? `El pago supera el saldo pendiente (${pesosVenta(saldo)})` : 'Esta venta ya está pagada en su totalidad'
+      })
+    }
+
+    venta.pagos.push({
+      fecha: cuando,
+      valor,
+      metodo: metodo || undefined,
+      referencia: referencia || undefined,
+      notas: notas || undefined,
+      registrado_por: mongoose.isValidObjectId(req.usuario?.id) ? req.usuario.id : undefined
+    })
+    venta.updatedAt = Date.now()
+    await venta.save()
+    res.status(201).json(await conDatos(Sale.findById(venta._id)))
+  } catch (error) {
+    responderError(res, error)
+  }
+})
+
+// Eliminar un pago mal registrado (solo Administrador, por el middleware soloAdminEliminar)
+router.delete('/:id/pagos/:pagoId', async (req, res) => {
+  try {
+    const venta = await Sale.findById(req.params.id)
+    if (!venta) return res.status(404).json({ error: 'Venta no encontrada' })
+    const pago = venta.pagos.id(req.params.pagoId)
+    if (!pago) return res.status(404).json({ error: 'Pago no encontrado' })
+    pago.deleteOne()
+    venta.updatedAt = Date.now()
+    await venta.save()
+    res.json(await conDatos(Sale.findById(venta._id)))
   } catch (error) {
     responderError(res, error)
   }

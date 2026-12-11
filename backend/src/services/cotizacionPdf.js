@@ -1,6 +1,7 @@
 // PDF de cotización / pedido con la marca WICLATEX (A4, pdfkit)
 const PDFDocument = require('pdfkit')
 const Sale = require('../models/Sale')
+const { resumenPago } = require('../models/Sale')
 const ConfiguracionSitio = require('../models/ConfiguracionSitio')
 
 const COLOR = {
@@ -215,7 +216,10 @@ function totales(doc, venta, y) {
     ['Subtotal', pesos(venta.subtotal)],
     [`IVA (${Number(venta.iva_porcentaje ?? 19).toLocaleString('es-CO')} %)`, pesos(venta.iva)]
   ]
-  const alto = filas.length * 18 + 34
+  // En un pedido con abonos se muestra lo pagado y lo que falta, debajo del total
+  const pago = resumenPago(venta)
+  const conPagos = pago.estado_pago && pago.pagado > 0
+  const alto = filas.length * 18 + 34 + (conPagos ? 44 : 0)
   if (y + alto + 12 > limiteInferior(doc)) {
     doc.addPage()
     y = MARGEN
@@ -232,7 +236,19 @@ function totales(doc, venta, y) {
   doc.roundedRect(x - 8, y, ancho + 8, 28, 5).fill(COLOR.morado)
   doc.font('Helvetica-Bold').fontSize(11).fillColor('#FFFFFF').text('TOTAL', x + 2, y + 9, { width: 100 })
   doc.fontSize(12).text(pesos(venta.total), x + 90, y + 8, { width: ancho - 98, align: 'right' })
-  return y + 28 + 22
+  y += 28
+  if (conPagos) {
+    y += 8
+    doc.font('Helvetica').fontSize(9.5)
+    doc.fillColor(COLOR.texto2).text('Abonos recibidos', x, y, { width: 120 })
+    doc.fillColor(COLOR.texto).text(pesos(pago.pagado), x + 110, y, { width: ancho - 110, align: 'right' })
+    y += 18
+    doc.font('Helvetica-Bold').fillColor(pago.saldo > 0 ? COLOR.rojo : COLOR.texto)
+    doc.text(pago.saldo > 0 ? 'Saldo pendiente' : 'Pagado en su totalidad', x, y, { width: 130 })
+    if (pago.saldo > 0) doc.text(pesos(pago.saldo), x + 110, y, { width: ancho - 110, align: 'right' })
+    y += 18
+  }
+  return y + 22
 }
 
 function seccionTexto(doc, titulo, contenido, y) {

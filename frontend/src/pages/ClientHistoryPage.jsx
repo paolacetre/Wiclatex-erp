@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import apiClient, { textoError } from '../services/apiClient'
-import { fecha, dinero, dineroCompacto, documento } from '../utils/formato'
+import { fecha, dinero, dineroCompacto, documento, pesos } from '../utils/formato'
+import { etiquetaPago } from '../services/cartera'
 import './ClientHistoryPage.css'
 
 const resumenProductos = (venta) =>
@@ -61,6 +62,15 @@ export default function ClientHistoryPage() {
           </div>
         </div>
         <div className="stat">
+          <div className="stat-label">Saldo pendiente</div>
+          <div className="stat-value">{dineroCompacto(resumen.saldo_pendiente)}</div>
+          <div className="stat-sub">
+            {resumen.ventas_con_saldo
+              ? `${resumen.ventas_con_saldo} ${resumen.ventas_con_saldo === 1 ? 'venta' : 'ventas'} por cobrar`
+              : 'Al día'}
+          </div>
+        </div>
+        <div className="stat">
           <div className="stat-label">Cotizaciones abiertas</div>
           <div className="stat-value">{resumen.cotizaciones_abiertas}</div>
           <div className="stat-sub">{dineroCompacto(resumen.cotizaciones_monto)} cotizado</div>
@@ -91,6 +101,7 @@ export default function ClientHistoryPage() {
                   <th>Productos</th>
                   <th>Entrega estimada</th>
                   <th className="num">Total</th>
+                  <th className="num">Saldo</th>
                 </tr>
               </thead>
               <tbody>
@@ -102,6 +113,7 @@ export default function ClientHistoryPage() {
                     <td>{resumenProductos(v)}</td>
                     <td>{fecha(v.fecha_entrega_estimada) || '—'}</td>
                     <td className="num">{dinero(v.total)}</td>
+                    <td className="num">{etiquetaPago(v) ? (v.saldo > 0 ? pesos(v.saldo) : etiquetaPago(v).texto) : '—'}</td>
                   </tr>
                 ))}
               </tbody>

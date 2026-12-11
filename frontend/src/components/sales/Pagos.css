@@ -1,0 +1,58 @@
+/* Ventana de pagos de una venta (la estructura viene de MantenimientosModal.css) */
+.pg-resumen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.pg-resumen > div {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--wx-borde);
+  border-radius: 12px;
+  background: var(--wx-superficie-2);
+}
+
+.pg-resumen dt {
+  font-size: 0.8rem;
+  color: var(--wx-texto-2);
+}
+
+.pg-resumen dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--wx-texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.pg-saldo dd { color: var(--wx-critica); }
+.pg-saldo-cero dd { color: var(--wx-exito); }
+
+.pg-valor {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.pg-valor input { flex: 1; min-width: 0; }
+.pg-valor .btn { padding: 0.35rem 0.7rem; font-size: 0.85rem; }
+
+.pg-pagada {
+  margin: 0 auto 0 0;
+  font-weight: 600;
+  color: var(--wx-exito);
+}
+
+.pg-tabla { overflow-x: auto; }
+
+/* Columna "Saldo" de la tabla de ventas (SalesPage) */
+.saldo-venta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+@media (max-width: 640px) {
+  .pg-resumen { grid-template-columns: 1fr 1fr; }
+  .pg-resumen .pg-saldo { grid-column: 1 / -1; }
+}

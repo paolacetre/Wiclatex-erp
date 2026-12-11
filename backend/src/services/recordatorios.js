@@ -32,6 +32,7 @@ const NIVELES = {
 // Orden de las secciones: lo que más le importa al dueño primero
 const SECCIONES = [
   ['solicitud', '📥 Solicitudes de la página web'],
+  ['cobro', '💰 Cobros'],
   ['mantenimiento', '🔧 Mantenimientos'],
   ['instalacion', '🏭 Instalaciones'],
   ['entrega', '🚚 Entregas'],
@@ -54,8 +55,8 @@ function cuando(fecha) {
 }
 
 // Notificación corta para el celular: lo más importante primero (máx. 3 líneas)
-const ICONO_PUSH = { solicitud: '📥', mantenimiento: '🔧', instalacion: '🏭', entrega: '🚚', capacitacion: '📚', stock: '📦' }
-const ORDEN_PUSH = ['solicitud', 'mantenimiento', 'instalacion', 'entrega', 'capacitacion', 'stock']
+const ICONO_PUSH = { solicitud: '📥', cobro: '💰', mantenimiento: '🔧', instalacion: '🏭', entrega: '🚚', capacitacion: '📚', stock: '📦' }
+const ORDEN_PUSH = ['solicitud', 'mantenimiento', 'instalacion', 'cobro', 'entrega', 'capacitacion', 'stock']
 
 function construirPush(alertas, resumen) {
   if (!alertas.length) {

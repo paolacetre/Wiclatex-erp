@@ -5,6 +5,7 @@ import apiClient from '../../services/apiClient'
 import './Sidebar.css'
 
 const ROLES_SOLICITUDES = ['Administrador', 'Representante']
+const ROLES_CARTERA = ['Administrador', 'Representante']
 
 const menuItems = [
   { path: '/dashboard', label: 'Dashboard', icon: '📊' },
@@ -14,6 +15,7 @@ const menuItems = [
   { path: '/clients', label: 'Clientes', icon: '👥' },
   { path: '/products', label: 'Productos', icon: '📦' },
   { path: '/sales', label: 'Ventas', icon: '🛒' },
+  { path: '/cartera', label: 'Cartera', icon: '💰', roles: ROLES_CARTERA },
   { path: '/installations', label: 'Instalaciones', icon: '🔧' },
   { path: '/trainings', label: 'Capacitaciones', icon: '📚' },
   { path: '/designs', label: 'Diseños', icon: '🎨', roles: ['Administrador'] },

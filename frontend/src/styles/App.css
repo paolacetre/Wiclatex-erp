@@ -300,6 +300,7 @@ a {
 .nivel-critica { color: var(--wx-critica); background: var(--wx-critica-fondo); }
 .nivel-advertencia { color: var(--wx-advertencia); background: var(--wx-advertencia-fondo); }
 .nivel-info { color: var(--wx-info); background: var(--wx-info-fondo); }
+.nivel-exito { color: var(--wx-exito); background: var(--wx-exito-fondo); }
 
 /* Tablas simples (historial, datos de gráficos) */
 .tabla {

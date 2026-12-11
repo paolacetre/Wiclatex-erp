@@ -3,6 +3,7 @@ const mongoose = require('mongoose')
 const router = express.Router()
 const Client = require('../models/Client')
 const Sale = require('../models/Sale')
+const { resumenPago } = require('../models/Sale')
 const Installation = require('../models/Installation')
 const { VENTAS_CONFIRMADAS } = require('../utils/constantes')
 
@@ -98,7 +99,9 @@ router.get('/:id/historial', async (req, res) => {
         cotizaciones_monto: cotizaciones.reduce((s, v) => s + (v.total || 0), 0),
         instalaciones: instalaciones.length,
         mantenimientos: mantenimientos.length,
-        ultima_compra: confirmadas[0]?.fecha_venta || null
+        ultima_compra: confirmadas[0]?.fecha_venta || null,
+        saldo_pendiente: Math.round(confirmadas.reduce((s, v) => s + resumenPago(v).saldo, 0) * 100) / 100,
+        ventas_con_saldo: confirmadas.filter((v) => resumenPago(v).saldo > 0).length
       }
     })
   } catch (error) {

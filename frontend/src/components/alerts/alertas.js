@@ -8,6 +8,7 @@ export const NIVELES = {
 
 export const TIPOS_ALERTA = {
   solicitud: 'Solicitudes web',
+  cobro: 'Cobros',
   stock: 'Stock',
   mantenimiento: 'Mantenimientos',
   instalacion: 'Instalaciones',

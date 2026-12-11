@@ -17,7 +17,7 @@ router.get('/dashboard', async (req, res) => {
     const ahora = new Date()
     const desde = new Date(ahora.getFullYear(), ahora.getMonth() - 11, 1)
 
-    const [clientes, productos, porEstado, porMes, topProductos, instPorEstado, capacitaciones] = await Promise.all([
+    const [clientes, productos, porEstado, porMes, topProductos, instPorEstado, capacitaciones, cartera] = await Promise.all([
       Client.countDocuments({ estado: true }),
       Product.countDocuments({ estado: true }),
       Sale.aggregate([
@@ -57,7 +57,14 @@ router.get('/dashboard', async (req, res) => {
         }
       ]),
       Installation.aggregate([{ $group: { _id: '$estado', cantidad: { $sum: 1 } } }]),
-      Training.countDocuments({ estado: 'Programada' })
+      Training.countDocuments({ estado: 'Programada' }),
+      // Cartera: saldo pendiente (total − pagos) de las ventas en firme
+      Sale.aggregate([
+        { $match: { estado: { $in: VENTAS_CONFIRMADAS } } },
+        { $project: { saldo: { $max: [{ $subtract: ['$total', { $sum: '$pagos.valor' }] }, 0] } } },
+        { $match: { saldo: { $gte: 0.01 } } },
+        { $group: { _id: null, saldo: { $sum: '$saldo' }, ventas: { $sum: 1 } } }
+      ])
     ])
 
     const estadoMap = Object.fromEntries(porEstado.map((e) => [e._id, e]))
@@ -88,7 +95,9 @@ router.get('/dashboard', async (req, res) => {
         cotizaciones_abiertas: cotizaciones.ventas,
         cotizaciones_monto: cotizaciones.monto,
         instalaciones_programadas: instMap.Programada || 0,
-        capacitaciones_programadas: capacitaciones
+        capacitaciones_programadas: capacitaciones,
+        por_cobrar: Math.round((cartera[0]?.saldo || 0) * 100) / 100,
+        ventas_con_saldo: cartera[0]?.ventas || 0
       },
       ventas_por_mes,
       ventas_por_estado,
