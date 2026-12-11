@@ -12,6 +12,7 @@ const campos = [
   {
     name: 'numero_documento',
     label: 'Número (NIT con o sin DV)',
+    etiquetaCorta: 'Número de documento',
     type: 'text',
     required: true,
     placeholder: 'Ej.: 900123456-7'

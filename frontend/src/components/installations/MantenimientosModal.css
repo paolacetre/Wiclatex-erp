@@ -6,6 +6,10 @@
   gap: 1rem;
 }
 
+/* Si la ventana no cabe en la pantalla se desplaza; sus partes no se encogen
+   (si no, el historial de pagos, que va en una caja propia, quedaba con alto 0 en el celular) */
+.mt-modal > * { flex-shrink: 0; }
+
 .mt-modal h2 { font-size: 1.2rem; }
 .mt-modal h3 { font-size: 1rem; font-weight: 600; }
 
@@ -25,7 +29,7 @@
 
 .mt-form {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem 1rem;
   padding: 1rem;
   border: 1px solid var(--wx-borde);
@@ -39,6 +43,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  min-width: 0;
   font-size: 0.88rem;
   font-weight: 500;
   color: var(--wx-texto-2);
@@ -47,6 +52,9 @@
 .mt-form input,
 .mt-form select,
 .mt-form textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 0.45rem 0.6rem;
   border: 1px solid var(--wx-borde-fuerte);
   border-radius: 6px;
@@ -65,4 +73,6 @@
 
 @media (max-width: 640px) {
   .mt-form { grid-template-columns: 1fr; }
+  /* "Próximo mantenimiento" queda debajo del título: alineado a la izquierda como el resto */
+  .mt-proximo { align-items: flex-start; }
 }

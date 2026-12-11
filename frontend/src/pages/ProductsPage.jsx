@@ -5,7 +5,7 @@ import { categoriasConocidas, normalizarCategoria } from '../utils/categorias'
 const STOCK_MINIMO = 1
 
 const campos = [
-  { name: 'nombre', label: 'Nombre', type: 'text', required: true },
+  { name: 'nombre', label: 'Nombre', type: 'text', required: true, ancho: true },
   { name: 'codigo_producto', label: 'Código', type: 'text' },
   { name: 'tipo', label: 'Tipo', type: 'select', options: ['Máquina', 'Accesorio'], required: true },
   {
@@ -17,7 +17,7 @@ const campos = [
     sugerencias: categoriasConocidas,
     placeholder: 'Elige o escribe: Agujas, Hilos, Tornillos…'
   },
-  { name: 'precio', label: 'Precio (sin IVA)', type: 'number', required: true },
+  { name: 'precio', label: 'Precio (sin IVA)', etiquetaCorta: 'Precio sin IVA', type: 'number', required: true },
   { name: 'stock', label: 'Stock', type: 'number', defecto: 0 },
   { name: 'stock_minimo', label: 'Stock mínimo (avisar al llegar a)', type: 'number', defecto: STOCK_MINIMO },
   { name: 'proveedor', label: 'Proveedor', type: 'text' },

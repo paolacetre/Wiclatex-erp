@@ -45,8 +45,7 @@
 
 .pg-tabla { overflow-x: auto; }
 
-/* Columna "Saldo" de la tabla de ventas (SalesPage) */
-/* En la tabla de ventas: el valor arriba y la etiqueta (Pendiente, Abonado…) debajo */
+/* Columna "Saldo" de la tabla de ventas: el valor arriba y la etiqueta (Pendiente, Abonado…) debajo */
 .saldo-venta {
   display: inline-flex;
   flex-direction: column;

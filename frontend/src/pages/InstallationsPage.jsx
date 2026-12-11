@@ -45,6 +45,7 @@ export default function InstallationsPage() {
       <ModuleCrud
         titulo="Instalaciones"
         singular="instalación"
+        femenino
         endpoint="/installations"
         campos={campos}
         columnas={columnas}

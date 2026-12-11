@@ -62,6 +62,18 @@ function desdeRegistro(campos, registro) {
 // Campo con condición (p. ej. "Tipo de accesorio" solo si el producto es un accesorio)
 const seMuestra = (c, valores) => !c.mostrarSi || c.mostrarSi(valores || {})
 
+// En el detalle no se muestran los datos vacíos (un "Sí/No" nunca está vacío)
+function estaVacio(c, r) {
+  const v = r[c.name]
+  if (c.type === 'checkbox') return false
+  if (c.type === 'images') return !(v?.length || r.imagen_url)
+  return v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0)
+}
+
+// En el detalle, el nombre del dato sin la ayuda del formulario entre paréntesis:
+// "Notas (aparecen en el PDF como observaciones)" → "Notas". Con etiquetaCorta se elige otro.
+const etiquetaVista = (c) => c.etiquetaCorta || c.label.replace(/\s*\([^)]*\)\s*$/, '')
+
 function aPayload(campos, valores) {
   const datos = {}
   campos.forEach((c) => {
@@ -97,6 +109,8 @@ export default function ModuleCrud({
   valoresIniciales = () => ({}),
   preparar = (d) => d,
   eliminarEtiqueta = 'Eliminar',
+  // "Nueva venta", "Nueva instalación"… en vez de "Nuevo"
+  femenino = false,
   // (registro, recargar) => botones adicionales para cada fila
   accionesExtra = null,
   // (registros) => [{ titulo?, opciones: [{ clave, etiqueta, aplica(registro) }] }]: botones para filtrar la tabla
@@ -113,6 +127,8 @@ export default function ModuleCrud({
   const [formulario, setFormulario] = useState(null)
   const [editandoId, setEditandoId] = useState(null)
   const [viendo, setViendo] = useState(null)
+  // Con lista de productos (ventas) la ventana es más ancha para que quepan cantidad, precio y subtotal
+  const claseVentana = campos.some((c) => c.type === 'lines') ? 'mc-modal mc-modal-ancha' : 'mc-modal'
   const [guardando, setGuardando] = useState(false)
   useTeclaEscape(Boolean(viendo), () => setViendo(null))
   useTeclaEscape(Boolean(formulario) && !guardando, () => setFormulario(null))
@@ -281,14 +297,51 @@ export default function ModuleCrud({
       return o ? o.label : String(v)
     }
     if (c.type === 'lines') {
+      const suma = v.reduce((s, l) => s + Number(l.subtotal ?? l.cantidad * l.precio_unitario), 0)
+      const conIva = c.iva && typeof r.total === 'number'
       return (
-        <ul>
-          {v.map((l, i) => {
-            const p = (opciones[c.endpoint] || []).find((x) => x._id === idDe(l.producto))
-            const nombre = p?.nombre || l.producto?.nombre || idDe(l.producto)
-            return <li key={i}>{nombre} — {l.cantidad} × {pesos(l.precio_unitario)} = {pesos(l.subtotal ?? l.cantidad * l.precio_unitario)}</li>
-          })}
-        </ul>
+        <table className="mc-lineas-vista">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th className="num">Cant.</th>
+              <th className="num">Precio</th>
+              <th className="num">Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {v.map((l, i) => {
+              const p = (opciones[c.endpoint] || []).find((x) => x._id === idDe(l.producto))
+              const nombre = p?.nombre || l.producto?.nombre || 'Producto eliminado'
+              return (
+                <tr key={i}>
+                  <td>{nombre}</td>
+                  <td className="num">{l.cantidad}</td>
+                  <td className="num">{pesos(l.precio_unitario)}</td>
+                  <td className="num">{pesos(l.subtotal ?? l.cantidad * l.precio_unitario)}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+          <tfoot>
+            {conIva && (
+              <>
+                <tr>
+                  <td colSpan={3}>Subtotal</td>
+                  <td className="num">{pesos(r.subtotal ?? suma)}</td>
+                </tr>
+                <tr>
+                  <td colSpan={3}>IVA {r[c.iva] ?? 0} %</td>
+                  <td className="num">{pesos(r.iva ?? 0)}</td>
+                </tr>
+              </>
+            )}
+            <tr className="mc-lineas-total">
+              <td colSpan={3}>Total</td>
+              <td className="num">{pesos(conIva ? r.total : suma)}</td>
+            </tr>
+          </tfoot>
+        </table>
       )
     }
     return String(v)
@@ -396,26 +449,52 @@ export default function ModuleCrud({
         cambiar(c.name, valor.map((l, j) => (j === i ? { ...l, ...cambios } : l)))
       return (
         <div className="mc-lines">
+          {valor.length > 0 && (
+            <div className="mc-line mc-line-titulos" aria-hidden="true">
+              <span>Producto</span>
+              <span>Cant.</span>
+              <span>Precio unitario</span>
+              <span className="num">Subtotal</span>
+              <span />
+            </div>
+          )}
           {valor.map((l, i) => (
             <div className="mc-line" key={i}>
               <select
+                className="mc-line-producto"
                 required
+                aria-label={`Producto ${i + 1}`}
                 value={l.producto}
                 onChange={(e) => {
                   const p = productos.find((x) => x._id === e.target.value)
                   cambiarLinea(i, { producto: e.target.value, precio_unitario: p ? p.precio : 0 })
                 }}
               >
-                <option value="">Producto...</option>
+                <option value="">Elegir producto…</option>
                 {productos.map((p) => <option key={p._id} value={p._id}>{p.nombre} (stock {p.stock})</option>)}
               </select>
-              <input type="number" min="1" required value={l.cantidad} onChange={(e) => cambiarLinea(i, { cantidad: e.target.value })} />
-              <input type="number" min="0" step="0.01" required value={l.precio_unitario} onChange={(e) => cambiarLinea(i, { precio_unitario: e.target.value })} />
-              <span>{pesos(Number(l.cantidad || 0) * Number(l.precio_unitario || 0))}</span>
-              <button type="button" onClick={() => cambiar(c.name, valor.filter((_, j) => j !== i))}>✕</button>
+              <label className="mc-line-dato mc-line-cant">
+                <span className="mc-line-etiqueta">Cant.</span>
+                <input type="number" min="1" required aria-label={`Cantidad del producto ${i + 1}`} value={l.cantidad} onChange={(e) => cambiarLinea(i, { cantidad: e.target.value })} />
+              </label>
+              <label className="mc-line-dato mc-line-precio">
+                <span className="mc-line-etiqueta">Precio unitario</span>
+                <input type="number" min="0" step="0.01" required aria-label={`Precio unitario del producto ${i + 1}`} value={l.precio_unitario} onChange={(e) => cambiarLinea(i, { precio_unitario: e.target.value })} />
+              </label>
+              <span className="mc-line-subtotal num">
+                <span className="mc-line-etiqueta">Subtotal</span>
+                {pesos(Number(l.cantidad || 0) * Number(l.precio_unitario || 0))}
+              </span>
+              <BotonIcono
+                icono={<IconoEliminar />}
+                etiqueta="Quitar producto"
+                tono="peligro"
+                className="mc-line-quitar"
+                onClick={() => cambiar(c.name, valor.filter((_, j) => j !== i))}
+              />
             </div>
           ))}
-          <button type="button" onClick={() => cambiar(c.name, [...valor, { producto: '', cantidad: 1, precio_unitario: 0 }])}>
+          <button type="button" className="mc-line-agregar" onClick={() => cambiar(c.name, [...valor, { producto: '', cantidad: 1, precio_unitario: 0 }])}>
             + Agregar producto
           </button>
           {c.iva && formulario[c.iva] !== undefined && formulario[c.iva] !== '' ? (
@@ -537,11 +616,12 @@ export default function ModuleCrud({
 
       {viendo && (
         <div className="mc-overlay" onClick={() => setViendo(null)}>
-          <div className="mc-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="mc-ver-titulo">
+          <div className={claseVentana} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="mc-ver-titulo">
             <h2 id="mc-ver-titulo">Detalle de {singular}</h2>
-            {campos.filter((c) => c.type !== 'password' && seMuestra(c, viendo)).map((c) => (
+            {/* Solo los datos que tienen algo: sin filas vacías con "—" */}
+            {campos.filter((c) => c.type !== 'password' && seMuestra(c, viendo) && !estaVacio(c, viendo)).map((c) => (
               <div className={`mc-field ${ANCHOS.includes(c.type) || c.ancho ? 'mc-wide' : ''}`} key={c.name}>
-                <label>{c.label}</label>
+                <span className="mc-view-label">{etiquetaVista(c)}</span>
                 <div className="mc-view-value">{textoVista(c, viendo)}</div>
               </div>
             ))}
@@ -555,14 +635,22 @@ export default function ModuleCrud({
 
       {formulario && (
         <div className="mc-overlay" onClick={() => !guardando && setFormulario(null)}>
-          <form className="mc-modal" onClick={(e) => e.stopPropagation()} onSubmit={guardar} role="dialog" aria-modal="true" aria-labelledby="mc-form-titulo">
-            <h2 id="mc-form-titulo">{editandoId ? 'Editar' : 'Nuevo'} {singular}</h2>
-            {campos.filter((c) => seMuestra(c, formulario)).map((c) => (
-              <div className={`mc-field ${ANCHOS.includes(c.type) || c.ancho ? 'mc-wide' : ''}`} key={c.name}>
-                <label htmlFor={c.name}>{c.label}{c.required ? ' *' : ''}</label>
-                {renderCampo(c)}
-              </div>
-            ))}
+          <form className={claseVentana} onClick={(e) => e.stopPropagation()} onSubmit={guardar} role="dialog" aria-modal="true" aria-labelledby="mc-form-titulo">
+            <h2 id="mc-form-titulo">{editandoId ? 'Editar' : femenino ? 'Nueva' : 'Nuevo'} {singular}</h2>
+            {campos.filter((c) => seMuestra(c, formulario)).map((c) =>
+              c.type === 'checkbox' ? (
+                // Casilla con su texto al lado, en una sola línea
+                <label className="mc-field mc-wide mc-check" key={c.name}>
+                  {renderCampo(c)}
+                  <span>{c.label}</span>
+                </label>
+              ) : (
+                <div className={`mc-field ${ANCHOS.includes(c.type) || c.ancho ? 'mc-wide' : ''}`} key={c.name}>
+                  <label htmlFor={c.name}>{c.label}{c.required ? ' *' : ''}</label>
+                  {renderCampo(c)}
+                </div>
+              )
+            )}
             <div className="mc-footer">
               <button type="button" onClick={() => setFormulario(null)} disabled={guardando}>Cancelar</button>
               <button type="submit" className="mc-primary" disabled={guardando}>

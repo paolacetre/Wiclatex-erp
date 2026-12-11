@@ -141,7 +141,7 @@ export default function MantenimientosModal({ instalacion: inicial, onCerrar, on
         {historial.length === 0 ? (
           <p className="vacio">Todavía no hay mantenimientos registrados para esta instalación.</p>
         ) : (
-          <table className="tabla">
+          <table className="tabla tabla-apilable">
             <thead>
               <tr>
                 <th>Fecha</th>
@@ -154,12 +154,12 @@ export default function MantenimientosModal({ instalacion: inicial, onCerrar, on
             <tbody>
               {historial.map((m) => (
                 <tr key={m._id}>
-                  <td>{fecha(m.fecha)}</td>
-                  <td>{m.tipo}</td>
-                  <td>{m.tecnico?.nombre || '—'}</td>
-                  <td>{m.descripcion}</td>
+                  <td data-titulo="Fecha">{fecha(m.fecha)}</td>
+                  <td data-titulo="Tipo">{m.tipo}</td>
+                  <td data-titulo="Técnico" className={m.tecnico?.nombre ? undefined : 'celda-vacia'}>{m.tecnico?.nombre || '—'}</td>
+                  <td data-titulo="Trabajo realizado">{m.descripcion}</td>
                   {esAdmin && (
-                    <td>
+                    <td className="tabla-acciones">
                       <BotonIcono icono={<IconoEliminar />} etiqueta="Eliminar mantenimiento" tono="peligro" onClick={() => borrar(m)} />
                     </td>
                   )}

@@ -19,17 +19,70 @@
 .mc-page button.mc-primary { background: var(--wx-azul-700); color: #fff; border-color: var(--wx-enlace); }
 .mc-page button.mc-primary:hover { background: var(--wx-azul-800); }
 /* Fondo, bordes redondeados y sombra de las ventanas: en styles/App.css (Ventanas) */
-.mc-modal { width: min(640px, 100%); display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1rem; }
+/* minmax(0, 1fr): las columnas no crecen con un texto largo (p. ej. el nombre de un producto en una lista),
+   así nada se sale por la derecha de la ventana */
+.mc-modal { width: min(640px, 100%); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; }
+.mc-modal.mc-modal-ancha { width: min(860px, 100%); }
 .mc-modal h2 { grid-column: 1 / -1; margin: 0; font-size: 1.2rem; }
-.mc-field { display: flex; flex-direction: column; gap: .25rem; }
-.mc-field label { font-size: .88rem; font-weight: 500; color: var(--wx-texto-2); }
+.mc-field { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.mc-field label, .mc-view-label { font-size: .88rem; font-weight: 500; color: var(--wx-texto-2); }
 .mc-field.mc-wide { grid-column: 1 / -1; }
-.mc-field input, .mc-field select, .mc-field textarea { padding: .45rem .6rem; border: 1px solid var(--wx-borde-fuerte); border-radius: 6px; font: inherit; }
+.mc-field input, .mc-field select, .mc-field textarea { width: 100%; min-width: 0; box-sizing: border-box; padding: .45rem .6rem; border: 1px solid var(--wx-borde-fuerte); border-radius: 6px; font: inherit; }
 .mc-field input:focus, .mc-field select:focus, .mc-field textarea:focus { outline: none; border-color: var(--wx-azul); box-shadow: 0 0 0 3px rgba(0, 151, 216, .18); }
 .mc-field input[type=checkbox] { align-self: flex-start; width: 1.2rem; height: 1.2rem; }
+/* Casillas (Sí/No): la casilla y su texto en una línea */
+.mc-check.mc-field { flex-direction: row; align-items: center; gap: .55rem; color: var(--wx-texto); cursor: pointer; }
+.mc-check.mc-field input[type=checkbox] { align-self: center; flex-shrink: 0; margin: 0; cursor: pointer; }
 .mc-footer { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: .5rem; padding-top: .75rem; margin-top: .25rem; border-top: 1px solid var(--wx-borde); }
+/* Detalle: los textos largos (enlaces, notas) bajan de línea en vez de salirse */
+.mc-view-value { overflow-wrap: anywhere; }
+
+/* Productos de una venta (formulario): títulos arriba y columnas que caben en la ventana */
 .mc-lines { display: flex; flex-direction: column; gap: .5rem; }
-.mc-line { display: grid; grid-template-columns: 2fr 70px 90px 80px 32px; gap: .4rem; align-items: center; }
+.mc-line { display: grid; grid-template-columns: minmax(0, 1fr) 76px 130px 120px 34px; gap: .5rem; align-items: center; }
+.mc-line-titulos { margin-bottom: -.25rem; font-size: .8rem; font-weight: 600; color: var(--wx-texto-2); }
+.mc-line .num { text-align: right; }
+.mc-line-dato { display: flex; flex-direction: column; min-width: 0; }
+.mc-line-etiqueta { display: none; }
+.mc-line-subtotal { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mc-page .mc-line-agregar { align-self: flex-start; margin: 0; }
+
+/* Productos de una venta (detalle): tabla con subtotal, IVA y total */
+.mc-lineas-vista { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.mc-lineas-vista th { padding: .35rem .5rem; border-bottom: 1px solid var(--wx-borde); font-size: .8rem; font-weight: 600; color: var(--wx-texto-2); text-align: left; }
+.mc-lineas-vista td { padding: .45rem .5rem; border-bottom: 1px solid var(--wx-borde); vertical-align: top; }
+.mc-lineas-vista th:first-child, .mc-lineas-vista td:first-child { padding-left: 0; }
+.mc-lineas-vista th:last-child, .mc-lineas-vista td:last-child { padding-right: 0; }
+.mc-lineas-vista .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mc-lineas-vista tfoot td { padding-top: .3rem; padding-bottom: .1rem; border-bottom: 0; color: var(--wx-texto-2); text-align: right; }
+.mc-lineas-vista tfoot td.num { color: var(--wx-texto); }
+.mc-lineas-vista .mc-lineas-total td { padding-top: .4rem; font-size: 1rem; font-weight: 700; color: var(--wx-texto); }
+
+/* Celular: una sola columna. Va aquí (y no en App.css) porque este archivo se carga después y
+   su regla de dos columnas ganaría */
+@media (max-width: 600px) {
+  .mc-modal { grid-template-columns: minmax(0, 1fr); }
+
+  /* Cada producto como una tarjeta: el producto arriba; cantidad, precio y subtotal debajo */
+  .mc-line-titulos { display: none; }
+  .mc-line {
+    grid-template-columns: 64px minmax(0, 1fr) auto 34px;
+    grid-template-areas: 'producto producto producto producto' 'cant precio subtotal quitar';
+    align-items: end;
+    padding: .6rem;
+    border: 1px solid var(--wx-borde);
+    border-radius: 10px;
+  }
+  .mc-line-producto { grid-area: producto; }
+  .mc-line-cant { grid-area: cant; }
+  .mc-line-precio { grid-area: precio; }
+  .mc-line-subtotal { grid-area: subtotal; display: flex; flex-direction: column; align-items: flex-end; padding-bottom: .45rem; }
+  .mc-line-quitar { grid-area: quitar; }
+  .mc-line-etiqueta { display: block; margin-bottom: .15rem; font-size: .75rem; font-weight: 500; color: var(--wx-texto-2); }
+
+  .mc-lineas-vista { font-size: .85rem; }
+  .mc-lineas-vista th, .mc-lineas-vista td { padding-left: .3rem; padding-right: .3rem; }
+}
 
 /* Varias fotos por producto */
 .mc-fotos { display: flex; flex-wrap: wrap; gap: .5rem; }

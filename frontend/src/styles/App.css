@@ -331,6 +331,47 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
+/* Celular: cada fila del historial como una tarjeta, con el nombre de cada dato a la izquierda
+   (las celdas llevan data-titulo). Así no se corta ninguna columna. */
+@media (max-width: 600px) {
+  .tabla-apilable thead { display: none; }
+
+  .tabla-apilable,
+  .tabla-apilable tbody,
+  .tabla-apilable tr {
+    display: block;
+    width: 100%;
+  }
+
+  .tabla-apilable tr {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--wx-borde);
+  }
+
+  .tabla-apilable td,
+  .tabla-apilable td.num {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.2rem 0;
+    border: 0;
+    text-align: right;
+  }
+
+  .tabla-apilable td[data-titulo]::before {
+    content: attr(data-titulo);
+    flex-shrink: 0;
+    color: var(--wx-texto-2);
+    font-weight: 500;
+    text-align: left;
+  }
+
+  .tabla-apilable td.tabla-acciones { justify-content: flex-end; padding-top: 0.35rem; }
+
+  /* Datos vacíos ("—"): en la tarjeta no hace falta mostrarlos */
+  .tabla-apilable td.celda-vacia { display: none; }
+}
+
 .vacio {
   color: var(--wx-texto-2);
   padding: 0.75rem 0;
@@ -523,8 +564,6 @@ a {
     padding: 1.5rem 1.1rem calc(1.25rem + env(safe-area-inset-bottom));
     animation: wx-hoja-entra 0.25s ease-out;
   }
-
-  .mc-modal { grid-template-columns: 1fr; }
 
   .mc-modal,
   .cot-modal {

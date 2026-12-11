@@ -10,6 +10,8 @@
   flex-direction: column;
   gap: 0.5rem;
 }
+/* Si la ventana no cabe, se desplaza; sus partes no se encogen */
+.cot-modal > * { flex-shrink: 0; }
 .cot-modal h2 { font-size: 1.15rem; }
 .cot-modal label { font-size: 0.88rem; font-weight: 600; color: var(--wx-texto-2); margin-top: 0.4rem; }
 .cot-modal input,

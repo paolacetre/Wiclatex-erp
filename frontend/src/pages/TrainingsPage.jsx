@@ -6,7 +6,7 @@ const campos = [
   { name: 'tema', label: 'Tema', type: 'text' },
   { name: 'instructor', label: 'Instructor', type: 'relation', endpoint: '/staff', etiqueta: (u) => `${u.nombre} (${u.rol})` },
   { name: 'participantes', label: 'Participantes (Ctrl+clic para varios)', type: 'multirelation', endpoint: '/staff', etiqueta: (u) => u.nombre },
-  { name: 'duracion_horas', label: 'Duración (horas)', type: 'number', required: true },
+  { name: 'duracion_horas', label: 'Duración (horas)', etiquetaCorta: 'Duración (horas)', type: 'number', required: true },
   { name: 'estado', label: 'Estado', type: 'select', options: ['Programada', 'En Curso', 'Completada', 'Cancelada'], defecto: 'Programada' },
   { name: 'fecha_inicio', label: 'Fecha de inicio', type: 'date', required: true },
   { name: 'fecha_fin', label: 'Fecha de fin', type: 'date' },
@@ -30,6 +30,7 @@ export default function TrainingsPage() {
     <ModuleCrud
       titulo="Capacitaciones"
       singular="capacitación"
+      femenino
       endpoint="/trainings"
       campos={campos}
       columnas={columnas}

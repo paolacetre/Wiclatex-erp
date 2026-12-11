@@ -174,7 +174,7 @@ export default function PagosModal({ venta: inicial, onCerrar, onCambio }) {
           <p className="vacio">Todavía no hay pagos registrados para esta venta.</p>
         ) : (
           <div className="pg-tabla">
-            <table className="tabla">
+            <table className="tabla tabla-apilable">
               <thead>
                 <tr>
                   <th>Fecha</th>
@@ -188,13 +188,13 @@ export default function PagosModal({ venta: inicial, onCerrar, onCambio }) {
               <tbody>
                 {historial.map((p) => (
                   <tr key={p._id}>
-                    <td>{fecha(p.fecha)}</td>
-                    <td className="num">{pesos(p.valor)}</td>
-                    <td>{p.metodo}</td>
-                    <td>{[p.referencia, p.notas].filter(Boolean).join(' · ') || '—'}</td>
-                    <td>{p.registrado_por?.nombre || '—'}</td>
+                    <td data-titulo="Fecha">{fecha(p.fecha)}</td>
+                    <td data-titulo="Valor" className="num">{pesos(p.valor)}</td>
+                    <td data-titulo="Forma de pago">{p.metodo}</td>
+                    <td data-titulo="Referencia / notas" className={p.referencia || p.notas ? undefined : 'celda-vacia'}>{[p.referencia, p.notas].filter(Boolean).join(' · ') || '—'}</td>
+                    <td data-titulo="Registró" className={p.registrado_por?.nombre ? undefined : 'celda-vacia'}>{p.registrado_por?.nombre || '—'}</td>
                     {esAdmin && (
-                      <td>
+                      <td className="tabla-acciones">
                         <BotonIcono icono={<IconoEliminar />} etiqueta="Eliminar pago" tono="peligro" onClick={() => borrar(p)} />
                       </td>
                     )}

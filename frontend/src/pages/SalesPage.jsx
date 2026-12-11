@@ -60,6 +60,7 @@ export default function SalesPage() {
       <ModuleCrud
         titulo="Ventas y cotizaciones"
         singular="venta"
+        femenino
         endpoint="/sales"
         campos={campos}
         columnas={columnas}
