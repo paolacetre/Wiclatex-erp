@@ -1,3 +1,4 @@
+/* Menú lateral en acordeón. Se abre y cierra con el botón ☰ (ver Layout.css y Header.css) */
 .sidebar {
   width: 250px;
   background: var(--wx-superficie);
@@ -7,29 +8,74 @@
   left: 0;
   top: 70px;
   overflow-y: auto;
+  transition: transform 0.25s ease;
+  z-index: 40;
 }
 
 .nav-menu {
   display: flex;
   flex-direction: column;
-  gap: 0;
-  padding: 1rem 0;
+  padding: 0.75rem 0;
 }
 
+/* ── Secciones ─────────────────────────────────────── */
+.nav-grupo + .nav-grupo { border-top: 1px solid var(--wx-borde); }
+
+.nav-grupo-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.7rem 1.25rem 0.7rem 1.5rem;
+  background: none;
+  border: none;
+  color: var(--wx-texto-2);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.nav-grupo-titulo:hover { background: var(--wx-hover); color: var(--wx-texto); }
+.nav-grupo-titulo > span:first-child { flex: 1; }
+.nav-grupo.con-activo .nav-grupo-titulo { color: var(--wx-enlace-fuerte); }
+
+.nav-flecha {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+.nav-grupo.abierto .nav-flecha { transform: rotate(180deg); }
+
+/* Abrir/cerrar con animación de altura (0fr → 1fr) */
+.nav-grupo-cuerpo {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+}
+.nav-grupo.abierto .nav-grupo-cuerpo { grid-template-rows: 1fr; }
+.nav-grupo-items {
+  min-height: 0;
+  overflow: hidden;
+}
+.nav-grupo.abierto .nav-grupo-items { padding-bottom: 0.4rem; }
+
+/* ── Opciones ──────────────────────────────────────── */
 .nav-item {
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  padding: 0.72rem 1.5rem;
+  padding: 0.62rem 1.5rem;
   color: var(--wx-texto);
   text-decoration: none;
-  transition: all 0.3s;
+  transition: background 0.2s, color 0.2s;
   border-left: 3px solid transparent;
 }
 
-.nav-item:hover {
-  background: var(--wx-hover);
-}
+.nav-item:hover { background: var(--wx-hover); }
 
 .nav-item.active {
   background: var(--wx-azul-50);
@@ -38,13 +84,8 @@
   font-weight: 600;
 }
 
-.nav-item .icon {
-  font-size: 1.3rem;
-}
-
-.nav-item .label {
-  font-size: 0.95rem;
-}
+.nav-item .icon { font-size: 1.2rem; }
+.nav-item .label { font-size: 0.95rem; }
 
 .nav-contador {
   margin-left: auto;
@@ -56,9 +97,16 @@
   color: #fff;
   font-size: 0.78rem;
   font-weight: 700;
+  letter-spacing: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-.nav-externo { color: var(--wx-texto-2); border-top: 1px solid var(--wx-borde); margin-top: 0.5rem; }
+.nav-externo { color: var(--wx-texto-2); border-top: 1px solid var(--wx-borde); margin-top: 0.25rem; padding-top: 0.8rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .nav-flecha,
+  .nav-grupo-cuerpo { transition: none; }
+}
