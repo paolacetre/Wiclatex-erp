@@ -48,7 +48,7 @@ router.put('/:id', async (req, res) => {
     const capacitacion = await Training.findByIdAndUpdate(
       req.params.id,
       { ...req.body, updatedAt: Date.now() },
-      { new: true }
+      { returnDocument: 'after' }
     ).populate('instructor').populate('participantes')
     
     if (!capacitacion) {

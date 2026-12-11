@@ -25,7 +25,7 @@ const productSchema = new mongoose.Schema({
   updatedAt: { type: Date, default: Date.now }
 });
 
-productSchema.pre('validate', function (next) {
+productSchema.pre('validate', function () {
   this.imagenes = (this.imagenes || []).filter(Boolean);
   if (!this.imagenes.length && this.imagen_url) this.imagenes = [this.imagen_url];
   this.imagen_url = this.imagenes[0] || undefined;
@@ -34,7 +34,6 @@ productSchema.pre('validate', function (next) {
   // Las máquinas no llevan tipo de accesorio; en los accesorios va con mayúscula inicial ("agujas" → "Agujas")
   if (this.tipo !== 'Accesorio' || !this.categoria) this.categoria = undefined;
   else this.categoria = this.categoria.charAt(0).toLocaleUpperCase('es') + this.categoria.slice(1);
-  next();
 });
 
 module.exports = mongoose.model('Product', productSchema);

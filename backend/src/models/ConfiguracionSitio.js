@@ -64,7 +64,7 @@ configuracionSchema.statics.obtener = async function () {
   return this.findOneAndUpdate(
     { clave: 'sitio' },
     { $setOnInsert: { clave: 'sitio' } },
-    { new: true, upsert: true, setDefaultsOnInsert: true }
+    { returnDocument: 'after', upsert: true, setDefaultsOnInsert: true }
   )
 }
 

@@ -22,17 +22,15 @@ const clientSchema = new mongoose.Schema({
 });
 
 // Normaliza el documento antes de validar (quita puntos, separa y verifica el DV del NIT)
-clientSchema.pre('validate', function (next) {
-  if (!this.numero_documento) return next(); // lo reporta la validación "obligatorio"
-  if (!this.isModified('numero_documento') && !this.isModified('tipo_documento')) return next();
+clientSchema.pre('validate', function () {
+  if (!this.numero_documento) return; // lo reporta la validación "obligatorio"
+  if (!this.isModified('numero_documento') && !this.isModified('tipo_documento')) return;
   try {
     const { numero_documento, digito_verificacion } = normalizarDocumento(this.tipo_documento, this.numero_documento);
     this.numero_documento = numero_documento;
     this.digito_verificacion = digito_verificacion;
-    next();
   } catch (error) {
     this.invalidate('numero_documento', error.message);
-    next();
   }
 });
 

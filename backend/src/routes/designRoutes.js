@@ -41,7 +41,7 @@ router.put('/:id', async (req, res) => {
     const diseno = await Design.findByIdAndUpdate(
       req.params.id,
       { ...req.body, updatedAt: Date.now() },
-      { new: true }
+      { returnDocument: 'after' }
     ).populate('diseñador')
     
     if (!diseno) {
@@ -59,7 +59,7 @@ router.delete('/:id', async (req, res) => {
     const diseno = await Design.findByIdAndUpdate(
       req.params.id,
       { estado: 'Descontinuado', updatedAt: Date.now() },
-      { new: true }
+      { returnDocument: 'after' }
     )
     if (!diseno) return res.status(404).json({ error: 'Diseño no encontrado' })
     res.json({ message: 'Diseño descontinuado' })

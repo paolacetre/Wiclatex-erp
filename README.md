@@ -296,7 +296,7 @@ npm run lint
 - React Router
 - Axios
 - CSS3 (sin dependencias de CSS-in-JS)
-- Tailwind CSS (configurado)
+- Recharts (gráficos del dashboard)
 
 ### Backend
 - Node.js

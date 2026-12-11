@@ -57,7 +57,7 @@ router.put('/:id', async (req, res) => {
     const instalacion = await poblar(Installation.findByIdAndUpdate(
       req.params.id,
       { ...datos, updatedAt: Date.now() },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     ))
     if (!instalacion) {
       return res.status(404).json({ error: 'Instalación no encontrada' })

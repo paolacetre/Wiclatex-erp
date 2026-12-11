@@ -1,6 +1,5 @@
-import { createContext, useState, useCallback } from 'react'
-
-export const AppContext = createContext()
+import { useState, useCallback } from 'react'
+import { AppContext } from './contextos'
 
 export function AppProvider({ children }) {
   const [notificaciones, setNotificaciones] = useState([])

@@ -141,6 +141,9 @@ if (fs.existsSync(path.join(DIST, 'index.html'))) {
       res.setHeader('Cache-Control', /[\\/]assets[\\/]/.test(ruta) ? 'public, max-age=31536000, immutable' : 'no-cache')
     }
   }))
+  // Un archivo de /assets que no existe (de una versión anterior) responde 404, no la página:
+  // así la app detecta el cambio de versión y se recarga (ver utils/cargaDiferida.js)
+  app.use('/assets', (req, res) => res.status(404).end())
   app.get(/^\/(?!api(\/|$)).*/, (req, res) => {
     res.setHeader('Cache-Control', 'no-cache')
     res.sendFile(path.join(DIST, 'index.html'))

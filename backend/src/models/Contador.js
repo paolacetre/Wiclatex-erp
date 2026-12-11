@@ -4,7 +4,7 @@ const mongoose = require('mongoose')
 const contadorSchema = new mongoose.Schema({ _id: String, valor: { type: Number, default: 0 } }, { collection: 'contadores', versionKey: false })
 
 contadorSchema.statics.siguiente = async function (nombre) {
-  const c = await this.findOneAndUpdate({ _id: nombre }, { $inc: { valor: 1 } }, { new: true, upsert: true })
+  const c = await this.findOneAndUpdate({ _id: nombre }, { $inc: { valor: 1 } }, { returnDocument: 'after', upsert: true })
   return c.valor
 }
 

@@ -37,7 +37,7 @@ Write-Host ""
 Write-Status "Iniciando Backend..." "INFO"
 Write-Host "Directorio: $backendDir"
 
-$backendProcess = Start-Process powershell -ArgumentList "-NoProfile", "-Command", "cd '$backendDir'; npm install --legacy-peer-deps; npm run dev" -PassThru -NoNewWindow
+$backendProcess = Start-Process powershell -ArgumentList "-NoProfile", "-Command", "cd '$backendDir'; npm install; npm run dev" -PassThru -NoNewWindow
 Write-Status "Backend iniciado (PID: $($backendProcess.Id))" "SUCCESS"
 
 # Esperar a que el backend esté listo
@@ -49,7 +49,7 @@ Write-Host ""
 Write-Status "Iniciando Frontend..." "INFO"
 Write-Host "Directorio: $frontendDir"
 
-$frontendProcess = Start-Process powershell -ArgumentList "-NoProfile", "-Command", "cd '$frontendDir'; npm install --legacy-peer-deps; npm run dev" -PassThru -NoNewWindow
+$frontendProcess = Start-Process powershell -ArgumentList "-NoProfile", "-Command", "cd '$frontendDir'; npm install; npm run dev" -PassThru -NoNewWindow
 Write-Status "Frontend iniciado (PID: $($frontendProcess.Id))" "SUCCESS"
 
 # Esperar a que el frontend esté listo

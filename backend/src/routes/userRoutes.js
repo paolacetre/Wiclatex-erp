@@ -86,7 +86,7 @@ router.delete('/:id', async (req, res) => {
     const usuario = await User.findByIdAndUpdate(
       req.params.id,
       { estado: false, updatedAt: Date.now() },
-      { new: true }
+      { returnDocument: 'after' }
     )
     
     if (!usuario) {

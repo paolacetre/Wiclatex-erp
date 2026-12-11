@@ -143,7 +143,7 @@ router.delete('/:id', async (req, res) => {
     const cliente = await Client.findByIdAndUpdate(
       req.params.id,
       { estado: false, updatedAt: Date.now() },
-      { new: true }
+      { returnDocument: 'after' }
     )
     
     if (!cliente) {

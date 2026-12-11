@@ -34,7 +34,7 @@ router.post('/suscribir', async (req, res) => {
     const guardada = await SuscripcionPush.findOneAndUpdate(
       { endpoint },
       { usuario: req.usuario.id, keys, dispositivo: String(dispositivo || '').slice(0, 80) },
-      { upsert: true, new: true, setDefaultsOnInsert: true }
+      { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }
     )
     res.status(201).json({ message: 'Notificaciones activadas en este dispositivo', id: guardada._id })
   } catch (error) {

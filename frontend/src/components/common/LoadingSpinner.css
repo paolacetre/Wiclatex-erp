@@ -5,6 +5,12 @@
   justify-content: center;
   height: 100vh;
   gap: 1rem;
+  color: var(--wx-texto-2);
+}
+
+.loading-spinner--compacto {
+  height: auto;
+  min-height: 40vh;
 }
 
 .spinner {

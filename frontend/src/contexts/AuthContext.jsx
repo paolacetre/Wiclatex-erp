@@ -1,8 +1,7 @@
-import { createContext, useState, useCallback } from 'react'
+import { useState, useCallback } from 'react'
+import { AuthContext } from './contextos'
 import * as authService from '../services/authService'
 import { textoError } from '../services/apiClient'
-
-export const AuthContext = createContext()
 
 export function AuthProvider({ children }) {
   const [usuario, setUsuario] = useState(() => {

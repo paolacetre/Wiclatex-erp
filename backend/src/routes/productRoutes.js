@@ -67,7 +67,7 @@ router.delete('/:id', async (req, res) => {
     const producto = await Product.findByIdAndUpdate(
       req.params.id,
       { estado: false, updatedAt: Date.now() },
-      { new: true }
+      { returnDocument: 'after' }
     )
     
     if (!producto) {
