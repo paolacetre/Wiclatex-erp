@@ -82,6 +82,7 @@ const connectDB = async () => {
 const { autenticar, permitirRoles, soloAdminEliminar } = require('./middleware/auth')
 const { correoConfigurado } = require('./utils/correo')
 const { iniciarRecordatorios } = require('./services/recordatorios')
+const { iniciarCopias } = require('./services/copias')
 const { pushConfigurado } = require('./utils/push')
 
 // Routes
@@ -109,6 +110,7 @@ app.use('/api/alerts', autenticar, require('./routes/alertRoutes'))
 app.use('/api/reports', autenticar, require('./routes/reportRoutes'))
 app.use('/api/notifications', autenticar, permitirRoles('Administrador'), require('./routes/notificationRoutes'))
 app.use('/api/configuracion', autenticar, permitirRoles('Administrador'), require('./routes/configuracionRoutes'))
+app.use('/api/copias', autenticar, permitirRoles('Administrador'), require('./routes/copiaRoutes'))
 app.use('/api/solicitudes', autenticar, permitirRoles('Administrador', 'Representante'), soloAdminEliminar, require('./routes/solicitudRoutes'))
 app.use('/api/users', autenticar, permitirRoles('Administrador'), require('./routes/userRoutes'))
 app.use('/api/clients', autenticar, soloAdminEliminar, require('./routes/clientRoutes'))
@@ -180,3 +182,4 @@ app.listen(PORT, () => {
 
 // Resumen diario de instalaciones y mantenimientos por correo
 iniciarRecordatorios()
+iniciarCopias()

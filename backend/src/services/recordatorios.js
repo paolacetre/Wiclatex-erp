@@ -37,7 +37,8 @@ const SECCIONES = [
   ['instalacion', '🏭 Instalaciones'],
   ['entrega', '🚚 Entregas'],
   ['stock', '📦 Inventario'],
-  ['capacitacion', '📚 Capacitaciones']
+  ['capacitacion', '📚 Capacitaciones'],
+  ['sistema', '🗄️ Sistema']
 ]
 
 // Fechas de formulario: medianoche UTC → se muestran en UTC para no correr el día
@@ -55,8 +56,8 @@ function cuando(fecha) {
 }
 
 // Notificación corta para el celular: lo más importante primero (máx. 3 líneas)
-const ICONO_PUSH = { solicitud: '📥', cobro: '💰', mantenimiento: '🔧', instalacion: '🏭', entrega: '🚚', capacitacion: '📚', stock: '📦' }
-const ORDEN_PUSH = ['solicitud', 'mantenimiento', 'instalacion', 'cobro', 'entrega', 'capacitacion', 'stock']
+const ICONO_PUSH = { solicitud: '📥', cobro: '💰', mantenimiento: '🔧', instalacion: '🏭', entrega: '🚚', capacitacion: '📚', stock: '📦', sistema: '🗄️' }
+const ORDEN_PUSH = ['solicitud', 'mantenimiento', 'instalacion', 'cobro', 'entrega', 'capacitacion', 'stock', 'sistema']
 
 function construirPush(alertas, resumen) {
   if (!alertas.length) {

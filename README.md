@@ -111,6 +111,7 @@ VITE_API_URL=http://localhost:3003/api
 - Cotizaciones
 - Pedidos
 - Estados de seguimiento
+- Cartera: abonos, saldo pendiente, fecha límite de pago y recordatorio por WhatsApp (menú **Cartera**)
 
 ### 6. **Instalaciones** ✓
 - Registro de instalaciones
@@ -240,6 +241,9 @@ Content-Type: application/json
 - `GET /api/sales/:id` - Obtener una
 - `POST /api/sales` - Crear
 - `PUT /api/sales/:id` - Actualizar
+- `GET /api/sales/cartera` - Ventas con saldo pendiente y resumen (Administrador, Representante)
+- `POST /api/sales/:id/pagos` - Registrar un pago o abono
+- `DELETE /api/sales/:id/pagos/:pagoId` - Eliminar un pago (solo Administrador)
 
 ### Instalaciones
 - `GET /api/installations` - Obtener todas
@@ -258,6 +262,27 @@ Content-Type: application/json
 - `GET /api/designs/:id` - Obtener uno
 - `POST /api/designs` - Crear
 - `PUT /api/designs/:id` - Actualizar
+
+## 🗄️ Copias de seguridad
+
+El plan gratis de MongoDB Atlas no hace copias, así que las hace el sistema:
+
+- **Automáticas:** una al día mientras el servidor esté encendido. Se guardan **privadas** en Cloudinary
+  (carpeta `wiclatex/copias/<base>`; si Cloudinary no está configurado, en `backend/copias`) y se conservan
+  las últimas 14. Se configuran con `COPIAS_AUTOMATICAS` y `COPIAS_CONSERVAR` en `backend/.env`.
+- **Manuales:** Configuración → Copias de seguridad → *Hacer copia ahora* / *Descargar* (solo Administrador).
+  Conviene descargar una al mes y guardarla en Google Drive o en una memoria USB (tiene datos de clientes: en un lugar privado).
+- Si una copia falla, aparece una alerta para el administrador.
+
+**Restaurar** (desde la carpeta `backend`):
+
+```bash
+# Crea una base NUEVA con la copia (no toca la base en uso): sirve para revisar o recuperar algo puntual
+npm run restaurar-copia -- ruta/wiclatex-copia-2026-12-11_073000.json.gz
+
+# Reemplaza la base en uso por la copia (detener antes el servidor)
+npm run restaurar-copia -- ruta/archivo.json.gz --base <nombre de la base> --reemplazar
+```
 
 ## 🛠️ Comandos Útiles
 

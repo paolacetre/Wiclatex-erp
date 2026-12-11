@@ -1,13 +1,7 @@
 const express = require('express')
-const cloudinary = require('cloudinary').v2
+const { cloudinary } = require('../utils/nube')
 
 const router = express.Router()
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET
-})
 
 // Recibe { imagen: "data:image/...;base64,..." } y devuelve { url }
 router.post('/', express.json({ limit: '10mb' }), async (req, res) => {

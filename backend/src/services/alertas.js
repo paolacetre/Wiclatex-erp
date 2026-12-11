@@ -2,6 +2,7 @@
 const Product = require('../models/Product')
 const Installation = require('../models/Installation')
 const Sale = require('../models/Sale')
+const { alertaCopia } = require('./copias')
 const { GENERA_CARTERA, resumenPago } = require('../models/Sale')
 const Training = require('../models/Training')
 const Solicitud = require('../models/Solicitud')
@@ -35,6 +36,7 @@ function hace(fecha) {
 // Pendientes vencidos y lo que vence en los próximos DIAS_AVISO días.
 // rol: quién consulta (sin rol = resumen diario del dueño, incluye todo)
 async function calcularAlertas({ rol } = {}) {
+  const verSistema = !rol || rol === 'Administrador'
   const verSolicitudes = !rol || ROLES_SOLICITUDES.includes(rol)
   const verCartera = !rol || ROLES_CARTERA.includes(rol)
   const hoy = hoyUTC()
@@ -159,6 +161,11 @@ async function calcularAlertas({ rol } = {}) {
       fecha: null,
       enlace: '/solicitudes'
     })
+  }
+
+  if (verSistema) {
+    const copia = alertaCopia()
+    if (copia) alertas.push(copia)
   }
 
   alertas.sort((a, b) =>

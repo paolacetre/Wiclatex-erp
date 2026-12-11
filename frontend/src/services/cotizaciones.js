@@ -2,6 +2,7 @@
 import apiClient from './apiClient'
 import { enlaceWhatsApp } from '../utils/contacto'
 import { pesos } from '../utils/formato'
+import { obtenerArchivo, descargar } from '../utils/descargas'
 
 const esCotizacion = (venta) => venta.estado === 'Cotización' || venta.estado === 'Cancelado'
 export const tipoDocumento = (venta) => (esCotizacion(venta) ? 'cotización' : 'pedido')
@@ -11,33 +12,7 @@ export const nombrePdf = (venta) =>
 // Celular o tableta (pantalla táctil): ahí se usa "Compartir" del sistema y la descarga
 const esTactil = () => window.matchMedia?.('(pointer: coarse)').matches
 
-async function obtenerPdf(id) {
-  try {
-    return await apiClient.get(`/sales/${id}/pdf`, { responseType: 'blob' })
-  } catch (err) {
-    // Con responseType "blob" el mensaje de error del servidor también llega como Blob
-    const data = err.response?.data
-    if (data instanceof Blob) {
-      try {
-        err.response.data = JSON.parse(await data.text())
-      } catch {
-        /* sin mensaje legible */
-      }
-    }
-    throw err
-  }
-}
-
-function descargar(blob, nombre) {
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = nombre
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 60000)
-}
+const obtenerPdf = (id) => obtenerArchivo(`/sales/${id}/pdf`)
 
 // En el PC abre el PDF en otra pestaña; en el celular lo descarga
 export async function verPdf(venta) {

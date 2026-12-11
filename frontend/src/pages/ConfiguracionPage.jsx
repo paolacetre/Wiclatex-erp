@@ -3,6 +3,7 @@ import apiClient, { textoError } from '../services/apiClient'
 import { useApp } from '../hooks/useApp'
 import { useAuth } from '../hooks/useAuth'
 import { enlaceWhatsApp } from '../utils/contacto'
+import CopiasSeguridad from '../components/config/CopiasSeguridad'
 import './ConfiguracionPage.css'
 
 const MAX_SERVICIOS = 6
@@ -108,134 +109,138 @@ export default function ConfiguracionPage() {
   }
 
   return (
-    <form className="cfg" onSubmit={guardar}>
-      <div className="cfg-titulo">
-        <div>
-          <h1 className="page-title">Configuración</h1>
-          <p className="page-subtitle">Datos de la empresa, textos de la página web y condiciones de las cotizaciones.</p>
+    <div className="cfg-pagina">
+      <form className="cfg" onSubmit={guardar}>
+        <div className="cfg-titulo">
+          <div>
+            <h1 className="page-title">Configuración</h1>
+            <p className="page-subtitle">Datos de la empresa, textos de la página web y condiciones de las cotizaciones.</p>
+          </div>
+          <a className="btn" href="/" target="_blank" rel="noopener noreferrer">🌐 Ver página web</a>
         </div>
-        <a className="btn" href="/" target="_blank" rel="noopener noreferrer">🌐 Ver página web</a>
-      </div>
 
-      <section className="panel cfg-seccion">
-        <h2>🏢 Datos de la empresa</h2>
-        <p className="cfg-ayuda">Aparecen en el pie de la página web y en el encabezado de los PDF de cotización. Deja vacío lo que no quieras mostrar.</p>
-        <div className="cfg-grilla">
-          <Campo id="cfg-nombre" etiqueta="Nombre comercial *">
-            <input id="cfg-nombre" required value={f.empresa.nombre} onChange={poner('empresa', 'nombre')} maxLength={80} />
-          </Campo>
-          <Campo id="cfg-razon" etiqueta="Razón social">
-            <input id="cfg-razon" value={f.empresa.razon_social} onChange={poner('empresa', 'razon_social')} maxLength={160} />
-          </Campo>
-          <Campo id="cfg-nit" etiqueta="NIT de la empresa">
-            <input id="cfg-nit" value={f.empresa.nit} onChange={poner('empresa', 'nit')} placeholder="Ej.: 900.123.456-7" maxLength={30} />
-          </Campo>
-          <Campo id="cfg-tel" etiqueta="Teléfono">
-            <input id="cfg-tel" type="tel" value={f.empresa.telefono} onChange={poner('empresa', 'telefono')} maxLength={40} />
-          </Campo>
-          <Campo
-            id="cfg-wa"
-            etiqueta="WhatsApp"
-            ayuda={whatsappValido ? 'Celular de 10 dígitos. Activa el botón verde de WhatsApp en la página web.' : '⚠ Debe ser un celular colombiano de 10 dígitos que empiece por 3.'}
-          >
-            <input id="cfg-wa" type="tel" value={f.empresa.whatsapp} onChange={poner('empresa', 'whatsapp')} placeholder="Ej.: 300 123 4567" aria-invalid={!whatsappValido} maxLength={30} />
-          </Campo>
-          <Campo id="cfg-email" etiqueta="Correo de contacto" ayuda="Se muestra en la web; las respuestas de los clientes a las cotizaciones llegan aquí.">
-            <input id="cfg-email" type="email" value={f.empresa.email} onChange={poner('empresa', 'email')} maxLength={160} />
-          </Campo>
-          <Campo id="cfg-dir" etiqueta="Dirección">
-            <input id="cfg-dir" value={f.empresa.direccion} onChange={poner('empresa', 'direccion')} maxLength={160} />
-          </Campo>
-          <Campo id="cfg-ciudad" etiqueta="Ciudad">
-            <input id="cfg-ciudad" value={f.empresa.ciudad} onChange={poner('empresa', 'ciudad')} maxLength={80} />
-          </Campo>
-          <Campo id="cfg-horario" etiqueta="Horario de atención">
-            <input id="cfg-horario" value={f.empresa.horario} onChange={poner('empresa', 'horario')} placeholder="Ej.: Lunes a viernes, 8 a. m. a 5 p. m." maxLength={160} />
-          </Campo>
-        </div>
-      </section>
+        <section className="panel cfg-seccion">
+          <h2>🏢 Datos de la empresa</h2>
+          <p className="cfg-ayuda">Aparecen en el pie de la página web y en el encabezado de los PDF de cotización. Deja vacío lo que no quieras mostrar.</p>
+          <div className="cfg-grilla">
+            <Campo id="cfg-nombre" etiqueta="Nombre comercial *">
+              <input id="cfg-nombre" required value={f.empresa.nombre} onChange={poner('empresa', 'nombre')} maxLength={80} />
+            </Campo>
+            <Campo id="cfg-razon" etiqueta="Razón social">
+              <input id="cfg-razon" value={f.empresa.razon_social} onChange={poner('empresa', 'razon_social')} maxLength={160} />
+            </Campo>
+            <Campo id="cfg-nit" etiqueta="NIT de la empresa">
+              <input id="cfg-nit" value={f.empresa.nit} onChange={poner('empresa', 'nit')} placeholder="Ej.: 900.123.456-7" maxLength={30} />
+            </Campo>
+            <Campo id="cfg-tel" etiqueta="Teléfono">
+              <input id="cfg-tel" type="tel" value={f.empresa.telefono} onChange={poner('empresa', 'telefono')} maxLength={40} />
+            </Campo>
+            <Campo
+              id="cfg-wa"
+              etiqueta="WhatsApp"
+              ayuda={whatsappValido ? 'Celular de 10 dígitos. Activa el botón verde de WhatsApp en la página web.' : '⚠ Debe ser un celular colombiano de 10 dígitos que empiece por 3.'}
+            >
+              <input id="cfg-wa" type="tel" value={f.empresa.whatsapp} onChange={poner('empresa', 'whatsapp')} placeholder="Ej.: 300 123 4567" aria-invalid={!whatsappValido} maxLength={30} />
+            </Campo>
+            <Campo id="cfg-email" etiqueta="Correo de contacto" ayuda="Se muestra en la web; las respuestas de los clientes a las cotizaciones llegan aquí.">
+              <input id="cfg-email" type="email" value={f.empresa.email} onChange={poner('empresa', 'email')} maxLength={160} />
+            </Campo>
+            <Campo id="cfg-dir" etiqueta="Dirección">
+              <input id="cfg-dir" value={f.empresa.direccion} onChange={poner('empresa', 'direccion')} maxLength={160} />
+            </Campo>
+            <Campo id="cfg-ciudad" etiqueta="Ciudad">
+              <input id="cfg-ciudad" value={f.empresa.ciudad} onChange={poner('empresa', 'ciudad')} maxLength={80} />
+            </Campo>
+            <Campo id="cfg-horario" etiqueta="Horario de atención">
+              <input id="cfg-horario" value={f.empresa.horario} onChange={poner('empresa', 'horario')} placeholder="Ej.: Lunes a viernes, 8 a. m. a 5 p. m." maxLength={160} />
+            </Campo>
+          </div>
+        </section>
 
-      <section className="panel cfg-seccion">
-        <h2>🌐 Página web</h2>
-        <div className="cfg-grilla">
-          <Campo id="cfg-titulo" etiqueta="Título principal de la portada">
-            <input id="cfg-titulo" value={f.web.titulo} onChange={poner('web', 'titulo')} maxLength={120} />
+        <section className="panel cfg-seccion">
+          <h2>🌐 Página web</h2>
+          <div className="cfg-grilla">
+            <Campo id="cfg-titulo" etiqueta="Título principal de la portada">
+              <input id="cfg-titulo" value={f.web.titulo} onChange={poner('web', 'titulo')} maxLength={120} />
+            </Campo>
+            <Campo id="cfg-sub" etiqueta="Subtítulo">
+              <input id="cfg-sub" value={f.web.subtitulo} onChange={poner('web', 'subtitulo')} maxLength={300} />
+            </Campo>
+          </div>
+          <Campo id="cfg-nosotros" etiqueta="Quiénes somos" ayuda="Si lo dejas vacío, la sección no aparece en la portada.">
+            <textarea id="cfg-nosotros" rows={4} value={f.web.quienes_somos} onChange={poner('web', 'quienes_somos')} maxLength={3000} />
           </Campo>
-          <Campo id="cfg-sub" etiqueta="Subtítulo">
-            <input id="cfg-sub" value={f.web.subtitulo} onChange={poner('web', 'subtitulo')} maxLength={300} />
-          </Campo>
-        </div>
-        <Campo id="cfg-nosotros" etiqueta="Quiénes somos" ayuda="Si lo dejas vacío, la sección no aparece en la portada.">
-          <textarea id="cfg-nosotros" rows={4} value={f.web.quienes_somos} onChange={poner('web', 'quienes_somos')} maxLength={3000} />
-        </Campo>
 
-        <h3 className="cfg-subtitulo">Servicios (sección “Lo que hacemos”)</h3>
-        <div className="cfg-servicios">
-          {f.web.servicios.map((s, i) => (
-            <div className="cfg-servicio" key={i}>
-              <input aria-label={`Título del servicio ${i + 1}`} value={s.titulo} onChange={(e) => ponerServicio(i, 'titulo', e.target.value)} placeholder="Título" maxLength={60} />
-              <input aria-label={`Descripción del servicio ${i + 1}`} value={s.texto} onChange={(e) => ponerServicio(i, 'texto', e.target.value)} placeholder="Descripción corta" maxLength={300} />
+          <h3 className="cfg-subtitulo">Servicios (sección “Lo que hacemos”)</h3>
+          <div className="cfg-servicios">
+            {f.web.servicios.map((s, i) => (
+              <div className="cfg-servicio" key={i}>
+                <input aria-label={`Título del servicio ${i + 1}`} value={s.titulo} onChange={(e) => ponerServicio(i, 'titulo', e.target.value)} placeholder="Título" maxLength={60} />
+                <input aria-label={`Descripción del servicio ${i + 1}`} value={s.texto} onChange={(e) => ponerServicio(i, 'texto', e.target.value)} placeholder="Descripción corta" maxLength={300} />
+                <button
+                  type="button"
+                  className="btn"
+                  aria-label={`Quitar el servicio ${s.titulo || i + 1}`}
+                  onClick={() => setF((x) => ({ ...x, web: { ...x.web, servicios: x.web.servicios.filter((_, j) => j !== i) } }))}
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+            {f.web.servicios.length < MAX_SERVICIOS && (
               <button
                 type="button"
-                className="btn"
-                aria-label={`Quitar el servicio ${s.titulo || i + 1}`}
-                onClick={() => setF((x) => ({ ...x, web: { ...x.web, servicios: x.web.servicios.filter((_, j) => j !== i) } }))}
+                className="btn cfg-agregar"
+                onClick={() => setF((x) => ({ ...x, web: { ...x.web, servicios: [...x.web.servicios, { titulo: '', texto: '' }] } }))}
               >
-                ✕
+                + Agregar servicio
               </button>
-            </div>
-          ))}
-          {f.web.servicios.length < MAX_SERVICIOS && (
-            <button
-              type="button"
-              className="btn cfg-agregar"
-              onClick={() => setF((x) => ({ ...x, web: { ...x.web, servicios: [...x.web.servicios, { titulo: '', texto: '' }] } }))}
-            >
-              + Agregar servicio
-            </button>
-          )}
-        </div>
+            )}
+          </div>
 
-        <label className="cfg-check">
-          <input type="checkbox" checked={f.web.mostrar_precios} onChange={poner('web', 'mostrar_precios')} />
-          Mostrar los precios en el catálogo (si lo desactivas, dice “Precio a consultar”)
-        </label>
-      </section>
+          <label className="cfg-check">
+            <input type="checkbox" checked={f.web.mostrar_precios} onChange={poner('web', 'mostrar_precios')} />
+            Mostrar los precios en el catálogo (si lo desactivas, dice “Precio a consultar”)
+          </label>
+        </section>
 
-      <section className="panel cfg-seccion">
-        <h2>📣 Redes sociales</h2>
-        <p className="cfg-ayuda">Escribe el enlace o el usuario (por ejemplo @wiclatex). Las vacías no se muestran.</p>
-        <div className="cfg-grilla">
-          {[['facebook', 'Facebook'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['youtube', 'YouTube']].map(([clave, nombre]) => (
-            <Campo key={clave} id={`cfg-${clave}`} etiqueta={nombre}>
-              <input id={`cfg-${clave}`} value={f.redes[clave]} onChange={poner('redes', clave)} placeholder="@usuario o enlace" maxLength={200} />
+        <section className="panel cfg-seccion">
+          <h2>📣 Redes sociales</h2>
+          <p className="cfg-ayuda">Escribe el enlace o el usuario (por ejemplo @wiclatex). Las vacías no se muestran.</p>
+          <div className="cfg-grilla">
+            {[['facebook', 'Facebook'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['youtube', 'YouTube']].map(([clave, nombre]) => (
+              <Campo key={clave} id={`cfg-${clave}`} etiqueta={nombre}>
+                <input id={`cfg-${clave}`} value={f.redes[clave]} onChange={poner('redes', clave)} placeholder="@usuario o enlace" maxLength={200} />
+              </Campo>
+            ))}
+          </div>
+        </section>
+
+        <section className="panel cfg-seccion">
+          <h2>📄 Cotizaciones</h2>
+          <div className="cfg-grilla cfg-grilla-3">
+            <Campo id="cfg-iva" etiqueta="IVA por defecto (%)" ayuda="Se puede cambiar en cada cotización.">
+              <input id="cfg-iva" type="number" min="0" max="100" step="any" required value={f.cotizacion.iva_porcentaje} onChange={poner('cotizacion', 'iva_porcentaje')} />
             </Campo>
-          ))}
-        </div>
-      </section>
-
-      <section className="panel cfg-seccion">
-        <h2>📄 Cotizaciones</h2>
-        <div className="cfg-grilla cfg-grilla-3">
-          <Campo id="cfg-iva" etiqueta="IVA por defecto (%)" ayuda="Se puede cambiar en cada cotización.">
-            <input id="cfg-iva" type="number" min="0" max="100" step="any" required value={f.cotizacion.iva_porcentaje} onChange={poner('cotizacion', 'iva_porcentaje')} />
+            <Campo id="cfg-validez" etiqueta="Validez (días)" ayuda="El PDF muestra “Válida hasta”.">
+              <input id="cfg-validez" type="number" min="1" max="365" step="1" required value={f.cotizacion.validez_dias} onChange={poner('cotizacion', 'validez_dias')} />
+            </Campo>
+          </div>
+          <Campo id="cfg-condiciones" etiqueta="Condiciones (al final del PDF)" ayuda="Ej.: forma de pago, tiempos de entrega, garantía, cuenta bancaria.">
+            <textarea id="cfg-condiciones" rows={4} value={f.cotizacion.condiciones} onChange={poner('cotizacion', 'condiciones')} maxLength={2000} />
           </Campo>
-          <Campo id="cfg-validez" etiqueta="Validez (días)" ayuda="El PDF muestra “Válida hasta”.">
-            <input id="cfg-validez" type="number" min="1" max="365" step="1" required value={f.cotizacion.validez_dias} onChange={poner('cotizacion', 'validez_dias')} />
-          </Campo>
-        </div>
-        <Campo id="cfg-condiciones" etiqueta="Condiciones (al final del PDF)" ayuda="Ej.: forma de pago, tiempos de entrega, garantía, cuenta bancaria.">
-          <textarea id="cfg-condiciones" rows={4} value={f.cotizacion.condiciones} onChange={poner('cotizacion', 'condiciones')} maxLength={2000} />
-        </Campo>
-      </section>
+        </section>
 
-      <div className="cfg-barra">
-        {errorGuardar && <p className="cfg-error" role="alert">⚠ {errorGuardar}</p>}
-        <span className="texto-secundario">{cambiado ? 'Tienes cambios sin guardar' : 'Todo guardado'}</span>
-        <button type="submit" className="btn btn-primary" disabled={!cambiado || guardando}>
-          {guardando ? 'Guardando…' : 'Guardar cambios'}
-        </button>
-      </div>
-    </form>
+        <div className="cfg-barra">
+          {errorGuardar && <p className="cfg-error" role="alert">⚠ {errorGuardar}</p>}
+          <span className="texto-secundario">{cambiado ? 'Tienes cambios sin guardar' : 'Todo guardado'}</span>
+          <button type="submit" className="btn btn-primary" disabled={!cambiado || guardando}>
+            {guardando ? 'Guardando…' : 'Guardar cambios'}
+          </button>
+        </div>
+      </form>
+
+      <CopiasSeguridad />
+    </div>
   )
 }
