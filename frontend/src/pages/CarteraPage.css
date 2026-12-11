@@ -60,7 +60,6 @@
   white-space: nowrap;
 }
 
-.cartera-acciones .btn { padding: 0.3rem 0.65rem; font-size: 0.82rem; text-decoration: none; }
 
 @media (max-width: 640px) {
   .cartera-filtros input[type='search'] { min-width: 0; flex: 1; }

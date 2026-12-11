@@ -1,0 +1,87 @@
+/* Botones de acción solo con ícono (tablas). ".btn-icono.btn-icono" gana a ".mc-page button" */
+.btn-icono.btn-icono {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--wx-borde-fuerte);
+  border-radius: 8px;
+  background: var(--wx-superficie);
+  color: var(--wx-texto-2);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-icono.btn-icono:hover { background: var(--wx-hover); }
+.btn-icono.btn-icono:focus-visible { outline: 2px solid var(--wx-azul); outline-offset: 1px; }
+.btn-icono.btn-icono:disabled { opacity: 0.5; cursor: default; }
+
+/* Color de referencia de cada acción */
+.btn-icono.tono-rojo { color: var(--wx-critica); }
+.btn-icono.tono-azul { color: var(--wx-enlace); }
+.btn-icono.tono-verde { color: var(--wx-exito); }
+.btn-icono.tono-whatsapp { color: var(--wx-whatsapp); }
+.btn-icono.tono-peligro { color: var(--wx-critica); }
+.btn-icono.tono-peligro:hover { background: var(--wx-critica-fondo); border-color: var(--wx-critica); }
+
+/* Espacio vacío del tamaño de un botón, para que los íconos de las filas queden alineados */
+.btn-icono-hueco { flex-shrink: 0; width: 34px; height: 34px; }
+
+/* Nombre del botón al pasar el mouse */
+.btn-icono[data-etiqueta]::after {
+  content: attr(data-etiqueta);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  z-index: 20;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  background: var(--wx-texto);
+  color: var(--wx-superficie);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 3px);
+  transition: opacity 0.12s, transform 0.12s;
+}
+
+.btn-icono:hover::after,
+.btn-icono:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+
+/* El último de la fila abre el nombre hacia la izquierda para no salirse de la tabla */
+.btn-icono:last-child::after { left: auto; right: 0; transform: translateY(3px); }
+.btn-icono:last-child:hover::after,
+.btn-icono:last-child:focus-visible::after { transform: translateY(0); }
+
+/* En pantallas táctiles no hay "pasar el mouse": sin globo */
+@media (hover: none) {
+  .btn-icono[data-etiqueta]::after { display: none; }
+}
+
+/* Mientras trabaja (p. ej. generando el PDF) */
+.btn-icono-giro {
+  width: 15px;
+  height: 15px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: btn-icono-gira 0.7s linear infinite;
+}
+
+@keyframes btn-icono-gira {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-icono[data-etiqueta]::after { transition: none; }
+  .btn-icono-giro { animation-duration: 1.6s; }
+}

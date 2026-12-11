@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import ModuleCrud from '../components/common/ModuleCrud'
+import BotonIcono from '../components/common/BotonIcono'
+import { IconoHistorial } from '../components/common/IconosAcciones'
 import { documento } from '../utils/formato'
 
 const TIPOS_DOCUMENTO = ['NIT', 'Cédula de ciudadanía', 'Cédula de extranjería', 'Pasaporte']
@@ -43,7 +45,7 @@ export default function ClientsPage() {
       campos={campos}
       columnas={columnas}
       accionesExtra={(registro) => (
-        <button onClick={() => navigate(`/clients/${registro._id}`)}>📋 Historial</button>
+        <BotonIcono icono={<IconoHistorial />} etiqueta="Historial del cliente" tono="azul" onClick={() => navigate(`/clients/${registro._id}`)} />
       )}
     />
   )

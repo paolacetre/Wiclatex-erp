@@ -5,18 +5,19 @@
 .mc-search { padding: .5rem .75rem; border: 1px solid var(--wx-borde-fuerte); border-radius: 6px; }
 .mc-search:focus { outline: none; border-color: var(--wx-azul); box-shadow: 0 0 0 3px rgba(0, 151, 216, .18); }
 .mc-table { width: 100%; border-collapse: collapse; background: var(--wx-superficie); border: 1px solid var(--wx-borde); border-radius: 10px; overflow: hidden; }
-.mc-table th, .mc-table td { padding: .6rem .75rem; border-bottom: 1px solid var(--wx-borde); text-align: left; }
+.mc-table th, .mc-table td { padding: .6rem .5rem; border-bottom: 1px solid var(--wx-borde); text-align: left; }
 .mc-table th { background: var(--wx-superficie-2); color: var(--wx-texto-2); font-weight: 600; font-size: .88rem; }
 .mc-table tbody tr:hover { background: var(--wx-superficie-2); }
 .mc-table-wrap { overflow-x: auto; border-radius: 10px; }
-.mc-row-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+/* Botones de cada fila (íconos, ver BotonIcono.css): en una línea si hay espacio;
+   si no, pasan a una segunda línea. Mínimo 4 íconos de ancho (4 × 34px + 3 × 6px) */
+.mc-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 154px; }
 .mc-page .mc-row-actions button { margin: 0; white-space: nowrap; }
 .mc-nowrap { white-space: nowrap; }
 .mc-page button { padding: .4rem .8rem; margin-right: .3rem; border: 1px solid var(--wx-borde-fuerte); background: var(--wx-superficie); color: var(--wx-texto); border-radius: 6px; cursor: pointer; }
 .mc-page button:hover { background: var(--wx-hover); }
 .mc-page button.mc-primary { background: var(--wx-azul-700); color: #fff; border-color: var(--wx-enlace); }
 .mc-page button.mc-primary:hover { background: var(--wx-azul-800); }
-.mc-page button.mc-danger { color: var(--wx-critica); border-color: var(--wx-critica); }
 /* Fondo, bordes redondeados y sombra de las ventanas: en styles/App.css (Ventanas) */
 .mc-modal { width: min(640px, 100%); display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1rem; }
 .mc-modal h2 { grid-column: 1 / -1; margin: 0; font-size: 1.2rem; }

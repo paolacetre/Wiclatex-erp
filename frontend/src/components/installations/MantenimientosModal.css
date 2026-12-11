@@ -63,13 +63,6 @@
   gap: 0.5rem;
 }
 
-.mt-borrar {
-  color: var(--wx-critica);
-  border-color: var(--wx-critica);
-  padding: 0.25rem 0.6rem;
-  font-size: 0.82rem;
-}
-
 @media (max-width: 640px) {
   .mt-form { grid-template-columns: 1fr; }
 }

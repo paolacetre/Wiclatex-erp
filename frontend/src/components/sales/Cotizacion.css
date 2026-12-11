@@ -1,6 +1,6 @@
 .cot-acciones { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; }
 .cot-acciones .btn { white-space: nowrap; }
-.cot-compactas .btn { padding: 0.35rem 0.6rem; font-size: 0.85rem; }
+.cot-compactas { flex-wrap: nowrap; gap: 6px; }
 
 /* Fuera de .mc-page (p. ej. en Solicitudes) los botones usan .btn de App.css.
    Fondo, bordes redondeados y sombra de las ventanas: en styles/App.css (Ventanas) */

@@ -2,6 +2,8 @@ import { useState } from 'react'
 import ModuleCrud from '../components/common/ModuleCrud'
 import AccionesCotizacion from '../components/sales/AccionesCotizacion'
 import PagosModal from '../components/sales/PagosModal'
+import BotonIcono from '../components/common/BotonIcono'
+import { IconoPagos } from '../components/common/IconosAcciones'
 import { useAuth } from '../hooks/useAuth'
 import { GENERA_CARTERA, ROLES_CARTERA, etiquetaPago } from '../services/cartera'
 import { fecha, dinero, pesos } from '../utils/formato'
@@ -43,7 +45,7 @@ const columnas = [
   { label: 'Cliente', render: (r) => r.cliente?.nombre_empresa },
   { label: 'Productos', render: (r) => r.productos?.length },
   { label: 'Total', render: (r) => dinero(r.total), nowrap: true },
-  { label: 'Saldo', render: (r) => <Saldo venta={r} />, nowrap: true },
+  { label: 'Saldo', render: (r) => <Saldo venta={r} /> },
   { label: 'Estado', render: (r) => r.estado },
   { label: 'Fecha', render: (r) => fecha(r.fecha_venta) }
 ]
@@ -65,11 +67,13 @@ export default function SalesPage() {
         accionesExtra={(r, recargar) => (
           <>
             <AccionesCotizacion venta={r} cliente={r.cliente} compacta />
-            {puedeCobrar && GENERA_CARTERA.includes(r.estado) && (
-              <button type="button" onClick={() => setPagos({ venta: r, recargar })} title="Registrar abonos y ver el saldo">
-                💰 Pagos
-              </button>
-            )}
+            {/* Las cotizaciones no tienen pagos: queda el espacio para que los demás íconos no se corran */}
+            {puedeCobrar &&
+              (GENERA_CARTERA.includes(r.estado) ? (
+                <BotonIcono icono={<IconoPagos />} etiqueta="Pagos y saldo" tono="verde" onClick={() => setPagos({ venta: r, recargar })} />
+              ) : (
+                <span className="btn-icono-hueco" aria-hidden="true" />
+              ))}
           </>
         )}
       />

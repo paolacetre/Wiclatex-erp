@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { textoError } from '../services/apiClient'
 import { obtenerCartera, etiquetaPago, enlaceRecordarPago, estaVencida } from '../services/cartera'
 import PagosModal from '../components/sales/PagosModal'
+import BotonIcono from '../components/common/BotonIcono'
+import { IconoPagos, IconoWhatsApp } from '../components/common/IconosAcciones'
 import { fecha, pesos, dineroCompacto, diasHasta, textoDias } from '../utils/formato'
 import './CarteraPage.css'
 
@@ -220,13 +222,16 @@ export default function CarteraPage() {
                         <td><Etiqueta venta={v} /></td>
                         <td>
                           <span className="cartera-acciones">
-                            <button type="button" className="btn btn-primary" onClick={() => setPagos(v)}>
-                              💰 Registrar pago
-                            </button>
+                            <BotonIcono icono={<IconoPagos />} etiqueta="Registrar pago" tono="verde" onClick={() => setPagos(v)} />
                             {whatsapp && (
-                              <a className="btn" href={whatsapp} target="_blank" rel="noopener noreferrer" title="Recordar el pago por WhatsApp">
-                                💬 Recordar
-                              </a>
+                              <BotonIcono
+                                icono={<IconoWhatsApp />}
+                                etiqueta="Recordar el pago por WhatsApp"
+                                tono="whatsapp"
+                                href={whatsapp}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              />
                             )}
                           </span>
                         </td>

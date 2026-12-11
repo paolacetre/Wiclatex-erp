@@ -6,6 +6,8 @@ import { METODOS_PAGO, registrarPago, eliminarPago, etiquetaPago, enlaceRecordar
 import { fecha, hoyISO, pesos } from '../../utils/formato'
 import { confirmar } from '../../utils/confirmar'
 import { useTeclaEscape } from '../../hooks/useTeclaEscape'
+import BotonIcono from '../common/BotonIcono'
+import { IconoEliminar } from '../common/IconosAcciones'
 // Misma estructura que la ventana de mantenimientos (cabecera, formulario y historial)
 import '../installations/MantenimientosModal.css'
 import './Pagos.css'
@@ -193,7 +195,7 @@ export default function PagosModal({ venta: inicial, onCerrar, onCambio }) {
                     <td>{p.registrado_por?.nombre || '—'}</td>
                     {esAdmin && (
                       <td>
-                        <button type="button" className="btn mt-borrar" onClick={() => borrar(p)}>Eliminar</button>
+                        <BotonIcono icono={<IconoEliminar />} etiqueta="Eliminar pago" tono="peligro" onClick={() => borrar(p)} />
                       </td>
                     )}
                   </tr>

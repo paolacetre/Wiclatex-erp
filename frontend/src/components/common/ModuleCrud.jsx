@@ -5,6 +5,8 @@ import { useAuth } from '../../hooks/useAuth'
 import { pesos } from '../../utils/formato'
 import { confirmar } from '../../utils/confirmar'
 import { useTeclaEscape } from '../../hooks/useTeclaEscape'
+import BotonIcono from './BotonIcono'
+import { IconoVer, IconoEditar, IconoEliminar, IconoDesactivar } from './IconosAcciones'
 import './ModuleCrud.css'
 
 const idDe = (v) => (v && typeof v === 'object' ? v._id : v) || ''
@@ -514,9 +516,16 @@ export default function ModuleCrud({
                 <td>
                   <div className="mc-row-actions">
                     {accionesExtra && accionesExtra(r, cargar)}
-                    <button onClick={() => setViendo(r)}>Ver</button>
-                    <button onClick={() => editar(r)}>Editar</button>
-                    {esAdmin && <button className="mc-danger" onClick={() => eliminar(r)}>{eliminarEtiqueta}</button>}
+                    <BotonIcono icono={<IconoVer />} etiqueta="Ver detalle" onClick={() => setViendo(r)} />
+                    <BotonIcono icono={<IconoEditar />} etiqueta="Editar" onClick={() => editar(r)} />
+                    {esAdmin && (
+                      <BotonIcono
+                        icono={eliminarEtiqueta === 'Eliminar' ? <IconoEliminar /> : <IconoDesactivar />}
+                        etiqueta={eliminarEtiqueta}
+                        tono="peligro"
+                        onClick={() => eliminar(r)}
+                      />
+                    )}
                   </div>
                 </td>
               </tr>

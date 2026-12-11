@@ -4,6 +4,8 @@ import { textoError } from '../../services/apiClient'
 import { verPdf, compartirPorWhatsApp, enviarPorCorreo, tipoDocumento } from '../../services/cotizaciones'
 import { pesos } from '../../utils/formato'
 import { useTeclaEscape } from '../../hooks/useTeclaEscape'
+import BotonIcono from '../common/BotonIcono'
+import { IconoPdf, IconoCorreo, IconoWhatsApp } from '../common/IconosAcciones'
 import './Cotizacion.css'
 
 function EnviarCorreoModal({ venta, cliente, alCerrar }) {
@@ -83,9 +85,30 @@ export default function AccionesCotizacion({ venta, cliente, compacta = false })
     }
   }
 
+  // En las tablas: solo íconos (el nombre aparece al pasar el mouse)
+  if (compacta) {
+    return (
+      <>
+        <span className="cot-acciones cot-compactas">
+          <BotonIcono icono={<IconoPdf />} etiqueta="Ver PDF" tono="rojo" onClick={pdf} disabled={!!ocupado} ocupado={ocupado === 'pdf'} />
+          <BotonIcono icono={<IconoCorreo />} etiqueta="Enviar por correo" tono="azul" onClick={() => setCorreo(true)} disabled={!!ocupado} />
+          <BotonIcono
+            icono={<IconoWhatsApp />}
+            etiqueta="Compartir por WhatsApp"
+            tono="whatsapp"
+            onClick={whatsapp}
+            disabled={!!ocupado}
+            ocupado={ocupado === 'whatsapp'}
+          />
+        </span>
+        {correo && <EnviarCorreoModal venta={venta} cliente={cliente} alCerrar={() => setCorreo(false)} />}
+      </>
+    )
+  }
+
   return (
     <>
-      <span className={`cot-acciones ${compacta ? 'cot-compactas' : ''}`}>
+      <span className="cot-acciones">
         <button type="button" className="btn" onClick={pdf} disabled={!!ocupado} title="Ver o descargar el PDF">
           {ocupado === 'pdf' ? '…' : '📄'} PDF
         </button>

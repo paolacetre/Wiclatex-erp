@@ -46,10 +46,12 @@
 .pg-tabla { overflow-x: auto; }
 
 /* Columna "Saldo" de la tabla de ventas (SalesPage) */
+/* En la tabla de ventas: el valor arriba y la etiqueta (Pendiente, Abonado…) debajo */
 .saldo-venta {
   display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
 }
 
 @media (max-width: 640px) {

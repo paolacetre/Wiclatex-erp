@@ -5,6 +5,8 @@ import { useAuth } from '../../hooks/useAuth'
 import { fecha, hoyISO } from '../../utils/formato'
 import { confirmar } from '../../utils/confirmar'
 import { useTeclaEscape } from '../../hooks/useTeclaEscape'
+import BotonIcono from '../common/BotonIcono'
+import { IconoEliminar } from '../common/IconosAcciones'
 import './MantenimientosModal.css'
 
 const TIPOS = ['Preventivo', 'Correctivo', 'Revisión']
@@ -158,7 +160,7 @@ export default function MantenimientosModal({ instalacion: inicial, onCerrar, on
                   <td>{m.descripcion}</td>
                   {esAdmin && (
                     <td>
-                      <button type="button" className="btn mt-borrar" onClick={() => borrar(m)}>Eliminar</button>
+                      <BotonIcono icono={<IconoEliminar />} etiqueta="Eliminar mantenimiento" tono="peligro" onClick={() => borrar(m)} />
                     </td>
                   )}
                 </tr>

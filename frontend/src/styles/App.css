@@ -37,6 +37,7 @@
   --wx-advertencia: #93590B;
   --wx-advertencia-fondo: #FEF4DC;
   --wx-info: #005B82;
+  --wx-whatsapp: #128C4B; /* verde de WhatsApp, oscurecido para que se vea bien sobre blanco */
   --wx-info-fondo: #E6F5FC;
 
   /* Los cuatro colores del símbolo del logo y su fondo morado */
@@ -80,6 +81,7 @@
   --wx-advertencia: #F5C46B;
   --wx-advertencia-fondo: rgba(245, 162, 29, 0.16);
   --wx-info: #7CCBF2;
+  --wx-whatsapp: #25D366;
   --wx-info-fondo: rgba(27, 166, 217, 0.16);
 
   color-scheme: dark;

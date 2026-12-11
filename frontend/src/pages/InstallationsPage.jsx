@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import ModuleCrud from '../components/common/ModuleCrud'
 import MantenimientosModal from '../components/installations/MantenimientosModal'
+import BotonIcono from '../components/common/BotonIcono'
+import { IconoMantenimiento } from '../components/common/IconosAcciones'
 import { fecha, diasHasta } from '../utils/formato'
 
 const campos = [
@@ -48,7 +50,12 @@ export default function InstallationsPage() {
         columnas={columnas}
         valoresIniciales={() => ({ numero_instalacion: `I-${Date.now().toString().slice(-8)}` })}
         accionesExtra={(registro, recargar) => (
-          <button onClick={() => setMantenimientos({ registro, recargar })}>🔧 Mantenimientos</button>
+          <BotonIcono
+            icono={<IconoMantenimiento />}
+            etiqueta="Mantenimientos"
+            tono="azul"
+            onClick={() => setMantenimientos({ registro, recargar })}
+          />
         )}
       />
       {mantenimientos && (
