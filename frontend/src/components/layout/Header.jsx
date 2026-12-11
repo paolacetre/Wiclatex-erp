@@ -19,8 +19,7 @@ const iniciales = (nombre = '') =>
     .map((p) => p[0]?.toUpperCase() || '')
     .join('') || '?'
 
-// menuAbierto / onAlternarMenu: botón ☰ que abre y cierra el menú lateral (lo controla Layout)
-export default function Header({ menuAbierto = true, onAlternarMenu }) {
+export default function Header() {
   const { usuario, logout } = useAuth()
   const { agregarNotificacion } = useApp()
   const navigate = useNavigate()
@@ -63,21 +62,6 @@ export default function Header({ menuAbierto = true, onAlternarMenu }) {
   return (
     <header className="header">
       <div className="header-left">
-        {onAlternarMenu && (
-          <button
-            type="button"
-            className={`boton-menu${menuAbierto ? ' abierto' : ''}`}
-            onClick={onAlternarMenu}
-            aria-label={menuAbierto ? 'Cerrar el menú' : 'Abrir el menú'}
-            aria-expanded={menuAbierto}
-            aria-controls="menu-lateral"
-            title={menuAbierto ? 'Cerrar el menú' : 'Abrir el menú'}
-          >
-            <span aria-hidden="true" />
-            <span aria-hidden="true" />
-            <span aria-hidden="true" />
-          </button>
-        )}
         <Link to="/dashboard" className="header-marca" aria-label="Ir al inicio">
           <Marca compacta />
         </Link>

@@ -19,11 +19,11 @@
   transition: margin-left 0.25s ease;
 }
 
-/* Menú cerrado con ☰: se esconde a la izquierda y el contenido usa todo el ancho */
-.layout[data-menu='cerrado'] .sidebar { transform: translateX(-100%); }
-.layout[data-menu='cerrado'] .main-content { margin-left: 0; }
+/* Menú cerrado: franja delgada con las tres rayas y el contenido usa el resto del ancho */
+.layout[data-menu='cerrado'] .sidebar { width: 56px; }
+.layout[data-menu='cerrado'] .main-content { margin-left: 56px; }
 
-/* Celular: el menú sale deslizándose por encima del contenido */
+/* Celular: cerrado queda la franja; abierto, el menú sale por encima del contenido */
 @media (max-width: 768px) {
   .sidebar {
     width: min(280px, 85vw);
@@ -31,7 +31,7 @@
     box-shadow: 4px 0 18px rgba(0, 0, 0, 0.18);
   }
 
-  .layout[data-menu='cerrado'] .sidebar { box-shadow: none; }
+  .layout[data-menu='cerrado'] .sidebar { width: 48px; box-shadow: none; }
 
   .menu-fondo {
     position: fixed;
@@ -41,9 +41,10 @@
     animation: menu-fondo-entra 0.2s ease;
   }
 
-  .main-content {
-    margin-left: 0;
-    padding: 1rem;
+  .main-content,
+  .layout[data-menu='cerrado'] .main-content {
+    margin-left: 48px;
+    padding: 1rem 0.85rem;
     transition: none;
   }
 }

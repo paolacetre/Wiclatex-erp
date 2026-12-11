@@ -19,8 +19,9 @@ function menuGuardado() {
   }
 }
 
-// Menú lateral: en el computador se abre/cierra con ☰ y se recuerda la preferencia;
-// en el celular sale deslizándose por encima y se cierra al elegir una página, tocar afuera o con Escape.
+// Menú lateral: se abre/cierra con las tres rayas de su esquina derecha (cerrado queda una franja).
+// En el computador se recuerda la preferencia; en el celular el menú abierto queda por encima del
+// contenido y se cierra al elegir una página, tocar afuera o con Escape.
 export default function Layout() {
   const [celular, setCelular] = useState(esCelular)
   const [abiertoPc, setAbiertoPc] = useState(menuGuardado)
@@ -61,9 +62,9 @@ export default function Layout() {
 
   return (
     <div className="layout" data-menu={abierto ? 'abierto' : 'cerrado'}>
-      <Header menuAbierto={abierto} onAlternarMenu={alternarMenu} />
+      <Header />
       <div className="layout-container">
-        <Sidebar abierto={abierto} onNavegar={celular ? cerrarCelular : undefined} />
+        <Sidebar abierto={abierto} onAlternar={alternarMenu} onNavegar={celular ? cerrarCelular : undefined} />
         {celular && abiertoCelular && <div className="menu-fondo" onClick={cerrarCelular} aria-hidden="true" />}
         <main className="main-content">
           {/* Mientras se descarga una pantalla, el menú y la barra superior siguen visibles */}

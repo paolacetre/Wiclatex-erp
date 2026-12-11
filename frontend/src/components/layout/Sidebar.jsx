@@ -8,44 +8,49 @@ const ROLES_SOLICITUDES = ['Administrador', 'Representante']
 const ROLES_CARTERA = ['Administrador', 'Representante']
 const SOLO_ADMIN = ['Administrador']
 
-// Menú en acordeón: al abrir una sección se cierran las demás
+// Menú en acordeón: cada sección tiene su ícono; sus páginas van debajo, solo con texto.
+// Al abrir una sección se cierran las demás.
 const GRUPOS = [
   {
     id: 'inicio',
     label: 'Inicio',
+    icon: '🏠',
     items: [
-      { path: '/dashboard', label: 'Dashboard', icon: '📊' },
-      { path: '/agenda', label: 'Agenda', icon: '📅' },
-      { path: '/alerts', label: 'Alertas', icon: '🔔' }
+      { path: '/dashboard', label: 'Dashboard' },
+      { path: '/agenda', label: 'Agenda' },
+      { path: '/alerts', label: 'Alertas' }
     ]
   },
   {
     id: 'comercial',
     label: 'Comercial',
+    icon: '💼',
     items: [
-      { path: '/solicitudes', label: 'Solicitudes web', icon: '📥', roles: ROLES_SOLICITUDES },
-      { path: '/clients', label: 'Clientes', icon: '👥' },
-      { path: '/products', label: 'Productos', icon: '📦' },
-      { path: '/sales', label: 'Ventas', icon: '🛒' },
-      { path: '/cartera', label: 'Cartera', icon: '💰', roles: ROLES_CARTERA },
-      { path: '/designs', label: 'Diseños', icon: '🎨', roles: SOLO_ADMIN }
+      { path: '/solicitudes', label: 'Solicitudes web', roles: ROLES_SOLICITUDES },
+      { path: '/clients', label: 'Clientes' },
+      { path: '/products', label: 'Productos' },
+      { path: '/sales', label: 'Ventas' },
+      { path: '/cartera', label: 'Cartera', roles: ROLES_CARTERA },
+      { path: '/designs', label: 'Diseños', roles: SOLO_ADMIN }
     ]
   },
   {
     id: 'servicio',
     label: 'Servicio técnico',
+    icon: '🛠️',
     items: [
-      { path: '/installations', label: 'Instalaciones', icon: '🔧' },
-      { path: '/trainings', label: 'Capacitaciones', icon: '📚' }
+      { path: '/installations', label: 'Instalaciones' },
+      { path: '/trainings', label: 'Capacitaciones' }
     ]
   },
   {
     id: 'ajustes',
     label: 'Cuenta y ajustes',
+    icon: '⚙️',
     items: [
-      { path: '/users', label: 'Usuarios', icon: '🔑', roles: SOLO_ADMIN },
-      { path: '/configuracion', label: 'Configuración', icon: '⚙️', roles: SOLO_ADMIN },
-      { path: '/profile', label: 'Mi perfil', icon: '👤' }
+      { path: '/users', label: 'Usuarios', roles: SOLO_ADMIN },
+      { path: '/configuracion', label: 'Configuración', roles: SOLO_ADMIN },
+      { path: '/profile', label: 'Mi perfil' }
     ]
   }
 ]
@@ -58,9 +63,18 @@ function Flecha() {
   )
 }
 
-// abierto: si el menú lateral se ve (lo abre y cierra el botón ☰ de la barra superior)
+function TresRayas() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+      <path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+// abierto: menú desplegado o reducido a una franja con las tres rayas
+// onAlternar: botón ☰ (esquina derecha del menú) que lo abre y cierra
 // onNavegar: en el celular cierra el menú al elegir una página
-export default function Sidebar({ abierto = true, onNavegar }) {
+export default function Sidebar({ abierto = true, onAlternar, onNavegar }) {
   const location = useLocation()
   const { usuario } = useAuth()
   const [nuevas, setNuevas] = useState(0)
@@ -97,8 +111,24 @@ export default function Sidebar({ abierto = true, onNavegar }) {
   const contador = (path) => (path === '/solicitudes' ? nuevas : 0)
 
   return (
-    <aside id="menu-lateral" className="sidebar" inert={!abierto} aria-label="Menú del sistema">
-      <nav className="nav-menu">
+    <aside className="sidebar" aria-label="Menú del sistema">
+      <div className="sidebar-cabecera">
+        <span className="sidebar-titulo" aria-hidden="true">Menú</span>
+        {onAlternar && (
+          <button
+            type="button"
+            className="boton-menu"
+            onClick={onAlternar}
+            aria-expanded={abierto}
+            aria-controls="menu-opciones"
+            aria-label={abierto ? 'Cerrar el menú' : 'Abrir el menú'}
+            title={abierto ? 'Cerrar el menú' : 'Abrir el menú'}
+          >
+            <TresRayas />
+          </button>
+        )}
+      </div>
+      <nav id="menu-opciones" className="nav-menu" inert={!abierto}>
         {grupos.map((g) => {
           const expandido = grupoAbierto === g.id
           const pendientes = g.items.reduce((s, i) => s + contador(i.path), 0)
@@ -111,7 +141,8 @@ export default function Sidebar({ abierto = true, onNavegar }) {
                 aria-controls={`menu-${g.id}`}
                 onClick={() => setGrupoAbierto(expandido ? null : g.id)}
               >
-                <span>{g.label}</span>
+                <span className="icon" aria-hidden="true">{g.icon}</span>
+                <span className="label">{g.label}</span>
                 {!expandido && pendientes > 0 && (
                   <span className="nav-contador" aria-label={`${pendientes} nuevas`}>{pendientes}</span>
                 )}
@@ -124,10 +155,9 @@ export default function Sidebar({ abierto = true, onNavegar }) {
                       key={item.path}
                       to={item.path}
                       onClick={onNavegar}
-                      className={`nav-item ${activo(item.path) ? 'active' : ''}`}
+                      className={`nav-subitem${activo(item.path) ? ' active' : ''}`}
                       aria-current={activo(item.path) ? 'page' : undefined}
                     >
-                      <span className="icon" aria-hidden="true">{item.icon}</span>
                       <span className="label">{item.label}</span>
                       {contador(item.path) > 0 && (
                         <span className="nav-contador" aria-label={`${contador(item.path)} nuevas`}>{contador(item.path)}</span>
@@ -139,7 +169,7 @@ export default function Sidebar({ abierto = true, onNavegar }) {
             </div>
           )
         })}
-        <a className="nav-item nav-externo" href="/" target="_blank" rel="noopener noreferrer" onClick={onNavegar}>
+        <a className="nav-grupo-titulo nav-externo" href="/" target="_blank" rel="noopener noreferrer" onClick={onNavegar}>
           <span className="icon" aria-hidden="true">🌐</span>
           <span className="label">Ver página web ↗</span>
         </a>

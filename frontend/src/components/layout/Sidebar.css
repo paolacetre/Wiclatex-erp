@@ -1,51 +1,107 @@
-/* Menú lateral en acordeón. Se abre y cierra con el botón ☰ (ver Layout.css y Header.css) */
+/* Menú lateral en acordeón. El botón ☰ de su esquina derecha lo abre y lo cierra:
+   cerrado queda una franja delgada con las tres rayas (anchos en Layout.css) */
 .sidebar {
   width: 250px;
+  display: flex;
+  flex-direction: column;
   background: var(--wx-superficie);
   border-right: 1px solid var(--wx-borde);
   height: calc(100vh - 70px);
   position: fixed;
   left: 0;
   top: 70px;
-  overflow-y: auto;
-  transition: transform 0.25s ease;
+  overflow: hidden;
+  transition: width 0.25s ease;
   z-index: 40;
 }
+
+/* Fila de arriba: "Menú" y las tres rayas a la derecha */
+.sidebar-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  padding: 0.75rem 0.6rem 0.25rem 1.5rem;
+}
+
+.sidebar-titulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wx-texto-2);
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+.boton-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--wx-texto);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.boton-menu:hover { background: var(--wx-hover); }
+.boton-menu:focus-visible { outline: 2px solid var(--wx-azul); outline-offset: 1px; }
 
 .nav-menu {
   display: flex;
   flex-direction: column;
-  padding: 0.75rem 0;
+  gap: 0.15rem;
+  flex: 1;
+  width: 250px; /* fijo: al cerrarse el menú, las opciones no se aplastan */
+  padding: 0.4rem 0.75rem 0.9rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  transition: opacity 0.15s ease;
 }
 
-/* ── Secciones ─────────────────────────────────────── */
-.nav-grupo + .nav-grupo { border-top: 1px solid var(--wx-borde); }
+/* Cerrado: solo la franja con las tres rayas */
+.layout[data-menu='cerrado'] .sidebar-cabecera { justify-content: center; padding: 0.75rem 0 0; }
+.layout[data-menu='cerrado'] .sidebar-titulo { display: none; }
+.layout[data-menu='cerrado'] .nav-menu { opacity: 0; visibility: hidden; }
 
+.nav-subitem .label,
+.nav-grupo-titulo .label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── Sección: se ve como una opción normal (ícono + nombre + flecha) ── */
 .nav-grupo-titulo {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
   width: 100%;
-  padding: 0.7rem 1.25rem 0.7rem 1.5rem;
-  background: none;
+  padding: 0.62rem 0.75rem;
   border: none;
-  color: var(--wx-texto-2);
+  border-radius: 10px;
+  background: none;
+  color: var(--wx-texto);
   font: inherit;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
+  font-weight: 500;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
-  transition: color 0.2s, background 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 
-.nav-grupo-titulo:hover { background: var(--wx-hover); color: var(--wx-texto); }
-.nav-grupo-titulo > span:first-child { flex: 1; }
-.nav-grupo.con-activo .nav-grupo-titulo { color: var(--wx-enlace-fuerte); }
+.nav-grupo-titulo:hover { background: var(--wx-hover); }
+.nav-grupo-titulo .icon { width: 1.5rem; flex-shrink: 0; text-align: center; font-size: 1.15rem; }
+.nav-grupo-titulo .label { flex: 1; }
+.nav-grupo.con-activo .nav-grupo-titulo { color: var(--wx-enlace-fuerte); font-weight: 600; }
 
 .nav-flecha {
   flex-shrink: 0;
+  color: var(--wx-texto-2);
   transition: transform 0.25s ease;
 }
 .nav-grupo.abierto .nav-flecha { transform: rotate(180deg); }
@@ -60,35 +116,50 @@
 .nav-grupo-items {
   min-height: 0;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
 }
-.nav-grupo.abierto .nav-grupo-items { padding-bottom: 0.4rem; }
+.nav-grupo.abierto .nav-grupo-items { padding: 0.1rem 0 0.4rem; }
 
-/* ── Opciones ──────────────────────────────────────── */
-.nav-item {
+/* ── Páginas de la sección: solo texto, alineadas con el nombre de la sección ── */
+.nav-subitem {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  padding: 0.62rem 1.5rem;
-  color: var(--wx-texto);
+  gap: 0.5rem;
+  /* 0.75rem (borde) + 1.5rem (ícono) + 0.75rem (espacio) = alineado con el nombre de la sección */
+  padding: 0.5rem 0.75rem 0.5rem 3rem;
+  border-radius: 10px;
+  color: var(--wx-texto-2);
+  font-size: 0.92rem;
   text-decoration: none;
   transition: background 0.2s, color 0.2s;
-  border-left: 3px solid transparent;
 }
 
-.nav-item:hover { background: var(--wx-hover); }
+.nav-subitem:hover { background: var(--wx-hover); color: var(--wx-texto); }
 
-.nav-item.active {
+.nav-subitem.active {
   background: var(--wx-azul-50);
-  border-left-color: var(--wx-azul);
   color: var(--wx-enlace-fuerte);
   font-weight: 600;
 }
 
-.nav-item .icon { font-size: 1.2rem; }
-.nav-item .label { font-size: 0.95rem; }
+/* Barrita a la izquierda de la página actual */
+.nav-subitem.active::before {
+  content: '';
+  position: absolute;
+  left: 2.2rem;
+  top: 25%;
+  bottom: 25%;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--wx-azul);
+}
+
+.nav-subitem .label { flex: 1; }
 
 .nav-contador {
-  margin-left: auto;
   min-width: 1.4rem;
   height: 1.4rem;
   padding: 0 0.4rem;
@@ -97,13 +168,15 @@
   color: #fff;
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-.nav-externo { color: var(--wx-texto-2); border-top: 1px solid var(--wx-borde); margin-top: 0.25rem; padding-top: 0.8rem; }
+.nav-grupo-titulo:focus-visible,
+.nav-subitem:focus-visible { outline: 2px solid var(--wx-azul); outline-offset: -2px; }
+
+.nav-externo { margin-top: 0.75rem; color: var(--wx-texto-2); }
 
 @media (prefers-reduced-motion: reduce) {
   .sidebar,

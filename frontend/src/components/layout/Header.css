@@ -16,52 +16,6 @@
   font-size: 1.25rem;
 }
 
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-width: 0;
-}
-
-/* Botón ☰: tres líneas que se vuelven una X cuando el menú está abierto */
-.boton-menu {
-  display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: none;
-  border-radius: 10px;
-  background: transparent;
-  color: #fff;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.boton-menu:hover { background: rgba(255, 255, 255, 0.12); }
-.boton-menu:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-
-.boton-menu span {
-  display: block;
-  width: 22px;
-  height: 2px;
-  border-radius: 2px;
-  background: currentColor;
-  transition: transform 0.25s ease, opacity 0.2s ease;
-}
-
-.boton-menu.abierto span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.boton-menu.abierto span:nth-child(2) { opacity: 0; }
-.boton-menu.abierto span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-@media (prefers-reduced-motion: reduce) {
-  .boton-menu span { transition: none; }
-}
-
 .header-right {
   display: flex;
   align-items: center;
@@ -204,7 +158,5 @@
   .header-right { gap: 0.35rem; }
   .header-marca .marca-erp { display: none; }
   .header-alertas,
-  .header .boton-tema,
-  .boton-menu { width: 36px; height: 36px; }
-  .header-left { gap: 0.4rem; }
+  .header .boton-tema { width: 36px; height: 36px; }
 }
